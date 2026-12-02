@@ -191,7 +191,7 @@ export class WenyeQuota {
 async function authorize(request,env,path){
  const internal=!!env.ZHIHU_TEST_TOKEN&&request.headers.get("Authorization")==="Bearer "+env.ZHIHU_TEST_TOKEN;
  // Private developer access is retained; public access always fails closed until configured.
- if(internal&&env.PUBLIC_ACCESS!=="true")return null;
+ if(env.PUBLIC_ACCESS!=="true")return internal?null:json({error:"Unauthorized"},401);
  if(env.PUBLIC_ACCESS!=="true"||!env.WENYE_QUOTA||!env.QUOTA_HASH_SECRET||!env.TURNSTILE_SECRET||!env.TURNSTILE_HOSTNAMES)return json({error:"公开访问尚未配置"},503);
  const ip=request.headers.get("CF-Connecting-IP");if(!ip)return json({error:"无法验证访问来源"},403);
  if(!internal){
