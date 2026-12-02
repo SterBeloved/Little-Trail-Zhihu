@@ -59,3 +59,37 @@ test("both model calls fail",async t=>{
  await mocked(t,()=>new Response("",{status:503}));
  const {status,data}=await request();assert.equal(status,502);assert.equal(data.stages.length,2);
 });
+
+test("private mode rejects missing auth; public mode fails closed without bindings",async t=>{
+ t.mock.method(globalThis,"fetch",()=>{throw Error("Unexpected network")});
+ const r=new Request("https://test.example/plan",{method:"POST",body:"{}"});
+ assert.equal((await worker.fetch(r.clone(),env)).status,401);
+ assert.equal((await worker.fetch(r.clone(),{...env,PUBLIC_ACCESS:"true"})).status,503);
+});
+test("plan validates destination before network calls",async t=>{
+ t.mock.method(globalThis,"fetch",()=>{throw Error("Unexpected network")});
+ assert.equal((await request("/plan",{inputs:{destination:"",hike_days:2,available_hours:5,trip_budget:600}})).status,400);
+});
+test("CORS allows only explicitly configured origin",async()=>{
+ const r=origin=>new Request("https://test.example/plan",{method:"OPTIONS",headers:{Origin:origin}});
+ const configured={...env,ALLOWED_ORIGINS:"https://example.test"};
+ const ok=await worker.fetch(r("https://example.test"),configured);
+ assert.equal(ok.status,204);assert.match(ok.headers.get("Access-Control-Allow-Headers"),/X-Turnstile-Token/);
+ assert.equal((await worker.fetch(r("https://other.test"),configured)).status,403);
+});
+test("nationwide plan returns completion event, source URLs and missing-data disclosures",async t=>{
+ const date=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+ t.mock.method(globalThis,"fetch",async(url,options)=>{
+  const u=new URL(url);
+  if(u.hostname==="geocoding-api.open-meteo.com")return Response.json({results:[]});
+  if(u.pathname.endsWith("/global_search"))return Response.json({Code:0,Data:{Items:[]}});
+  if(u.pathname.endsWith("/zhihu_search"))return Response.json(fixture);
+  const input=JSON.parse(JSON.parse(options.body).messages[1].content);
+  assert.equal(input.fields.hike_days,2);assert.equal(input.fields.currency,"CNY");assert.equal(input.weather.status,"location_not_resolved");
+  return Response.json({choices:[{message:{content:"# 路线摘要\n\n路线名称：测试路线"},finish_reason:"stop"}]});
+ });
+ const res=await worker.fetch(new Request("https://test.example/plan",{method:"POST",headers:{Authorization:"Bearer test","Content-Type":"application/json"},body:JSON.stringify({inputs:{destination:"测试城市",hike_date:date,hike_days:2,available_hours:5,trip_budget:600}})}),env);
+ assert.equal(res.status,200);assert.match(res.headers.get("Content-Type"),/text\/event-stream/);
+ const evt=JSON.parse((await res.text()).split("\n")[0].slice(6));
+ assert.equal(evt.event,"workflow_finished");assert.match(evt.data.outputs.travel_plan,/https:\/\/zhuanlan\.zhihu\.com\/p\/1/);assert.match(evt.data.outputs.travel_plan,/本次没有取得/);
+});
