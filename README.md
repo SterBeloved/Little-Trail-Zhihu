@@ -1,114 +1,105 @@
-# Little Trail 🥾🌿
-### Your little hiking buddy in Hong Kong.
-### 你的香港徒步小夥伴。
+# Little Trail 🌿 × 知乎 Hackathon
 
-Picking a trail is only the beginning. How do you get there? What should you pack? How much time and money will you need?
+> **攻略是别人的经验，计划应该是自己的。**  
+> From shared experience to your own little adventure.
 
-Little Trail gathers these little preparations into one personalised, bilingual hiking plan. Less time opening tabs, more time looking forward to the trail.
+**AI × 知识与探索 · 知乎黑客松第三期 · 湾区共创季**
 
-選好路線，只是出發的第一步。怎樣前往起點？需要帶甚麼？時間和預算怎樣安排？
+Little Trail 是一个从香港徒步新手的真实需求出发的 AI 行前准备助手。它希望把散落在路线攻略、社区讨论、天气预报和交通信息中的知识，整理为适合个人情况、可执行且有来源的徒步计划。
 
-Little Trail 把這些出發前的小事，整理成一份個人化中英雙語徒步計劃。少開幾個分頁，多留一點心情期待出發。
+## 为什么做 Little Trail？
 
-**[Plan your next little adventure ↗](https://sterbeloved.github.io/Little-Trail/)**  
-**[開始規劃下一次徒步 ↗](https://sterbeloved.github.io/Little-Trail/)**
+来香港读书之后，我逐渐喜欢上了徒步。一次近 20 公里的徒步让我意识到：出发前查了很多攻略，不等于真正做好了准备。同一条路线，不同人的体能、经验、季节和装备都会影响他们的判断。正文没有提到的细节，有时还藏在评论区里。
 
-No account needed. Open it on your phone and make yourself at home.  
-無需註冊或登入，用手機打開就可以開始。
+Little Trail 不想替你决定去哪里，而是希望让每一次出发都多一点准备，少一点慌张。
 
-## 🌱 Made from a beginner’s experience
-## 從初學者的經驗出發
+## 🥾 现有原型
 
-I fell in love with hiking after moving to Hong Kong. As a beginner, I often spent more energy researching routes, transport, equipment and budgets than I expected. Little Trail grew from a simple wish: to make preparing for a hike feel more manageable.
+[体验原版 Little Trail ↗](https://sterbeloved.github.io/Little-Trail/)（赛前原型，不是本次参赛版）
 
-來到香港後，我才愛上徒步。作為初學者，查找路線、交通、裝備和預算，往往比想像中更花心力。Little Trail 的起點很簡單：讓每次徒步前的準備，都更容易一些。
+- 根据出行日期、路线偏好、可用时间、徒步经验及预算生成个性化计划。
+- 整合天气、路线通告、交通、饮食及装备建议，提供参考来源。
+- 中英双语、移动端适配、可交互清单，并支持计划复制、Markdown 下载和打印。
+- 原版代码还包含行程、团队、日志及备用方案相关模块。
 
-## 🗺️ A plan that starts with you
-## 從你的需要開始
+## 🔎 本次黑客松：让社区经验参与规划
 
-- **A favourite trail, or a fresh suggestion**  
-  Enter a preferred route, or leave it open for recommendations. Add special arrangements, such as joining a group with its own coach.  
-  填寫心儀路線，或留空讓規劃器提供建議。跟團、有專車等安排，也可以在特別要求中補充。
+以下是本次比赛计划开发的新增功能，尚未全部实现：
 
-- **Time for the trail**  
-  Available hours cover walking, breaks and photography, including access and exit walks. Vehicle travel time is separate.  
-  可用時數包括徒步、休息、拍照，以及接駁起點和離開終點的步行；不包括乘車時間。
+| 模块 | 目标 |
+| --- | --- |
+| 知友经验检索 | 使用知乎搜索 API 查找与路线及个人需求相关的攻略 |
+| 知识差分 | 比较多篇攻略，提取补充信息、适用条件及意见分歧 |
+| 评论区补充 | 从 API 返回的部分评论中筛选实用经验 |
+| 个性化清单 | 将相关经验转换为装备、路餐及行前核查事项 |
+| 信息溯源 | 保留内容来源链接，区分社区经验与官方安全信息 |
 
-- **Experience that matters**  
-  Share your last hike, how demanding it felt and your usual exercise habits. Brief preparation suggestions also consider the days remaining before departure.  
-  填寫上次徒步經驗、吃力程度及日常運動習慣，規劃器會結合距離出發的日數，提供簡短準備建議。
+已完成知乎 API 认证、额度查询和真实搜索测试。测试确认可获取第三方内容及部分评论，但未能获取完整评论区或评论级标识。因此，评论仅作为补充信息，不宣称覆盖全部讨论。
 
-- **The practical little details**  
-  Bring route information, weather, trail notices, reported incidents, outbound transport, food and budgets into one plan, with source links for further reading.  
-  把路線、天氣、山徑通告、事故報道、去程交通、飲食和預算整理在一起，附上來源連結，方便繼續查閱。
+```mermaid
+flowchart TD
+    A[个人需求与徒步路线] --> B[知乎经验检索]
+    B --> C[正文与可用评论]
+    C --> D[提取知识与比较差异]
+    A --> E[个性化匹配]
+    D --> E
+    F[天气与官方安全信息] --> E
+    E --> G[可追溯的行前建议与清单]
+```
 
-- **Shopping only when you need it**  
-  Add an equipment budget for shopping suggestions. Leave it blank to skip equipment shopping searches.  
-  有添置裝備的需要，就填寫裝備預算；留空便跳過裝備購物搜尋。
+上图为参赛版目标工作流。
 
-- **English + Traditional Chinese**  
-  English comes first, followed by the corresponding Traditional Chinese.  
-  每部分先顯示英文，再附上對應的繁體中文。
+## ⚙️ 技术架构
 
-Outbound transport includes directions and reference fares. When route timing data is missing, the plan explains what to look up next.  
-去程交通提供路線與參考車費；路線時間暫時沒有資料時，計劃會說明下一步可以查找甚麼。
+现有原型采用 HTML / CSS / JavaScript、Dify、DeepSeek、Tavily、香港天文台开放数据及 Cloudflare Worker。黑客松版本将在此基础上接入知乎开放 API。
 
-## 📱 A few taps before your next walk
-## 用手機，輕鬆準備
+| 路径 | 用途 |
+| --- | --- |
+| `index.html` | 规划器入口 |
+| `app.js`、`checklist.js` | 规划交互与清单 |
+| `trip.html`、`teams.html`、`journal.html` | 行程、团队与日志界面 |
+| `backend/` | Worker 后端、数据库结构、测试 |
+| `vendor/` | 第三方库 |
 
-Complete three short sections:  
-填寫三個簡單部分：
+### 本地预览
 
-1. **Trip details｜行程資料**
-2. **Hiking experience｜徒步經驗**
-3. **Budget & equipment｜預算與裝備**
+```bash
+git clone https://github.com/SterBeloved/Little-Trail-Zhihu.git
+cd Little-Trail-Zhihu
+python3 -m http.server 8000
+```
 
-Just having a look? Use **Fill sample** beside the preview button to try the form without typing everything yourself. The preview shows the layout; **Generate plan** creates a plan from your own answers.
+访问 http://localhost:8000 。私有仓库需要相应访问权限。静态预览不等于独立后端部署；完整功能需要配置自己的服务与允许的来源。
 
-想先試玩？點選示例預覽旁的 **Fill sample／填入示例**，就不用逐項輸入。預覽用來查看版面；按下 **Generate plan／生成計劃** 才會根據你的答案正式生成。
+```bash
+cd backend
+npm test
+```
 
-The mobile-friendly interface uses soft colours, clear labels and a date picker. You can copy your finished plan, download it as Markdown or print it to PDF.
+### 部署与安全
 
-手機介面採用柔和配色、清晰標籤與日期選擇器。生成後可複製計劃、下載為 Markdown，或列印成 PDF。
+API 密钥必须通过服务端环境变量或 Worker secrets 配置，禁止提交到仓库。复制后的现有公开端点配置仍指向原版服务，参赛版应在独立后端配置完成后切换端点；不要直接覆盖原版 Worker 或数据库。Dify 工作流及云端数据不包含在此代码快照内。
 
-## ⚙️ A little teamwork behind the scenes
-## 計劃背後的小小分工
+## 📍 开发进度
 
-**Dify** connects the planning steps. **DeepSeek** analyses requirements, compares routes and writes the final plan. **Tavily** retrieves supporting information, while **Hong Kong Observatory open data** supplies forecasts and current warnings.
+- [x] 知乎 API 认证及额度验证
+- [x] 真实徒步知识搜索测试
+- [ ] 知乎搜索后端接入
+- [ ] 知识差分与评论补充
+- [ ] 来源展示与清单联动
+- [ ] 真实案例测试与参赛版部署
+- [ ] 演示视频与提交
 
-**Dify** 串連各個規劃步驟，**DeepSeek** 分析需求、比較路線並整理最終計劃，**Tavily** 搜尋相關資料，**香港天文台開放數據**則提供天氣預報與當前警告。
+## 安全与边界
 
-The frontend runs on **GitHub Pages** and connects to Dify through a **Cloudflare Worker**. API keys stay on the server. Independent searches run in parallel, simple formatting uses code, and equipment shopping retrieval is skipped when no budget is entered.
+社区经验不等于经过验证的安全建议。出发前请核对官方天气、山径通告及交通安排。Little Trail 不是专业户外导航或紧急救援服务。
 
-前端部署於 **GitHub Pages**，經 **Cloudflare Worker** 連接 Dify，API 金鑰保存在伺服器端。獨立搜尋會並行執行，簡單格式整理交由程式處理；未填裝備預算時，便跳過購物資料查詢。
+## 项目来源
 
-Later test runs took around **14–20 seconds**, compared with approximately **214 seconds** in an early run. These runs used different inputs; waiting time varies with the request and services.
-
-後期測試約需 **14–20 秒**，早期一次測試則約需 **214 秒**。測試輸入有所不同，實際等待時間會隨需求與服務狀況變化。
-
-## 💌 Help this little trail grow
-## 一起讓 Little Trail 更好用
-
-At the end of your generated plan, **Share your feedback** opens a small feedback form. Tell me what was helpful, confusing or missing.
-
-生成計劃的最後設有 **Share your feedback／告訴我你的使用感受**。哪裡好用、哪裡看不懂，或少了甚麼，都歡迎告訴我。
-
-Anonymous usage statistics record timing, completion status and available token counts to help improve performance. The statistics table does not store your form answers or generated plan. Feedback is collected separately through Formspree.
-
-匿名使用統計記錄用時、完成狀態及可取得的 token 用量，幫助改善效能。統計表不儲存填寫內容或生成計劃；意見則透過 Formspree 另外收集。
-
-The footer’s **Admin／管理入口** is the owner’s password-protected statistics page. Friends can use the planner without logging in.
-
-頁腳的 **Admin／管理入口** 是供管理者查看統計的密碼保護頁面。朋友使用規劃器無需登入。
-
-## 🌦️ One last look before you go
-## 出發前，再看一眼
-
-Recheck the weather, trail notices and transport services before leaving. Fares and shopping prices are references, and weather information is a forecast. Use your preferred map tool for navigation, then enjoy your little adventure.
-
-出發前，再看看最新天氣、山徑通告與交通安排。車費及商品價格僅供參考，天氣資訊屬預測。導航交給你慣用的地圖工具，然後好好享受這趟小旅程。
+本仓库基于赛前原型 [SterBeloved/Little-Trail](https://github.com/SterBeloved/Little-Trail) 的代码快照独立开发，原版源于 AIH5571 课程项目。本次赛事新增成果将通过后续提交记录明确区分。参赛资格以主办方规则及确认结果为准。
 
 ---
 
-Created for **AIH5571 Introduction to Generative AI and Its Applications**, and continuing to grow through real hikes, testing and feedback.  
-為 **AIH5571 Introduction to Generative AI and Its Applications** 課程製作，也會隨著實際徒步、測試與回饋慢慢成長。
+**少开几个分頁，多留一点心情期待出发。**
+
+Made for little adventures.
