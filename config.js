@@ -1,5 +1,4 @@
-// Public configuration only. NEVER put an API key in this file.
+// Public endpoint only; no secrets in source.
 window.PLANNER_CONFIG = {
-  endpoint: "https://little-trail-api.shianqi1116.workers.dev/run",
-  difyUrl: "https://udify.app/workflow/712OufqxYO2EAtSM"
+  endpoint: "https://little-trail-zhihu-api.shianqi1116.workers.dev/plan"
 };
