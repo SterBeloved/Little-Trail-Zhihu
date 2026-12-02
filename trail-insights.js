@@ -9,7 +9,7 @@
  function current(){try{return TrailTrips.active()?.id||null}catch{return null}}
  function setStatus(s){status.textContent=s}
  function safeLink(s){try{const u=new URL(s);return u.protocol==='https:'&&(u.hostname==='zhihu.com'||u.hostname.endsWith('.zhihu.com'))&&!u.username&&!u.password?u.href:''}catch{return ''}}
- function sync(){route.value=val('preferred_route');profile.value=[document.querySelector('[name=last_hike_effort]:checked')?.value,val('exercise_habits'),val('preferences_requests'),val('gear_details')].filter(Boolean).join('；').slice(0,500)}
+ function sync(){route.value=[val('destination'),val('preferred_route')].filter(Boolean).join(' ').slice(0,150);profile.value=[document.querySelector('[name=last_hike_effort]:checked')?.value,val('exercise_habits'),val('preferences_requests'),val('gear_details')].filter(Boolean).join('；').slice(0,500)}
  function reset(){version++;controller?.abort();controller=null;go.disabled=false;results.replaceChildren();setStatus('');sync()}
  function addTask(item,tripId,query,button){
   if(!tripId||current()!==tripId){setStatus('行程已切換，請重新分析。');return}
