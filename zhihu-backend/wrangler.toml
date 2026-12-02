@@ -1,0 +1,21 @@
+name = "little-trail-zhihu-api"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[vars]
+PUBLIC_ACCESS = "false"
+LLM_PROVIDER = "qwen"
+LLM_MODEL = "qwen3.8-flash"
+LLM_BASE_URL = "https://ws-eifl05fqhmv9pzq7.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+# Configure ALLOWED_ORIGINS and TURNSTILE_HOSTNAMES before public release.
+# Keep ZHIHU_SECRET, ZHIHU_TEST_TOKEN, LLM_API_KEY, TURNSTILE_SECRET,
+# QUOTA_HASH_SECRET in Worker secrets, never here.
+
+[[durable_objects.bindings]]
+name = "WENYE_QUOTA"
+class_name = "WenyeQuota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WenyeQuota"]
