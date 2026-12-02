@@ -167,6 +167,55 @@ async function planTrip(body,env){
   return new Response("data: "+JSON.stringify(event)+"\n\n",{headers:{"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-store"}});
 }
 
+
+// One global quota object. Atomic reservations, before any paid upstream calls.
+export class WenyeQuota {
+ constructor(state){this.state=state;}
+ async fetch(request){
+  const {kind,ip}=await request.json();
+  if(!["plan","analyze","search"].includes(kind)||!/^[a-f0-9]{64}$/.test(ip))return json({error:"Invalid quota reservation"},400);
+  const now=Date.now(),day=new Date(now+8*3600000).toISOString().slice(0,10),hour=Math.floor(now/3600000);
+  const hourly={plan:3,analyze:5,search:5}[kind],daily={plan:100,analyze:150,search:100}[kind];
+  const sql=this.state.storage.sql;
+  sql.exec("CREATE TABLE IF NOT EXISTS quota (k TEXT PRIMARY KEY, n INTEGER NOT NULL, expires INTEGER NOT NULL)");
+  const allowed=this.state.storage.transactionSync(()=>{
+   sql.exec("DELETE FROM quota WHERE expires <= ?",now);
+   const keys=[["day:"+day+":"+kind,daily,now+48*3600000],["hour:"+hour+":"+kind+":"+ip,hourly,(hour+1)*3600000]];
+   for(const [k,limit] of keys){const row=sql.exec("SELECT n FROM quota WHERE k=?",k).toArray()[0];if((row?.n||0)>=limit)return false;}
+   for(const [k,,expires] of keys)sql.exec("INSERT INTO quota(k,n,expires) VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET n=n+1",k,expires);
+   return true;
+  });
+  return json({allowed},allowed?200:429);
+ }
+}
+async function authorize(request,env,path){
+ const internal=!!env.ZHIHU_TEST_TOKEN&&request.headers.get("Authorization")==="Bearer "+env.ZHIHU_TEST_TOKEN;
+ // Private developer access is retained; public access always fails closed until configured.
+ if(internal&&env.PUBLIC_ACCESS!=="true")return null;
+ if(env.PUBLIC_ACCESS!=="true"||!env.WENYE_QUOTA||!env.QUOTA_HASH_SECRET||!env.TURNSTILE_SECRET||!env.TURNSTILE_HOSTNAMES)return json({error:"公开访问尚未配置"},503);
+ const ip=request.headers.get("CF-Connecting-IP");if(!ip)return json({error:"无法验证访问来源"},403);
+ if(!internal){
+  if(path==="/search")return json({error:"此接口仅供开发测试"},403);
+  const token=request.headers.get("X-Turnstile-Token");
+  if(!token||token.length>2048)return json({error:"请完成人机验证"},401);
+  try{
+   const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token,remoteip:ip}),signal:AbortSignal.timeout(8000)});
+   const v=await r.json(),hosts=env.TURNSTILE_HOSTNAMES.split(",").map(s=>s.trim());
+   if(!r.ok||v.success!==true||!hosts.includes(v.hostname)||v.action!=="wenye_request")return json({error:"验证失败，请重试"},403);
+  }catch{return json({error:"验证服务不可用"},503);}
+ }
+ try{
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(env.QUOTA_HASH_SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const bytes=new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(ip)));
+  const hash=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+  const stub=env.WENYE_QUOTA.get(env.WENYE_QUOTA.idFromName("global-v1"));
+  const r=await stub.fetch("https://quota.internal/reserve",{method:"POST",body:JSON.stringify({kind:path.slice(1),ip:hash})});
+  if(r.status===429)return json({error:"调用额度已达上限，请稍后再试"},429);
+  if(!r.ok||(await r.json()).allowed!==true)return json({error:"额度服务不可用"},503);
+ }catch{return json({error:"额度服务不可用"},503);}
+ return null;
+}
+
 const handler = {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
@@ -174,7 +223,7 @@ const handler = {
     if (path !== "/search" && path !== "/analyze" && path !== "/plan") return json({error: "Not found"}, 404);
     if (request.method !== "POST") return json({error: "Use POST"}, 405);
     if (!env.ZHIHU_SECRET || !env.ZHIHU_TEST_TOKEN) return json({error: "Service not configured"}, 503);
-    if (request.headers.get("Authorization") !== "Bearer " + env.ZHIHU_TEST_TOKEN) return json({error: "Unauthorized"}, 401);
+    const denied=await authorize(request,env,path);if(denied)return denied;
     let body;
     try { const raw = await request.text(); if (raw.length > (path === "/plan" ? 16000 : 4096)) return json({error: "Request too large"}, 413); body = JSON.parse(raw); }
     catch { return json({error: "Invalid JSON"}, 400); }
@@ -217,7 +266,7 @@ export default {
     const allowed=(env.ALLOWED_ORIGINS||"").split(",").map(s=>s.trim()).filter(Boolean);
     const permitted=!!origin&&allowed.includes(origin)&&origin!=="null";
     if(origin&&!permitted)return json({error:"Origin not allowed"},403);
-    const cors={"Access-Control-Allow-Origin":origin||"","Vary":"Origin","Access-Control-Allow-Methods":"POST, GET, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Max-Age":"600"};
+    const cors={"Access-Control-Allow-Origin":origin||"","Vary":"Origin","Access-Control-Allow-Methods":"POST, GET, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type, X-Turnstile-Token","Access-Control-Max-Age":"600"};
     if(request.method==="OPTIONS")return permitted?new Response(null,{status:204,headers:cors}):json({error:"Origin not allowed"},403);
     const response=await handler.fetch(request,env);
     if(!permitted)return response;
