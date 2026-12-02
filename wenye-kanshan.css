@@ -1,0 +1,22 @@
+#wenye-kanshan{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:850;width:auto;font-family:inherit;color:#30473b}
+#wenye-kanshan [hidden]{display:none!important}
+#wenye-kanshan .ks-launch{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-left:auto;width:100px;height:110px;border:0;background:transparent;box-shadow:none;padding:0;cursor:pointer;color:#30473b}
+#wenye-kanshan .ks-launch img{width:96px;height:96px;object-fit:contain;pointer-events:none}
+#wenye-kanshan .ks-name{font-size:12px;background:#faf9f2;border:1px solid #d9ded3;border-radius:20px;padding:2px 12px;line-height:1.4}
+#wenye-kanshan .ks-status{background:#faf9f2;border:1px solid #d9ded3;border-radius:50%;padding:20px 10px;font-size:14px}
+#ks-panel{position:absolute;bottom:116px;right:0;width:min(340px,calc(100vw - 36px));max-height:calc(100dvh - 160px);overflow:auto;background:#faf9f2;border:1px solid #cbd5c8;border-radius:16px;box-shadow:0 12px 36px #263e3426;padding:16px;box-sizing:border-box}
+#ks-panel .ks-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce2d6;padding:0 0 12px;margin:0;background:none;position:static}
+#ks-panel strong{font-size:18px;display:block}#ks-panel small{display:block;font-size:12px;color:#66786b}
+#ks-panel .ks-close{border:0;background:none;color:inherit;font-size:25px;cursor:pointer;padding:4px 10px}
+#ks-panel .ks-messages{min-height:80px;max-height:200px;overflow:auto;padding:12px 0}
+#ks-panel .ks-messages p{font-size:14px;background:#e7eee4;padding:12px;border-radius:12px;margin:0 0 8px;line-height:1.65;color:#30473b}
+#ks-panel .ks-quick{display:flex;flex-wrap:wrap;gap:6px}
+#ks-panel .ks-quick button,#ks-panel .ks-quick a{font:inherit;font-size:12px;border:1px solid #c4d0c2;border-radius:20px;background:transparent;color:#30473b;padding:6px 10px;text-decoration:none;cursor:pointer}
+#ks-panel .ks-note{font-size:11px;color:#66786b;margin:14px 0 6px}
+#ks-panel .ks-compose{display:flex;gap:6px;margin:0}
+#ks-panel .ks-compose input{min-width:0;flex:1;padding:8px;border:1px solid #cbd5c8;border-radius:8px;background:#efefe9;font-size:12px}
+#ks-panel .ks-compose button{border:0;border-radius:8px;padding:8px;color:#66786b;background:#e6e9e0;font-size:12px}
+#ks-panel .ks-motion{display:flex;align-items:center;gap:6px;font-size:11px;margin-top:12px;color:#66786b}
+#ks-panel .ks-motion input{width:14px;height:14px;margin:0}
+@media(max-width:700px){#wenye-kanshan{right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px))}#wenye-kanshan .ks-launch{width:78px;height:86px}#wenye-kanshan .ks-launch img{width:72px;height:72px}#ks-panel{bottom:94px;width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 195px)}}
+@media print{#wenye-kanshan{display:none!important}}
