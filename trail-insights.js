@@ -2,7 +2,7 @@
 (()=>{
  const host=document.getElementById('trail-insights');if(!host)return;
  const endpoint="https://little-trail-zhihu-api.shianqi1116.workers.dev/analyze";
- const $=id=>document.getElementById(id), results=$('ti-results'),status=$('ti-status'),go=$('ti-run'),route=$('ti-route'),profile=$('ti-profile'),token=$('ti-token');
+ const $=id=>document.getElementById(id), results=$('ti-results'),status=$('ti-status'),go=$('ti-run'),route=$('ti-route'),profile=$('ti-profile');
  let controller=null,version=0;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const val=id=>$(id)?.value?.trim()||'';
@@ -57,16 +57,16 @@
  }
  $('ti-sync').onclick=sync;
  go.onclick=async()=>{
-  const query=route.value.trim(),p=profile.value.trim(),key=token.value.trim();
+  const query=route.value.trim(),p=profile.value.trim();
   if(!query){setStatus('請先輸入想查詢的路線。');return}
-  if(!key){setStatus('目前是受保護的測試版，請輸入本次測試存取碼。');return}
   const tripId=current(),id=++version;controller?.abort();controller=new AbortController();const signal=controller.signal;
   go.disabled=true;results.replaceChildren();setStatus('正在搜尋知乎攻略與評論，並整理原文證據…');
-  const timeout=setTimeout(()=>controller?.abort(),70000);
+  let timeout;
   try{
-   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({query:query.slice(0,150),profile:p.slice(0,500),count:3}),signal});
+   const headers=await window.WenyeAccess.headers(signal);timeout=setTimeout(()=>controller?.abort(),70000);
+   const res=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({query:query.slice(0,150),profile:p.slice(0,500),count:3}),signal});
    if(id!==version)return;
-   if(!res.ok)throw Error(res.status===401?'存取碼不正確。':'分析服務暫時無法使用（'+res.status+'）。');
+   if(!res.ok)throw Error(res.status===401?'访问验证失败，请重试。':'分析服務暫時無法使用（'+res.status+'）。');
    const data=await res.json();if(id!==version)return;render(data,tripId,query);setStatus('分析完成。');
   }catch(e){if(id===version)setStatus(signal.aborted?'分析逾時或已取消，請重試。':e.message==='Failed to fetch'?'無法連接分析服務，請檢查部署與跨域設定。':e.message||'分析失敗。')}
   finally{clearTimeout(timeout);if(id===version){go.disabled=false;controller=null}}
