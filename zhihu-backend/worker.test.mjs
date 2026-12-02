@@ -93,3 +93,19 @@ test("nationwide plan returns completion event, source URLs and missing-data dis
  const evt=JSON.parse((await res.text()).split("\n")[0].slice(6));
  assert.equal(evt.event,"workflow_finished");assert.match(evt.data.outputs.travel_plan,/https:\/\/zhuanlan\.zhihu\.com\/p\/1/);assert.match(evt.data.outputs.travel_plan,/本次没有取得/);
 });
+
+test("companion only returns permitted, validated form edits",async t=>{
+ t.mock.method(globalThis,"fetch",async(url,options)=>{
+  const input=JSON.parse(JSON.parse(options.body).messages[1].content);
+  assert.equal(input.current.destination,"原目的地");
+  return Response.json({choices:[{message:{content:JSON.stringify({reply:"我们一起准备吧。",patch:{destination:"武功山",hike_days:2,trip_budget:600,gear_budget:-1,hike_date:"2026-02-30",available_hours:5.3,transport_mode:"飞机",delete_trip:true,__proto__:null}})},finish_reason:"stop"}]});
+ });
+ const {status,data}=await request("/chat",{message:"去武功山两天，预算600",current:{destination:"原目的地"}});
+ assert.equal(status,200);
+ assert.deepEqual(data.patch,{destination:"武功山",hike_days:2,trip_budget:600});
+});
+test("companion rejects empty messages before upstream calls",async t=>{
+ t.mock.method(globalThis,"fetch",()=>{throw Error("Unexpected network")});
+ assert.equal((await request("/chat",{message:"  "})).status,400);
+ assert.equal((await request("/chat",{message:"徒步"},"bad")).status,401);
+});
