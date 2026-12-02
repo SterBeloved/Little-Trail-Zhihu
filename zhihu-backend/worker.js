@@ -77,7 +77,7 @@ async function analyze(items,query,profile,env){
   return json({query,model:env.LLM_MODEL,sourceCount:sources.length,postCount:items.length,commentSampleCount:comments.length,commentInsightCount:result.filter(v=>v.relation==="supplement").length,insights:result,rejected:rejections.length,rejections,stages,usage,note:"Partial post text and comment samples only. Exact quotes checked, but claims and novelty are not independently verified. Comment links lead to parent posts. Check current official safety information before departure."});
 }
 
-export default {
+const handler = {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (request.method === "GET" && path === "/health") return json({ok: true, service: "little-trail-zhihu-api"});
@@ -115,5 +115,22 @@ export default {
       if (path === "/analyze") return await analyze(items, query, profile, env);
       return json({query, items, note: "Comments are a partial sample returned by Zhihu; not a complete comment thread. Text may be truncated."});
     } catch { return json({error: "Zhihu request failed or timed out"}, 502); }
+  }
+};
+
+// Browser access is restricted to an explicitly configured deployment origin.
+// CORS is not authentication: the existing bearer token is still required.
+export default {
+  async fetch(request, env) {
+    const origin=request.headers.get("Origin");
+    const allowed=(env.ALLOWED_ORIGINS||"").split(",").map(s=>s.trim()).filter(Boolean);
+    const permitted=!!origin&&allowed.includes(origin)&&origin!=="null";
+    if(origin&&!permitted)return json({error:"Origin not allowed"},403);
+    const cors={"Access-Control-Allow-Origin":origin||"","Vary":"Origin","Access-Control-Allow-Methods":"POST, GET, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Max-Age":"600"};
+    if(request.method==="OPTIONS")return permitted?new Response(null,{status:204,headers:cors}):json({error:"Origin not allowed"},403);
+    const response=await handler.fetch(request,env);
+    if(!permitted)return response;
+    const headers=new Headers(response.headers);for(const [k,v] of Object.entries(cors))headers.set(k,v);
+    return new Response(response.body,{status:response.status,headers});
   }
 };
