@@ -12,7 +12,7 @@ function busy(){return !!requestController||!!document.querySelector("#run-panel
 function rest(){const h=new Date().getHours();return h<5||h>=23||Date.now()-lastAction>180000?"sleep":"idle";}
 function show(s,ms=0){clearTimeout(timer);if(busy())s="work";if(motion.checked){img.hidden=true;status.hidden=false;}else{status.hidden=true;img.hidden=false;if(state!==s||!img.getAttribute("src"))img.src=encodeURIComponent(files[s]);}state=s;if(ms)timer=setTimeout(()=>show(rest()),ms);}
 function add(t,role="assistant"){const p=document.createElement("p");p.className="ks-"+role;p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight;}
-function greeting(){const h=new Date().getHours();return h<5||h>=23?"夜深了，今天也可以慢慢计划下一次出发。":h<11?"早上好，今天想去哪里走走？":h<18?"今天想探索哪一片山野？":"晚上好，一起准备下一次出发吧。";}
+function greeting(){try{const personalized=memory?.greeting(memorySnapshot());if(personalized)return personalized;}catch{}const h=new Date().getHours();return h<5||h>=23?"夜深了，今天也可以慢慢计划下一次出发。":h<11?"早上好，今天想去哪里走走？":h<18?"今天想探索哪一片山野？":"晚上好，一起准备下一次出发吧。";}
 function toggle(v){open=v;panel.hidden=!v;launch.setAttribute("aria-expanded",String(v));launch.setAttribute("aria-label",v?"收起看山陪伴":"打开看山陪伴");lastAction=Date.now();if(v){if(!log.childElementCount)add(greeting());show("hello",4000);panel.querySelector(".ks-close").focus();}else{show(rest());launch.focus();}}
 launch.addEventListener("click",()=>toggle(!open));root.querySelector(".ks-close").addEventListener("click",()=>toggle(false));
 root.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){e.stopPropagation();toggle(false);}});
@@ -65,7 +65,7 @@ function renderMemory(){
  if(!memory){memoryBody.textContent="记忆模块不可用。";return;}
  try{
  const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=memory.enabled();label.append(check,document.createTextNode("允许看山引用长期偏好与近期徒步经历"));memoryBody.append(label);
- check.onchange=()=>{try{memory.setEnabled(check.checked);clearPatch();history=[];requestController?.abort();renderMemory();add(check.checked?"以后聊天时，我可以参考你允许使用的徒步记忆。":"已关闭记忆引用，并清空本次对话上下文。原档案仍在本机。");}catch{renderMemory();add("未能保存记忆设置。");}};
+ check.onchange=()=>{try{memory.setEnabled(check.checked);clearPatch();history=[];requestController?.abort();log.replaceChildren();renderMemory();add(check.checked?"以后聊天时，我可以参考你允许使用的徒步记忆。":"已关闭记忆引用，并清空本次对话上下文。原档案仍在本机。");}catch{renderMemory();add("未能保存记忆设置。");}};
  const note=document.createElement("p");note.textContent="与徒步档案共享。本次需求优先。开启后，发送消息时会将以下偏好及最近三次允许引用的记录摘要发送给模型。关闭不会删除原档案。";memoryBody.append(note);
  const base=memory.profile();const editor=document.createElement("form");editor.className="ks-memory-editor";
  for(const [key,labelText] of Object.entries(memory.labels)){const field=document.createElement("label");field.textContent=labelText;const input=document.createElement("textarea");input.name=key;input.maxLength=memory.limits[key];input.rows=2;input.value=base[key];field.append(input);editor.append(field);}
