@@ -35,10 +35,29 @@ function valid(k,v){if(!Object.hasOwn(labels,k))return false;const el=form.eleme
  if(k==="hiking_party")return Array.from(form.querySelectorAll('input[name="hiking_party"]')).some(o=>o.value===v);
  return el.maxLength>0&&v.length<=el.maxLength;
 }
-function display(k,v){if(k==="hiking_party")return v.startsWith("Solo")?"独自出行":"结伴同行";return String(v??"未填写");}
-function propose(patch,base,rev,id){
+function display(k,v){if(k==="hiking_party"&&typeof v==="string")return v.startsWith("Solo")?"独自出行":"结伴同行";return String(v??"未填写");}
+
+const actionLabels={plan:"生成徒步计划",search:"检索当前路线的知友经验",checklist:"查看准备清单",trip:"查看当前行程"};
+function offerAction(action){
+ if(!Object.hasOwn(actionLabels,action))return;
+ const id=tripId(),rev=revision,base=JSON.stringify(snapshot());
+ clearPatch();const box=document.createElement("div");box.className="ks-patch";const title=document.createElement("strong");title.textContent=actionLabels[action];box.append(title);
+ const note=document.createElement("p");note.textContent=action==="plan"||action==="search"?"确认后将调用现有服务，并使用当前行程资料。":"确认后打开现有页面。";box.append(note);
+ const buttons=document.createElement("div");buttons.className="ks-patch-actions";const yes=document.createElement("button"),no=document.createElement("button");yes.type=no.type="button";yes.textContent="确认执行";no.textContent="取消";buttons.append(yes,no);box.append(buttons);log.append(box);pendingPatch=box;log.scrollTop=log.scrollHeight;
+ no.onclick=()=>{clearPatch();add("好，这次先不执行。");};
+ yes.onclick=()=>{
+ if(id!==tripId()||rev!==revision||JSON.stringify(snapshot())!==base||busy()){clearPatch();add("行程已变化或正在执行任务，请重新确认。");return;}
+ clearPatch();
+ if(action==="plan"){toggle(false);form.requestSubmit();return;}
+ if(action==="search"){if(!snapshot().destination&&!snapshot().preferred_route){add("请先告诉我目的地或路线。");return;}const sync=document.getElementById("ti-sync"),run=document.getElementById("ti-run");if(!sync||!run||run.disabled){add("检索暂不可用。");return;}sync.click();toggle(false);document.getElementById("trail-insights").scrollIntoView({block:"start"});run.click();return;}
+ if(action==="checklist"){if(!id){add("请先创建行程。");return;}const link=document.getElementById("open-trip-checklist");if(link&&!link.hidden){toggle(false);link.click();}else{add("当前首页没有可打开的准备清单，请先生成并保存计划，或进入徒步档案查看。");}return;}
+ if(action==="trip"){toggle(false);document.querySelector(".trip-manager")?.scrollIntoView({block:"start"});}
+ };
+}
+
+function propose(patch,base,rev,id,action){
  const changes=Object.entries(patch||{}).filter(([k,v])=>valid(k,v)&&base[k]!==v);
- if(!changes.length)return;
+ if(!changes.length){offerAction(action);return;}
  clearPatch();const box=document.createElement("div");box.className="ks-patch";
  const title=document.createElement("strong");title.textContent="看山建议修改";box.append(title);
  for(const [k,v] of changes){const row=document.createElement("p");row.textContent=labels[k]+"："+display(k,base[k])+" → "+display(k,v);box.append(row);}
@@ -52,7 +71,7 @@ function propose(patch,base,rev,id){
   // Existing form listeners persist the draft and update derived state.
   for(const [k] of changes){const el=k==="hiking_party"?form.querySelector('input[name="hiking_party"]:checked'):form.elements.namedItem(k);el?.dispatchEvent(new Event("input",{bubbles:true}));el?.dispatchEvent(new Event("change",{bubbles:true}));}
   clearPatch();add("已将这些内容填入原规划表，你仍然可以手动调整。请查看页面的行程保存提示。");
-  history.push({role:"assistant",content:"用户已确认并应用本次表单修改。"});
+  history.push({role:"assistant",content:"用户已确认并应用本次表单修改。"});offerAction(action);
  });
 }
 compose.addEventListener("submit",async e=>{
@@ -71,7 +90,7 @@ compose.addEventListener("submit",async e=>{
   if(controller.signal.aborted||tripId()!==id)return;
   if(typeof data.reply!=="string")throw Error("没有收到有效回复");
   add(data.reply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});history=history.slice(-8);
-  if(revision===rev&&JSON.stringify(snapshot())===JSON.stringify(base))propose(data.patch,base,rev,id);
+  if(revision===rev&&JSON.stringify(snapshot())===JSON.stringify(base))propose(data.patch,base,rev,id,data.action);
   else if(Object.keys(data.patch||{}).length)add("你在等待期间修改了表单，我没有覆盖这些内容。");
  }catch(err){if(tripId()===id){add(err.name==="AbortError"?"这次对话已停止。":("暂时无法回复："+err.message));if(!entry.value)entry.value=message;}}
  finally{clearTimeout(timeout);requestController=null;entry.disabled=false;send.disabled=false;show(rest());if(open)entry.focus();}
