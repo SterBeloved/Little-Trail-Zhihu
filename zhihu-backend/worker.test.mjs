@@ -109,3 +109,19 @@ test("companion rejects empty messages before upstream calls",async t=>{
  assert.equal((await request("/chat",{message:"  "})).status,400);
  assert.equal((await request("/chat",{message:"徒步"},"bad")).status,401);
 });
+
+test("companion checklist edits are restricted to supplied IDs and allowed states",async t=>{
+ const checklist=[{key:"list/pole",name:"登山杖",list:"装备",availability:"needed",packed:false},{key:"list/bread",name:"面包",list:"路餐",availability:"owned",packed:false}];
+ t.mock.method(globalThis,"fetch",async(url,options)=>{
+  const input=JSON.parse(JSON.parse(options.body).messages[1].content);
+  assert.equal(input.checklist.length,2);assert.equal(input.checklist[0].name,"登山杖");
+  return Response.json({choices:[{message:{content:JSON.stringify({reply:"建议更新登山杖。",patch:{},action:"delete",checklistChanges:[{key:"list/pole",status:"bought"},{key:"list/bread",status:"delete"},{key:"other/unknown",status:"packed"}]})},finish_reason:"stop"}]});
+ });
+ const {status,data}=await request("/chat",{message:"登山杖买好了",checklist});
+ assert.equal(status,200);assert.deepEqual(data.checklistChanges,[{key:"list/pole",status:"bought"}]);assert.equal(data.action,"none");
+});
+test("companion rejects ambiguous duplicate checklist edits",async t=>{
+ t.mock.method(globalThis,"fetch",async()=>Response.json({choices:[{message:{content:JSON.stringify({reply:"确认状态",checklistChanges:[{key:"list/pole",status:"bought"},{key:"list/pole",status:"packed"}]})},finish_reason:"stop"}]}));
+ const {status,data}=await request("/chat",{message:"登山杖",checklist:[{key:"list/pole",name:"登山杖"}]});
+ assert.equal(status,200);assert.deepEqual(data.checklistChanges,[]);
+});
