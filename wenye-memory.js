@@ -17,5 +17,23 @@ function context(){if(!enabled())return null;const d=read(),p=profile();const wa
 function update(expected,patch){const old=profile();if(JSON.stringify(old)!==JSON.stringify(expected))throw Error("偏好已变化，请重新确认。");const d=read();
  for(const [k,v] of Object.entries(patch)){if(!Object.hasOwn(limits,k)||typeof v!=="string"||v.length>limits[k])throw Error("记忆字段无效");}
  d.profile={...d.profile,...patch};localStorage.setItem(KEY,JSON.stringify(d));return profile();}
-root.WenyeMemory={labels,limits,enabled,setEnabled,profile,context,update};
+
+function greeting(data,now=new Date()){
+ if(!data)return "";
+ const w=data.walks?.[0],p=data.profile||{};
+ if(w&&typeof w.route==="string"&&w.route.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(w.date)){
+ const time=Date.parse(w.date+"T00:00:00Z"),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ const days=Math.floor((today-time)/86400000);
+ if(Number.isFinite(days)&&days>=0&&days<=14){
+ const route=w.route.trim().slice(0,60),distance=typeof w.distance==="number"&&w.distance>0&&w.distance<=200?"，记录了"+w.distance+"公里":"";
+ if(["4","5"].includes(w.effort))return "你在记忆本里记录了「"+route+"」"+distance+"，吃力程度比较高。下次想安排轻松一些，还是先聊聊新的目标？";
+ return "还记得你记录的「"+route+"」"+distance+"。下一次想探索新地方，还是沿着喜欢的路线继续走？";
+ }
+ }
+ if(typeof p.preferences==="string"&&p.preferences.trim())return "你的记忆本里有风景与强度偏好。今天想沿用这些偏好，还是换一种体验？";
+ if(typeof p.gear==="string"&&p.gear.trim())return "记忆本里已经记录了你的装备。今天想准备新行程，还是先检查装备？";
+ return "";
+}
+
+root.WenyeMemory={labels,limits,enabled,setEnabled,profile,context,update,greeting};
 })(window);
