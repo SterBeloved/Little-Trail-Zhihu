@@ -49,6 +49,7 @@ function updateContext(){
  const full=parts.join('\n\n');$('#context').value=active?full:'';$('#apply').disabled=!active||full.length>950;if(active&&full.length>950)message('引用摘要超過950字元，請減少所選記錄或偏好後再套用。');
 }
 function render(){
+ window.WenyePassport?.refresh(state.walks);
  $('#walks').replaceChildren();const sorted=[...state.walks].sort((a,b)=>b.date.localeCompare(a.date));
  $('#totals').textContent=sorted.length+' walks saved · 已記錄 '+sorted.length+' 次徒步';
  if(!sorted.length)$('#walks').append(el('p','Your first walk belongs here.／從第一條徒步記錄開始。'));
