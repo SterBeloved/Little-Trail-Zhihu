@@ -125,3 +125,15 @@ test("companion rejects ambiguous duplicate checklist edits",async t=>{
  const {status,data}=await request("/chat",{message:"登山杖",checklist:[{key:"list/pole",name:"登山杖"}]});
  assert.equal(status,200);assert.deepEqual(data.checklistChanges,[]);
 });
+
+test("companion memory is opt-in and excludes unsupported data",async t=>{
+ t.mock.method(globalThis,"fetch",async(url,options)=>{
+ const input=JSON.parse(JSON.parse(options.body).messages[1].content);
+ if(input.memory){assert.deepEqual(input.memory.profile,{preferences:"森林"});assert.deepEqual(input.memory.walks,[{route:"山路",date:"2026-11-29",distance:20}]);}
+ return Response.json({choices:[{message:{content:JSON.stringify({reply:"建议记住。",memoryPatch:{preferences:"森林与摄影",food:"",nickname:"不应保存",gear:"x".repeat(301)}})},finish_reason:"stop"}]});
+ });
+ const off=await request("/chat",{message:"记住我喜欢森林"});
+ assert.equal(off.status,200);assert.deepEqual(off.data.memoryPatch,{});
+ const on=await request("/chat",{message:"记住我喜欢森林和摄影",memory:{profile:{preferences:"森林",nickname:"private"},walks:[{route:"山路",date:"2026-11-29",distance:20,heart:150,recovery:"private"}]}});
+ assert.equal(on.status,200);assert.deepEqual(on.data.memoryPatch,{preferences:"森林与摄影",food:""});
+});
