@@ -2,7 +2,7 @@
 "use strict";
 const files={idle:"待机_5秒_320x320_20fps_透明.gif",hello:"打招呼_4秒_320x320_20fps_透明.gif",work:"电脑_6秒_320x320_20fps_透明.gif",wander:"晃悠_320x320_3秒_20fps_透明.gif",sleep:"瞌睡_5秒_320x320_20fps_透明.gif",play:"运球_4秒_320x320_20fps_透明.gif"};
 const root=document.createElement("aside");root.id="wenye-kanshan";root.setAttribute("aria-label","看山陪伴");
-root.innerHTML='<button type="button" class="ks-launch" aria-label="打开看山陪伴" aria-expanded="false" aria-controls="ks-panel"><img alt="" decoding="async"><span class="ks-name">看山</span></button><section id="ks-panel" hidden><header class="ks-head"><div><strong>看山</strong><small>你的山野旅伴</small></div><button type="button" class="ks-close" aria-label="收起聊天">×</button></header><div class="ks-messages" role="log" aria-live="polite"></div><div class="ks-quick"><button type="button" data-target="plan-form">规划徒步</button><button type="button" data-target="trail-insights">知友经验</button><a href="journal.html">徒步档案</a></div><p class="ks-note">发送消息会将当前规划表及最近对话传至模型服务，请勿填写敏感信息。</p><form class="ks-compose"><input maxlength="1200" autocomplete="off" placeholder="告诉看山你想做什么" aria-label="给看山留言"><button type="submit">发送</button></form><label class="ks-motion"><input type="checkbox">减少动画</label></section>';
+root.innerHTML='<button type="button" class="ks-launch" aria-label="打开看山陪伴" aria-expanded="false" aria-controls="ks-panel"><img alt="" decoding="async"><span class="ks-name">看山</span></button><section id="ks-panel" hidden><header class="ks-head"><div><strong>看山</strong><small>你的山野旅伴</small></div><button type="button" class="ks-close" aria-label="收起聊天">×</button></header><div class="ks-messages" role="log" aria-live="polite"></div><div class="ks-quick"><button type="button" data-target="plan-form">规划徒步</button><button type="button" data-target="trail-insights">知友经验</button><a href="journal.html">徒步档案</a></div><p class="ks-note">发送消息会将当前规划表、最多60项清单及最近对话传至模型服务，请勿填写敏感信息。</p><form class="ks-compose"><input maxlength="1200" autocomplete="off" placeholder="告诉看山你想做什么" aria-label="给看山留言"><button type="submit">发送</button></form><label class="ks-motion"><input type="checkbox">减少动画</label></section>';
 document.body.append(root);
 const launch=root.querySelector(".ks-launch"),img=launch.querySelector("img"),panel=root.querySelector("#ks-panel"),log=root.querySelector(".ks-messages"),motion=root.querySelector(".ks-motion input");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");motion.checked=reduced.matches;
@@ -55,9 +55,32 @@ function offerAction(action){
  };
 }
 
-function propose(patch,base,rev,id,action){
+
+function checklistSnapshot(){try{return window.TrailChecklist?.companionRead()||null;}catch{return null;}}
+const statusLabels={owned:"已有",needed:"待买",bought:"已买",packed:"已装包",unpacked:"未装包"};
+function offerChecklist(expected,changes,next){
+ if(!Array.isArray(changes)||!changes.length){next();return;}
+ if(!expected||!Array.isArray(expected.items)||JSON.stringify(checklistSnapshot())!==JSON.stringify(expected)){add("清单已变化或暂不可读取，请重新告诉我需要修改的物品。");return;}
+ const keys=new Set();
+ if(changes.length>10||!changes.every(c=>{if(!c||keys.has(c.key)||!Object.hasOwn(statusLabels,c.status)||!expected.items.some(i=>i.key===c.key))return false;keys.add(c.key);return true;})){add("无法确认清单物品或状态，未修改。");return;}
+ clearPatch();const box=document.createElement("div");box.className="ks-patch";
+ const title=document.createElement("strong");title.textContent="看山建议更新准备清单";box.append(title);
+ for(const c of changes){const i=expected.items.find(i=>i.key===c.key),row=document.createElement("p");row.textContent=i.list+" · "+i.name+(i.quantity?"（"+i.quantity+"）":"")+"："+statusLabels[i.availability]+" / "+(i.packed?"已装包":"未装包")+" → "+statusLabels[c.status]+(c.status==="packed"&&i.availability==="needed"?"（同时标为已有）":c.status==="needed"?"（同时取消装包）":"");box.append(row);}
+ const buttons=document.createElement("div");buttons.className="ks-patch-actions";const yes=document.createElement("button"),no=document.createElement("button");yes.type=no.type="button";yes.textContent="确认修改清单";no.textContent="暂不修改";buttons.append(yes,no);box.append(buttons);log.append(box);pendingPatch=box;log.scrollTop=log.scrollHeight;
+ no.onclick=()=>{clearPatch();add("好，清单保持原样。");};
+ yes.onclick=()=>{
+  if(busy()||tripId()!==expected.tripId){clearPatch();add("正在执行其他任务或已切换行程，请重新确认。");return;}
+  const result=window.TrailChecklist?.companionApply(expected,changes);
+  clearPatch();if(!result?.ok){add(result?.error||"清单服务不可用，未修改。");return;}
+  add("已更新 "+result.count+" 项准备事项，原清单也已同步。");
+  history.push({role:"assistant",content:"用户已确认更新 "+result.count+" 项准备事项。"});history=history.slice(-8);next();
+ };
+}
+
+function propose(patch,base,rev,id,action,expected,checklistChanges){
+ const next=()=>offerChecklist(expected,checklistChanges,()=>offerAction(action));
  const changes=Object.entries(patch||{}).filter(([k,v])=>valid(k,v)&&base[k]!==v);
- if(!changes.length){offerAction(action);return;}
+ if(!changes.length){next();return;}
  clearPatch();const box=document.createElement("div");box.className="ks-patch";
  const title=document.createElement("strong");title.textContent="看山建议修改";box.append(title);
  for(const [k,v] of changes){const row=document.createElement("p");row.textContent=labels[k]+"："+display(k,base[k])+" → "+display(k,v);box.append(row);}
@@ -71,13 +94,13 @@ function propose(patch,base,rev,id,action){
   // Existing form listeners persist the draft and update derived state.
   for(const [k] of changes){const el=k==="hiking_party"?form.querySelector('input[name="hiking_party"]:checked'):form.elements.namedItem(k);el?.dispatchEvent(new Event("input",{bubbles:true}));el?.dispatchEvent(new Event("change",{bubbles:true}));}
   clearPatch();add("已将这些内容填入原规划表，你仍然可以手动调整。请查看页面的行程保存提示。");
-  history.push({role:"assistant",content:"用户已确认并应用本次表单修改。"});offerAction(action);
+  history.push({role:"assistant",content:"用户已确认并应用本次表单修改。"});next();
  });
 }
 compose.addEventListener("submit",async e=>{
  e.preventDefault();const message=entry.value.trim();if(!message||requestController)return;
  if(document.querySelector("#run-panel:not([hidden])")){add("正在生成行程，完成后我们再聊。");return;}
- clearPatch();const base=snapshot(),rev=revision,id=tripId(),previous=history.slice(-8);
+ clearPatch();const base=snapshot(),rev=revision,id=tripId(),previous=history.slice(-8),checklist=checklistSnapshot();
  const controller=new AbortController();requestController=controller;entry.value="";send.disabled=true;entry.disabled=true;add(message,"user");show("work");
  let timeout;
  try{
@@ -85,13 +108,13 @@ compose.addEventListener("submit",async e=>{
   if(!endpoint.pathname.endsWith("/chat"))throw Error("对话服务地址尚未配置");
   const headers=await window.WenyeAccess.headers(controller.signal);
   timeout=setTimeout(()=>controller.abort(),45000);
-  const r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({message,current:base,history:previous}),signal:controller.signal});
+  const r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({message,current:base,history:previous,checklist:checklist?.items.slice(0,60).map(i=>({key:i.key,list:String(i.list||"").slice(0,100),name:String(i.name||"").slice(0,100),quantity:String(i.quantity||"").slice(0,40),availability:i.availability,packed:i.packed}))||[]}),signal:controller.signal});
   const data=await r.json();if(!r.ok)throw Error(data.error||"对话服务暂时不可用");
   if(controller.signal.aborted||tripId()!==id)return;
   if(typeof data.reply!=="string")throw Error("没有收到有效回复");
   add(data.reply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});history=history.slice(-8);
-  if(revision===rev&&JSON.stringify(snapshot())===JSON.stringify(base))propose(data.patch,base,rev,id,data.action);
-  else if(Object.keys(data.patch||{}).length)add("你在等待期间修改了表单，我没有覆盖这些内容。");
+  if(revision===rev&&JSON.stringify(snapshot())===JSON.stringify(base))propose(data.patch,base,rev,id,data.action,checklist,data.checklistChanges);
+  else if(Object.keys(data.patch||{}).length||data.checklistChanges?.length||data.action!=="none")add("你在等待期间修改了表单，我没有覆盖这些内容。");
  }catch(err){if(tripId()===id){add(err.name==="AbortError"?"这次对话已停止。":("暂时无法回复："+err.message));if(!entry.value)entry.value=message;}}
  finally{clearTimeout(timeout);requestController=null;entry.disabled=false;send.disabled=false;show(rest());if(open)entry.focus();}
 });
