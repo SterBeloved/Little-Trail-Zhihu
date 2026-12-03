@@ -1,0 +1,43 @@
+/* Wenye visual refresh. Layout and component surfaces only; no body/sky palette changes. */
+@media screen{
+.bottom-tabs{box-sizing:border-box;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px;gap:4px;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:rgba(250,249,242,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 24px rgba(51,70,59,.10)}
+.bottom-tabs a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;position:relative;min-width:0;min-height:48px;padding:5px 4px;border-radius:15px;font-size:12px;line-height:1.3;color:#465b4d;white-space:nowrap}
+.bottom-tabs a[aria-current=page]{background:#33463b;color:#fff}
+.bottom-tabs a:hover:not([aria-current=page]){background:rgba(220,228,214,.7)}
+.bottom-tabs .nav-icon{width:22px;height:22px;display:block;flex-shrink:0}
+.bottom-tabs .team-badge{position:absolute;top:2px;right:4px}
+.planner-shell,.run-panel,.result-panel,.ti-shell,.trip-manager,#shopping-checklists,.trip-prep{border-radius:22px;background:rgba(250,249,242,.89);border:1px solid rgba(255,255,255,.83);box-shadow:0 6px 24px rgba(51,70,59,.055)}
+.planner-shell{overflow:hidden}
+.outing-note{background:rgba(220,228,214,.78)}
+.form-side input:not([type=radio]):not([type=checkbox]),.form-side textarea,.form-side select,#transport_mode{border-radius:12px}
+.choice,.effort-card,.segment span,.gentle-note,.result-reminder,.plan-section details{border-radius:12px}
+.primary,.result-actions button,.trip-manager button,.trip-chip,.checklist-row button{border-radius:12px}
+#ks-panel{border-radius:22px;background:rgba(250,249,242,.97);box-shadow:0 10px 32px rgba(51,70,59,.12)}
+#ks-panel .ks-memory{border:1px solid #d3d8c8;border-radius:12px;padding:10px;margin-top:10px}
+#ks-panel .ks-memory summary{cursor:pointer;font-size:13px}
+#ks-panel .ks-memory-editor label{display:block;font-size:12px;margin:9px 0}
+#ks-panel .ks-memory-editor textarea{width:100%;min-height:48px;border-radius:10px;font-size:14px}
+#ks-panel .ks-memory input[type=checkbox]{display:inline-block;width:auto;min-height:0;margin-right:6px}
+#ks-panel .ks-memory p{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+#ks-panel .ks-memory-editor button{min-height:36px;border:1px solid #b6c5b5;border-radius:10px;padding:6px 12px;background:#e7eee4;color:#30473b}
+#ks-panel .ks-compose input{font-size:16px;min-height:44px}
+#ks-panel .ks-compose button{min-width:44px;min-height:44px}
+body.wenye-nav-ready>main>section:not(#wenye-passport):not(#record-section):not(.intro),body.wenye-nav-ready #departure-content>section:not(#wenye-walk){border-radius:20px}
+@media(min-width:900px){
+body.wenye-nav-ready{padding-left:100px;padding-bottom:24px}
+.bottom-tabs{left:16px;right:auto;top:24px;bottom:auto;width:76px;flex-direction:column;gap:8px;padding:7px;border-radius:24px}
+.bottom-tabs a{flex:none;min-height:66px;font-size:11px;white-space:normal}
+.bottom-tabs .nav-icon{width:23px;height:23px}
+body.wenye-nav-ready .form-footer{bottom:0}
+body.wenye-nav-ready #toast{bottom:24px}
+}
+@media(max-width:899px){
+body.wenye-nav-ready{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body.wenye-nav-ready .form-footer{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+body.wenye-nav-ready.keyboard-open .form-footer{bottom:0}
+#wenye-kanshan{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+#ks-panel{max-height:calc(100dvh - 220px)}
+body.wenye-nav-ready #toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.bottom-tabs{scroll-behavior:auto}}
+}
