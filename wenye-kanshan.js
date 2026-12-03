@@ -2,7 +2,7 @@
 "use strict";
 const files={idle:"待机_5秒_320x320_20fps_透明.gif",hello:"打招呼_4秒_320x320_20fps_透明.gif",work:"电脑_6秒_320x320_20fps_透明.gif",wander:"晃悠_320x320_3秒_20fps_透明.gif",sleep:"瞌睡_5秒_320x320_20fps_透明.gif",play:"运球_4秒_320x320_20fps_透明.gif"};
 const root=document.createElement("aside");root.id="wenye-kanshan";root.setAttribute("aria-label","看山陪伴");
-root.innerHTML='<button type="button" class="ks-launch" aria-label="打开看山陪伴" aria-expanded="false" aria-controls="ks-panel"><img alt="" decoding="async"><span class="ks-name">看山</span></button><section id="ks-panel" hidden><header class="ks-head"><div><strong>看山</strong><small>你的山野旅伴</small></div><button type="button" class="ks-close" aria-label="收起聊天">×</button></header><div class="ks-messages" role="log" aria-live="polite"></div><div class="ks-quick"><button type="button" data-target="plan-form">规划徒步</button><button type="button" data-target="trail-insights">知友经验</button><a href="journal.html">徒步档案</a></div><p class="ks-note">发送消息会将当前规划表、最多60项清单及最近对话传至模型服务，请勿填写敏感信息。</p><form class="ks-compose"><input maxlength="1200" autocomplete="off" placeholder="告诉看山你想做什么" aria-label="给看山留言"><button type="submit">发送</button></form><label class="ks-motion"><input type="checkbox">减少动画</label></section>';
+root.innerHTML='<button type="button" class="ks-launch" aria-label="打开看山陪伴" aria-expanded="false" aria-controls="ks-panel"><img alt="" decoding="async"><span class="ks-name">看山</span></button><section id="ks-panel" hidden><header class="ks-head"><div><strong>看山</strong><small>你的山野旅伴</small></div><button type="button" class="ks-close" aria-label="收起聊天">×</button></header><div class="ks-messages" role="log" aria-live="polite"></div><div class="ks-quick"><button type="button" data-target="plan-form">规划徒步</button><button type="button" data-target="trail-insights">知友经验</button><a href="journal.html">徒步档案</a></div><p class="ks-note">发送消息会将当前规划表、最多60项清单、最近对话及已开启的记忆传至模型服务，请勿填写敏感信息。</p><form class="ks-compose"><input maxlength="1200" autocomplete="off" placeholder="告诉看山你想做什么" aria-label="给看山留言"><button type="submit">发送</button></form><label class="ks-motion"><input type="checkbox">减少动画</label></section>';
 document.body.append(root);
 const launch=root.querySelector(".ks-launch"),img=launch.querySelector("img"),panel=root.querySelector("#ks-panel"),log=root.querySelector(".ks-messages"),motion=root.querySelector(".ks-motion input");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");motion.checked=reduced.matches;
@@ -56,6 +56,27 @@ function offerAction(action){
 }
 
 
+
+const memory=window.WenyeMemory;
+const memoryBox=document.createElement("details");memoryBox.className="ks-memory";const memoryTitle=document.createElement("summary");memoryTitle.textContent="看山的记忆本";memoryBox.append(memoryTitle);
+const memoryBody=document.createElement("div");memoryBox.append(memoryBody);panel.querySelector(".ks-note").before(memoryBox);
+function renderMemory(){
+ memoryBody.replaceChildren();
+ if(!memory){memoryBody.textContent="记忆模块不可用。";return;}
+ try{
+ const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=memory.enabled();label.append(check,document.createTextNode("允许看山引用长期偏好与近期徒步经历"));memoryBody.append(label);
+ check.onchange=()=>{try{memory.setEnabled(check.checked);clearPatch();history=[];requestController?.abort();renderMemory();add(check.checked?"以后聊天时，我可以参考你允许使用的徒步记忆。":"已关闭记忆引用，并清空本次对话上下文。原档案仍在本机。");}catch{renderMemory();add("未能保存记忆设置。");}};
+ const note=document.createElement("p");note.textContent="与徒步档案共享。本次需求优先。开启后，发送消息时会将以下偏好及最近三次允许引用的记录摘要发送给模型。关闭不会删除原档案。";memoryBody.append(note);
+ const base=memory.profile();const editor=document.createElement("form");editor.className="ks-memory-editor";
+ for(const [key,labelText] of Object.entries(memory.labels)){const field=document.createElement("label");field.textContent=labelText;const input=document.createElement("textarea");input.name=key;input.maxLength=memory.limits[key];input.rows=2;input.value=base[key];field.append(input);editor.append(field);}
+ const save=document.createElement("button");save.type="submit";save.textContent="保存偏好";editor.append(save);editor.onsubmit=e=>{e.preventDefault();try{memory.update(base,Object.fromEntries(new FormData(editor)));clearPatch();history=[];requestController?.abort();renderMemory();add("长期偏好已保存到本地徒步档案。");}catch(err){add(err.message);}};memoryBody.append(editor);
+ const data=memory.context();const list=document.createElement("div");if(data){const heading=document.createElement("strong");heading.textContent="本次允许引用的历史经历";list.append(heading);for(const w of data.walks){const p=document.createElement("p");p.textContent=[w.date,w.route,Number.isFinite(w.distance)?w.distance+"公里":null,Number.isFinite(w.hours)?w.hours+"小时":null,w.effort?"吃力程度 "+w.effort+"/5":null].filter(Boolean).join(" · ");list.append(p);}if(!data.walks.length)list.append(document.createTextNode("暂无允许引用的经历。"));}memoryBody.append(list);
+ const link=document.createElement("a");link.href="journal.html";link.textContent="管理历史记录及引用权限";memoryBody.append(link);
+ }catch{memoryBody.textContent="无法读取本地记忆，请检查徒步档案。";}
+}
+memoryBox.addEventListener("toggle",()=>{if(memoryBox.open)renderMemory();});
+function memorySnapshot(){try{return memory?.context()||null;}catch{return null;}}
+
 function checklistSnapshot(){try{return window.TrailChecklist?.companionRead()||null;}catch{return null;}}
 const statusLabels={owned:"已有",needed:"待买",bought:"已买",packed:"已装包",unpacked:"未装包"};
 function offerChecklist(expected,changes,next){
@@ -100,7 +121,7 @@ function propose(patch,base,rev,id,action,expected,checklistChanges){
 compose.addEventListener("submit",async e=>{
  e.preventDefault();const message=entry.value.trim();if(!message||requestController)return;
  if(document.querySelector("#run-panel:not([hidden])")){add("正在生成行程，完成后我们再聊。");return;}
- clearPatch();const base=snapshot(),rev=revision,id=tripId(),previous=history.slice(-8),checklist=checklistSnapshot();
+ clearPatch();const base=snapshot(),rev=revision,id=tripId(),previous=history.slice(-8),checklist=checklistSnapshot(),memoryContext=memorySnapshot();
  const controller=new AbortController();requestController=controller;entry.value="";send.disabled=true;entry.disabled=true;add(message,"user");show("work");
  let timeout;
  try{
@@ -108,9 +129,9 @@ compose.addEventListener("submit",async e=>{
   if(!endpoint.pathname.endsWith("/chat"))throw Error("对话服务地址尚未配置");
   const headers=await window.WenyeAccess.headers(controller.signal);
   timeout=setTimeout(()=>controller.abort(),45000);
-  const r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({message,current:base,history:previous,checklist:checklist?.items.slice(0,60).map(i=>({key:i.key,list:String(i.list||"").slice(0,100),name:String(i.name||"").slice(0,100),quantity:String(i.quantity||"").slice(0,40),availability:i.availability,packed:i.packed}))||[]}),signal:controller.signal});
+  const r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({message,current:base,history:previous,memory:memoryContext,checklist:checklist?.items.slice(0,60).map(i=>({key:i.key,list:String(i.list||"").slice(0,100),name:String(i.name||"").slice(0,100),quantity:String(i.quantity||"").slice(0,40),availability:i.availability,packed:i.packed}))||[]}),signal:controller.signal});
   const data=await r.json();if(!r.ok)throw Error(data.error||"对话服务暂时不可用");
-  if(controller.signal.aborted||tripId()!==id)return;
+  if(controller.signal.aborted||tripId()!==id||JSON.stringify(memorySnapshot())!==JSON.stringify(memoryContext))return;
   if(typeof data.reply!=="string")throw Error("没有收到有效回复");
   add(data.reply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});history=history.slice(-8);
   if(revision===rev&&JSON.stringify(snapshot())===JSON.stringify(base))propose(data.patch,base,rev,id,data.action,checklist,data.checklistChanges);
