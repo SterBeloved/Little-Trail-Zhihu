@@ -98,8 +98,22 @@ function offerChecklist(expected,changes,next){
  };
 }
 
-function propose(patch,base,rev,id,action,expected,checklistChanges){
- const next=()=>offerChecklist(expected,checklistChanges,()=>offerAction(action));
+
+function offerMemory(expected,patch,next){
+ const changes=Object.entries(patch||{});if(!changes.length){next();return;}
+ if(!expected||!memory||!memory.enabled()||JSON.stringify(memorySnapshot())!==JSON.stringify(expected)){add("记忆设置或内容已改变，请重新确认。");return;}
+ if(!changes.every(([k,v])=>Object.hasOwn(memory.limits,k)&&typeof v==="string"&&v.length<=memory.limits[k])){add("记忆建议格式无效，未保存。");return;}
+ const edits=changes.filter(([k,v])=>expected.profile[k]!==v);if(!edits.length){next();return;}
+ clearPatch();const box=document.createElement("div");box.className="ks-patch";
+ const title=document.createElement("strong");title.textContent="看山建议记住";box.append(title);
+ for(const [k,v] of edits){const row=document.createElement("p");row.textContent=memory.labels[k]+"："+(expected.profile[k]||"未记录")+" → "+(v||"清除");box.append(row);}
+ const buttons=document.createElement("div");buttons.className="ks-patch-actions";const yes=document.createElement("button"),no=document.createElement("button");yes.type=no.type="button";yes.textContent="确认记住";no.textContent="不保存";buttons.append(yes,no);box.append(buttons);log.append(box);pendingPatch=box;log.scrollTop=log.scrollHeight;
+ no.onclick=()=>{clearPatch();add("好，长期偏好不变。");};
+ yes.onclick=()=>{if(busy()||!memory.enabled()||JSON.stringify(memorySnapshot())!==JSON.stringify(expected)){clearPatch();add("记忆已变化，请重新确认。");return;}try{memory.update(expected.profile,Object.fromEntries(edits));clearPatch();if(memoryBox.open)renderMemory();history=[];add("已保存到本地记忆本。下次仍以你的当次需求为准。");next();}catch(err){clearPatch();add(err.message||"未能保存记忆。");}};
+}
+
+function propose(patch,base,rev,id,action,expected,checklistChanges,memoryContext,memoryPatch){
+ const next=()=>offerChecklist(expected,checklistChanges,()=>offerMemory(memoryContext,memoryPatch,()=>offerAction(action)));
  const changes=Object.entries(patch||{}).filter(([k,v])=>valid(k,v)&&base[k]!==v);
  if(!changes.length){next();return;}
  clearPatch();const box=document.createElement("div");box.className="ks-patch";
@@ -134,8 +148,8 @@ compose.addEventListener("submit",async e=>{
   if(controller.signal.aborted||tripId()!==id||JSON.stringify(memorySnapshot())!==JSON.stringify(memoryContext))return;
   if(typeof data.reply!=="string")throw Error("没有收到有效回复");
   add(data.reply);history.push({role:"user",content:message},{role:"assistant",content:data.reply});history=history.slice(-8);
-  if(revision===rev&&JSON.stringify(snapshot())===JSON.stringify(base))propose(data.patch,base,rev,id,data.action,checklist,data.checklistChanges);
-  else if(Object.keys(data.patch||{}).length||data.checklistChanges?.length||data.action!=="none")add("你在等待期间修改了表单，我没有覆盖这些内容。");
+  if(revision===rev&&JSON.stringify(snapshot())===JSON.stringify(base))propose(data.patch,base,rev,id,data.action,checklist,data.checklistChanges,memoryContext,data.memoryPatch);
+  else if(Object.keys(data.patch||{}).length||data.checklistChanges?.length||Object.keys(data.memoryPatch||{}).length||data.action!=="none")add("你在等待期间修改了表单，我没有覆盖这些内容。");
  }catch(err){if(tripId()===id){add(err.name==="AbortError"?"这次对话已停止。":("暂时无法回复："+err.message));if(!entry.value)entry.value=message;}}
  finally{clearTimeout(timeout);requestController=null;entry.disabled=false;send.disabled=false;show(rest());if(open)entry.focus();}
 });
