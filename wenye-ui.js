@@ -1,0 +1,7 @@
+/* Enhance existing navigation without replacing anchors, badges or routing. */
+(()=>{"use strict";const paths={"index.html":"M3 18 9 7l5 8 3-5 4 8H3z","teams.html":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8","journal.html":"M5 3h13a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2zM8 8h8M8 12h8M8 16h5"};
+const labels={"index.html":"路线推荐","teams.html":"队伍","journal.html":"徒步记录"};const ns="http://www.w3.org/2000/svg";
+const nav=document.querySelector(".bottom-tabs");if(!nav)return;
+for(const a of nav.querySelectorAll("a")){const file=new URL(a.href,location.href).pathname.split("/").pop();if(!paths[file])continue;const badge=a.querySelector(".team-badge");const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","nav-icon");svg.setAttribute("aria-hidden","true");const p=document.createElementNS(ns,"path");p.setAttribute("d",paths[file]);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.65");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);const title=document.createElement("span");title.textContent=labels[file];a.replaceChildren(svg,title);if(badge)a.append(badge);}
+document.body.classList.add("wenye-nav-ready");
+})();
