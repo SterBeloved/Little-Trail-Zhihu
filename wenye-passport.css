@@ -1,0 +1,19 @@
+/* Passport: scoped, responsive journal insert. */
+#wenye-passport{background:#f4eee1;color:#374c3d;border:1px solid #cfc4ad;border-radius:8px;padding:clamp(18px,4vw,36px);margin:24px 0}
+#wenye-passport .passport-kicker{font-size:11px;letter-spacing:.21em;text-align:center;color:#746954}
+#wenye-passport h2{text-align:center;font-family:"Noto Serif SC",serif;margin:10px 0}
+#wenye-passport .passport-intro{text-align:center;color:#746954;font-size:13px}
+.passport-totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid #cfc4ad;padding:16px 0;margin:20px 0;text-align:center}
+.passport-totals strong{display:block;font-size:28px;font-family:"Cormorant Garamond",serif}
+.passport-totals small{display:block;font-size:11px;color:#746954}
+#passport-stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}
+.passport-stamp-card{position:relative;border:1px solid #cfc4ad;border-radius:5px;padding:16px 12px;text-align:center;background:#faf6ed;min-width:0}
+.passport-number{font-size:10px;color:#746954;letter-spacing:.1em}
+.passport-seal{width:132px;height:132px;box-sizing:border-box;border:4px double currentColor;outline:1px dashed currentColor;outline-offset:3px;border-radius:50%;margin:16px auto;color:#58725b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.passport-seal[data-variant="1"]{color:#99694a}.passport-seal[data-variant="2"]{color:#526b78}
+.passport-seal span{font-size:10px;letter-spacing:.1em}
+.passport-seal svg{width:88px;height:52px}
+.passport-stamp-card h3{font-size:16px;overflow-wrap:anywhere;margin:10px 0 4px}
+.passport-stamp-card p,.passport-stamp-card a{font-size:12px;overflow-wrap:anywhere}
+#passport-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}
+.passport-empty{grid-column:1/-1;text-align:center;padding:16px;color:#746954}
