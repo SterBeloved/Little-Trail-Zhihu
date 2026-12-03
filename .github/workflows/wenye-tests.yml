@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test zhihu-backend/worker.test.mjs
+      - run: node --test zhihu-backend/*.test.mjs
       - name: Check frontend JavaScript syntax
         run: |
           for f in ./*.js; do node --check "$f"; done
