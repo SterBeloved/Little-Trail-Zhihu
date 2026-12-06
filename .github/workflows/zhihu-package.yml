@@ -31,7 +31,9 @@ jobs:
       - name: Inspect isolated static deployment source
         run: |
           python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/collection_data.py --project-root _delivery/Little-Trail-Zhihu begin
-          python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/inspect_node_project.py --root _delivery/Little-Trail-Zhihu --output _delivery/Little-Trail-Zhihu/_tmp/deploy-plan.json
+          python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/inspect_node_project.py --root _delivery/Little-Trail-Zhihu --output _delivery/Little-Trail-Zhihu/_tmp/deploy-plan.json || inspect_status=$?
+          cat _delivery/Little-Trail-Zhihu/_tmp/deploy-plan.json
+          exit ${inspect_status:-0}
           cat _delivery/Little-Trail-Zhihu/_tmp/deploy-plan.json
           python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/validate_deploy_output.py --plan-only _delivery/Little-Trail-Zhihu/_tmp
       - uses: actions/upload-artifact@v4
