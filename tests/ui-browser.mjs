@@ -17,6 +17,22 @@ try{
   assert.equal(await page.locator('.ui-hero-companion .ks-launch img').isVisible(),true);
   assert.match(await page.locator('.ui-hero-companion .ks-launch img').getAttribute('src'),/gif$/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'homepage must not overflow '+label);
+  await page.locator('.ui-scenic-card').first().waitFor();
+  assert.equal(await page.locator('.ui-scenic-card').count(),4);
+  assert.equal(await page.locator('#wenye-global-sky').evaluate(n=>getComputedStyle(n).position),'fixed');
+  const firstRoute=await page.locator('.ui-scenic-card').first().getAttribute('data-route');
+  await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();
+  assert.notEqual(await page.locator('.ui-scenic-card').first().getAttribute('data-route'),firstRoute);
+  await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();
+  assert.equal(await page.locator('.ui-scenic-card').first().getAttribute('data-route'),firstRoute);
+  await page.locator('.ui-scenic-card').first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>{const img=document.querySelector('.ui-scenic-card img');return img.complete&&img.naturalWidth>0;});
+  await page.locator('.ui-scenic-card').first().click();
+  await page.getByRole('dialog').waitFor();
+  await page.getByRole('heading',{name:'为什么推荐',exact:true}).waitFor();
+  assert.match(await page.locator('.ui-photo-credit').innerText(),/CC/);
+  await page.getByRole('button',{name:'关闭路线详情',exact:true}).click();
+  await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:'test-results/'+label+'-home.png',fullPage:true});
   const palette={dawn:'#8fb8e0',day:'#0e8f6e',dusk:'#8eb7ff',night:'#062a4a',blue:'#1e2a5a'};
   for(const [phase,color]of Object.entries(palette))assert.equal(await page.evaluate(({phase})=>{document.body.dataset.sky=phase;return getComputedStyle(document.body).getPropertyValue('--sky-a').trim();},{phase}),color);
@@ -65,4 +81,14 @@ try{
   console.log(label+': navigation, real-data views, planner persistence, chat handoff, trip modules, archive and unchanged sky palettes passed');
   await context.close();
  }
+ const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();await page.goto(route);
+ await page.locator('.bottom-tabs [data-ui-nav=itinerary]').click();await page.locator('#destination').fill('保留原有草稿');
+ const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
+ await page.locator('.bottom-tabs [data-ui-nav=home]').click();await page.locator('.ui-scenic-card').first().click();
+ await page.getByRole('button',{name:'用这条路线开始规划 ↗',exact:true}).click();
+ await page.locator('#destination').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
+ assert.equal(after.trips.length,before.trips.length+1);assert.deepEqual(after.trips.find(t=>t.id===before.active),before.trips.find(t=>t.id===before.active));
+ assert.notEqual(after.active,before.active);assert.match(await page.locator('#destination').inputValue(),/武功山/);
+ await page.goto(route+'journal.html');assert.equal(await page.locator('#wenye-global-sky').count(),1);
+ await context.close();console.log('Inspiration: images, licensed credits, batch cycling, route details, full-screen sky and non-destructive draft creation passed');
 }finally{await browser.close();}

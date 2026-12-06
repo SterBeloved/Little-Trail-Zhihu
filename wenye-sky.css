@@ -23,3 +23,4 @@ body[data-sky="day"] .wenye-clock{background:rgba(255,255,255,.65);padding:4px 8
 @media(max-width:600px){.wenye-hero{min-height:275px;margin:15px 0 20px;padding:52px 12px}.wenye-clock{top:14px;left:14px;font-size:11px}.wenye-tagline{font-size:13px;letter-spacing:.07em}.wenye-topbar-brand{gap:0;flex-direction:column}.wenye-brand-cn{font-size:17px}.wenye-topbar-brand{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.wenye-sky-layer{transition:none}}
 @media print{.wenye-hero{display:none}}
+

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "wugong",
+    "name": "武功山金顶步道",
+    "region": "江西 · 萍乡",
+    "landscape": "高山草甸",
+    "effort": "连续爬升",
+    "description": "沿景区开放步道走向高山草甸，看山脊线从脚下延展开。",
+    "why": "适合想看开阔山景、能接受较长台阶爬升的人。可以按体能缩短往返范围。",
+    "notice": "山脊风大；雷雨时避开暴露地形。这里只推荐景区开放步道，不含野外穿越。",
+    "file": "Wugongshan.jpg",
+    "source": "https://www.wugongshan.cn/page/strategyList%21info.htm?id=1228"
+  },
+  {
+    "id": "huangshan",
+    "name": "黄山始信峰—北海",
+    "region": "安徽 · 黄山",
+    "landscape": "奇松云海",
+    "effort": "台阶起伏",
+    "description": "从始信峰一带走向北海，在松枝与花岗岩之间慢慢找风景。",
+    "why": "适合喜欢山岳摄影的人；可结合景区交通安排山上步行段。",
+    "notice": "山上台阶多，雨雪时留意湿滑；索道与游览段开放情况以景区当日公告为准。",
+    "file": "Pic - HuangShan.jpg",
+    "source": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx"
+  },
+  {
+    "id": "jinbian",
+    "name": "张家界金鞭溪",
+    "region": "湖南 · 张家界",
+    "landscape": "森林溪谷",
+    "effort": "谷地漫步",
+    "description": "沿溪谷仰望砂岩峰林，把登高的冲劲换成森林里的缓步。",
+    "why": "适合更想亲近溪水与林荫的人；谷地路线仍需根据体能安排折返。",
+    "notice": "溪边石面可能湿滑；不要下水或接近野生动物。",
+    "file": "张家界金鞭溪.jpg",
+    "source": "https://www.enghunan.gov.cn/hneng/News/Localnews/202408/t20240802_33420134.html"
+  },
+  {
+    "id": "jiuxi",
+    "name": "杭州九溪—龙井",
+    "region": "浙江 · 杭州",
+    "landscape": "茶山溪流",
+    "effort": "轻松起伏",
+    "description": "从九溪的林荫溪流走向龙井茶山，给周末留一段绿色。",
+    "why": "适合想从城市出发、体验茶山与林间步道的人。可分段走，不必一次走完。",
+    "notice": "雨后涉水与石阶更滑；尊重茶园边界，不进入未开放区域。",
+    "file": "九溪烟树.jpg",
+    "source": "https://ywhz.hangzhou.com.cn/hssj/content/content_6218726.htm"
+  },
+  {
+    "id": "changping",
+    "name": "四姑娘山长坪沟",
+    "region": "四川 · 小金",
+    "landscape": "雪山森林",
+    "effort": "高海拔步行",
+    "description": "在长坪沟开放游览段看雪山、森林与山谷，按状态决定走多远。",
+    "why": "适合想体验高山谷地、愿意预留适应海拔时间的人。",
+    "notice": "有高海拔影响；出现不适应及时折返求助。此推荐不含长坪沟穿毕棚沟等穿越线路。",
+    "file": "Xiaojin, Aba, Sichuan, China - panoramio (52).jpg",
+    "source": "https://www.sgns.cn/understand/cpg"
+  },
+  {
+    "id": "jiuzhai",
+    "name": "九寨沟树正沟栈道",
+    "region": "四川 · 九寨沟",
+    "landscape": "湖泊瀑布",
+    "effort": "分段栈道",
+    "description": "在开放栈道与观景点间慢慢走，看水色与森林把彼此映亮。",
+    "why": "适合偏爱湖泊、瀑布和摄影的人；可结合景区交通选择步行段。",
+    "notice": "地处高海拔地区，冬季可能结冰；只走当日开放栈道。",
+    "file": "Jiuzhaigou Valley 20260511.jpg",
+    "source": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6106-2017-11-28-13"
+  },
+  {
+    "id": "taishan",
+    "name": "泰山红门—中天门",
+    "region": "山东 · 泰安",
+    "landscape": "古道石阶",
+    "effort": "持续登阶",
+    "description": "沿经典登山道走过石阶与古迹，用自己的节奏接近中天门。",
+    "why": "适合喜欢人文山景、能接受持续爬阶的人。以中天门为阶段目标。",
+    "notice": "此卡推荐的是红门至中天门段，不等同于全程登顶；提前确认下撤交通。",
+    "file": "Mount Tai.jpg",
+    "source": "https://tsgw.taian.gov.cn/art/2019/4/28/art_198322_5665476.html"
+  },
+  {
+    "id": "longji",
+    "name": "龙脊平安寨观景步道",
+    "region": "广西 · 龙胜",
+    "landscape": "梯田村寨",
+    "effort": "山坡石阶",
+    "description": "在平安寨周边的观景步道，看梯田顺着山坡铺展。",
+    "why": "适合喜欢田园与村寨景观的人；可结合当地开放观景点安排环线或往返。",
+    "notice": "石阶遇雨湿滑；不踩入梯田，尊重村寨生活与农事。",
+    "file": "LongjiTerraces.jpg",
+    "source": "https://gx.weather.com.cn/guilin/ls/sjly/sjmt/01/1774428.shtml"
+  }
+]

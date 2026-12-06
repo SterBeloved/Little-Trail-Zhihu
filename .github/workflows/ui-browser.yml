@@ -16,6 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Prepare local route photographs
+        run: |
+          python3 -m pip install Pillow
+          python3 scripts/prepare-route-images.py
       - run: node --test tests/sw.test.mjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium

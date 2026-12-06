@@ -1,0 +1,77 @@
+/* Full-viewport sky + translucent, refractive surfaces. All five original palettes are unchanged. */
+@import url('https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSansVF.min.css');
+@media screen{
+body{--sans:'MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--zh:var(--sans);--serif:var(--sans);--ink:var(--sky-ink);--muted:#3f5668;--paper:rgba(255,255,255,.27);--line:rgba(255,255,255,.4);--glass-fill:rgba(255,255,255,.25);--glass-edge:rgba(255,255,255,.6);--glass-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.1),0 14px 42px -24px rgba(10,24,62,.35);position:relative;isolation:isolate;min-height:100dvh;background:transparent;color:var(--ink);font-family:var(--sans)}
+body[data-sky=night],body[data-sky=blue]{--muted:#e1e8f7;--glass-fill:rgba(30,47,84,.25);--glass-edge:rgba(255,255,255,.36);--line:rgba(255,255,255,.24);--paper:rgba(30,47,84,.25);--glass-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.09),0 16px 40px -24px rgba(5,14,47,.55)}
+#wenye-global-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--sky-b)}
+#wenye-global-sky .wenye-sky-layer{position:absolute;inset:0;z-index:auto}
+.wenye-redesign .ui-home-hero{background:transparent;border:0!important;box-shadow:none;border-radius:0!important}
+.wenye-redesign .ui-home-hero:after{display:none}
+.wenye-redesign h1,.wenye-redesign h2,.wenye-redesign h3,.wenye-redesign .brand,.wenye-redesign .wenye-english{font-family:var(--sans);color:inherit}
+.wenye-redesign h1,.wenye-redesign h2,.wenye-redesign h3{font-weight:650}
+.wenye-redesign .ui-eyebrow,.wenye-redesign .ui-lead,.wenye-redesign .ui-release,.wenye-redesign .muted,.wenye-redesign .eyebrow{color:var(--muted)}
+.wenye-redesign a{color:inherit}
+.wenye-redesign :is(.bottom-tabs,.ui-continue-card,.ui-start-card,.ui-route-card,.ui-empty,.ui-moment,.ui-moment-empty,.ui-trip-module,.planner-shell,.run-panel,.result-panel,.ti-shell,.trip-manager,#shopping-checklists,.trip-prep,#ks-panel,.storage-note,.backup-counts,.ui-scenic-dialog){background:var(--glass-fill);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%);color:var(--ink)}
+.wenye-redesign .bottom-tabs{background:var(--glass-fill)}
+.wenye-redesign .bottom-tabs a{color:var(--muted)}
+.wenye-redesign .bottom-tabs a[aria-current=page]{background:rgba(255,255,255,.24);color:var(--ink);border:1px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 #ffffff70,0 5px 16px -10px #111b42}
+.wenye-redesign .bottom-tabs a:hover:not([aria-current=page]){background:#ffffff20;color:var(--ink)}
+.wenye-redesign :is(.ui-continue-card h3,.ui-continue-card p,.ui-continue-card span,.ui-route-copy h3,.ui-route-copy p,.ui-route-meta,.ui-route-tag,.ui-moment h3,.ui-moment p){color:inherit}
+.wenye-redesign :is(.ui-home-compose,.ui-home-quick button,.ui-glass-button,.choice,.effort-card,.gentle-note,.outing-note,.result-reminder,.plan-section details,.ui-plan-module,.ui-trip-module>summary){background:var(--glass-fill);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);color:var(--ink)}
+.wenye-redesign .ui-home-compose textarea{background:transparent;color:var(--ink)}
+.wenye-redesign .ui-home-compose textarea::placeholder{color:var(--muted);opacity:1}
+.wenye-redesign .ui-home-compose button{background:rgba(255,255,255,.22);color:var(--ink);box-shadow:inset 0 1px 0 #ffffff70;border:1px solid #ffffff60}
+.wenye-redesign :is(input:not([type=radio]):not([type=checkbox]),textarea,select,#transport_mode){background:rgba(255,255,255,.72);color:#192936;border:1px solid #ffffff90;font-family:var(--sans)}
+.wenye-redesign input::placeholder,.wenye-redesign textarea::placeholder{color:#536778}
+.wenye-redesign .ui-home-compose textarea{background:transparent;color:var(--ink);border:0;box-shadow:none}
+.wenye-redesign #ui-home-message::placeholder{color:var(--muted)}
+.wenye-redesign :is(button,.primary,.result-actions button,.trip-manager button,.trip-chip){font-family:var(--sans)}
+.wenye-redesign :is(.primary,.ui-scenic-start){background:#155ab8;color:white;border:1px solid #ffffff70;box-shadow:inset 0 1px 0 #ffffff50,0 8px 20px -12px #082d68}
+.wenye-redesign .ui-next-section,.wenye-redesign .ui-inspiration,.wenye-redesign .ui-explore-section,.wenye-redesign .ui-planner-heading{background:transparent;box-shadow:none;border:0}
+.wenye-redesign .ui-continue-art{background:rgba(255,255,255,.15);color:inherit}
+.wenye-redesign .ui-home-hero .wenye-hero-content{background:transparent}
+.wenye-redesign .wenye-clock{color:var(--ink)}
+.ui-sticker{width:26px;height:26px;flex:none;fill:#b3d7c8;stroke:#315951;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 2px 2px #142c4b30);transform:rotate(-7deg)}
+.wenye-redesign .ui-home-quick button{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.ui-home-quick button:nth-child(2) .ui-sticker{fill:#e8d3ad;transform:rotate(6deg)}
+.ui-home-quick button:nth-child(3) .ui-sticker{fill:#c7c5ed}
+.wenye-redesign .ui-inspiration{padding:4px 0 20px;margin:30px 0 42px}
+.ui-inspiration-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.ui-inspiration-head h2{font-size:28px;line-height:1.4;margin:0}
+.ui-inspiration-head .ui-eyebrow{margin-bottom:9px}
+.ui-glass-button{border-radius:18px;padding:11px 17px;min-height:44px;font:500 14px var(--sans);cursor:pointer;white-space:nowrap}
+.ui-scenic-rail{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:2px 2px 18px;scrollbar-width:thin;scrollbar-color:#ffffff80 transparent}
+.wenye-redesign .ui-scenic-card{flex:0 0 300px;min-width:0;scroll-snap-align:start;position:relative;padding:0;border:1px solid var(--glass-edge);border-radius:28px;overflow:hidden;background:var(--glass-fill);box-shadow:var(--glass-shadow);text-align:left;color:white;cursor:pointer;aspect-ratio:4/5;isolation:isolate;transition:transform .2s}
+.ui-scenic-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+.ui-scenic-card:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d233114 25%,#10253666 55%,#091624e8)}
+.ui-scenic-card:hover>img{transform:scale(1.04)}
+.ui-scenic-copy{position:absolute;bottom:0;left:0;right:0;padding:25px 22px}
+.ui-scenic-region{font-size:12px;letter-spacing:.08em;color:#ffffffe0}
+.wenye-redesign .ui-scenic-copy h3{font:650 23px/1.4 var(--sans);margin:9px 0 12px;color:#fff}
+.ui-scenic-meta{display:flex;align-items:center;gap:9px;font-size:12px;margin:0;color:#ffffffe8}
+.ui-scenic-meta .ui-sticker{width:22px;height:22px}
+.ui-inspiration-caption,.ui-photo-credit{font-size:12px;line-height:1.8;color:var(--muted);margin:10px 0}
+.wenye-redesign .ui-scenic-dialog{position:fixed;padding:0;width:min(660px,calc(100vw - 32px));max-width:660px;max-height:calc(100dvh - 40px);border-radius:30px;overflow-x:hidden;overflow-y:auto;margin:auto;background:rgba(238,244,251,.90);color:#192936;--muted:#4d6273}
+.ui-scenic-dialog::backdrop{background:#07152d80;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ui-scenic-dialog>img{display:block;width:100%;height:260px;object-fit:cover}
+.ui-scenic-body{padding:27px 30px 30px}
+.wenye-redesign .ui-scenic-body h2{font-size:29px;line-height:1.4;margin:7px 0 20px}
+.wenye-redesign .ui-scenic-body h3{font-size:16px;margin:23px 0 8px}
+.ui-scenic-body>p{line-height:1.85}
+.ui-scenic-body a{color:#155ab8;text-underline-offset:3px;overflow-wrap:anywhere}
+.wenye-redesign .ui-scenic-close{position:absolute;top:14px;right:14px;border:1px solid #ffffff80;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font:28px/1 var(--sans);color:#fff;background:#142d5266;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:pointer}
+.ui-scenic-start{width:100%;min-height:50px;border-radius:16px;margin-top:20px;font:600 15px var(--sans);cursor:pointer}
+/* Keep the physical passport's existing paper, ink and vintage typography. */
+#wenye-passport{--zh:'Noto Serif SC','Songti SC',serif;--serif:'Cormorant Garamond',Georgia,serif;--ink:#33463b;--muted:#6e7567;color:var(--ink)}
+.wenye-redesign :focus-visible{outline:3px solid #e3b943;outline-offset:4px}
+@media(max-width:600px){.ui-scenic-card{flex-basis:78vw;max-width:320px}.ui-scenic-rail{gap:14px}.ui-inspiration-head h2{font-size:25px}.ui-glass-button{padding:10px 13px}.ui-scenic-body{padding:23px 22px}.ui-scenic-dialog>img{height:210px}.ui-scenic-body h2{font-size:25px}.wenye-redesign .ui-home-quick button{gap:6px}.ui-home-quick .ui-sticker{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.ui-scenic-card,.ui-scenic-card>img{transition:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body{--glass-fill:rgba(237,244,251,.87)}body[data-sky=night],body[data-sky=blue]{--glass-fill:rgba(25,44,76,.9)}}
+}
+@media screen{
+body[data-sky=night],body[data-sky=blue]{--glass-fill:rgba(23,40,74,.49)}
+body[data-sky=night] #wenye-global-sky:after,body[data-sky=blue] #wenye-global-sky:after{content:'';position:absolute;inset:0;background:rgba(8,20,47,.16)}
+.wenye-redesign :is(.ui-start-card p,.ui-continue-card small,.ui-card-action,.ui-route-meta,.ui-route-tag){color:var(--muted)}
+.wenye-redesign .form-side,.wenye-redesign .result-side{background:transparent}
+.wenye-redesign .ui-home-hero h1,.wenye-redesign .ui-next-section h2,.wenye-redesign .ui-inspiration-head h2{text-shadow:0 2px 16px #1e2b4524}
+}

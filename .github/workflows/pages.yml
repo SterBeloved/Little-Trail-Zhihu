@@ -22,6 +22,10 @@ jobs:
           find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.gif' \) -exec cp {} _site/ \;
           cp vendor/*.js vendor/*LICENSE* _site/vendor/
           touch _site/.nojekyll
+      - name: Prepare credited local route photographs
+        run: |
+          python3 -m pip install Pillow
+          python3 scripts/prepare-route-images.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -52,3 +56,4 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
