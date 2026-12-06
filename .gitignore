@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+dist/
+_site/
+*.pem
+*.key
+.DS_Store
