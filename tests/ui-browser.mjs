@@ -14,6 +14,8 @@ try{
   assert.equal(await page.locator('.bottom-tabs a').count(),4);
   await page.getByRole('heading',{name:'今天想去哪里？',exact:true}).waitFor();
   assert.equal(await page.locator('#planner').isVisible(),false);
+  assert.equal(await page.locator('.ui-start-card').evaluate(n=>getComputedStyle(n).backdropFilter),'none');
+  assert.equal(await page.locator('.ui-start-card').evaluate(n=>getComputedStyle(n).borderTopWidth),'0px');
   assert.equal(await page.locator('.ui-hero-companion .ks-launch img').isVisible(),true);
   assert.match(await page.locator('.ui-hero-companion .ks-launch img').getAttribute('src'),/gif$/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'homepage must not overflow '+label);
@@ -69,6 +71,7 @@ try{
   await page.locator('.bottom-tabs [data-ui-nav=archive]').click();
   await page.getByText('自动化测试随记，不是生产内容',{exact:true}).waitFor();
   assert.equal(await page.locator('#wenye-passport').count(),1);
+  assert.equal(await page.locator('#wenye-passport').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#record').count(),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')).trips[0].fields.destination),'测试目的地（自动化隔离数据）');
   await page.getByRole('button',{name:/已完成/}).click();

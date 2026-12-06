@@ -79,3 +79,37 @@ body[data-sky=night] #wenye-global-sky:after,body[data-sky=blue] #wenye-global-s
 .wenye-redesign #ui-home-message{background:transparent;border:0;color:var(--ink);box-shadow:none}
 .wenye-redesign #ui-home-message::placeholder{color:var(--muted);opacity:1}
 }
+/* Unboxed empty states. Large blank blur planes produced visible compositing seams. */
+@media screen{
+.wenye-redesign{--green:#5278c2;--sage:rgba(185,204,249,.18);--cream:rgba(225,230,255,.12)}
+body.wenye-redesign main :is(#ui-next .ui-start-card,#wenye-explore .ui-empty,#ui-moments .ui-empty){background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;min-height:0;padding:18px 0 24px;text-align:left;align-items:flex-start;color:var(--ink)}
+.wenye-redesign .ui-start-card{display:block}
+.wenye-redesign .ui-start-card h3{margin:0 0 9px}
+.wenye-redesign .ui-empty h3{margin:0 0 10px}
+.wenye-redesign :is(.ui-start-card,.ui-empty) p{color:var(--muted);max-width:620px}
+.wenye-redesign .ui-empty-symbol{display:none}
+.wenye-redesign .ui-start-card:hover h3{text-decoration:underline;text-underline-offset:6px}
+.wenye-redesign .ui-link-button,.wenye-redesign .steps button[aria-current=step]{background:rgba(125,157,225,.24);color:var(--ink);border:1px solid rgba(218,231,255,.48);box-shadow:inset 0 1px 0 #ffffff45}
+.wenye-redesign .ui-link-button:hover{background:rgba(125,157,225,.38)}
+.wenye-redesign :is(.steps button,.section-kicker,.section-zh,.hint,.optional,.ui-record-card time){color:var(--muted)}
+body.wenye-redesign :is(#ui-next .ui-continue-card,#trail-insights,#wenye-explore .ui-route-card,#ui-moments .ui-moment){backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(125deg,rgba(170,194,239,.13),rgba(207,192,233,.13));box-shadow:inset 0 1px 0 #ffffff30,0 10px 30px -25px #14254450}
+.wenye-redesign .ui-mountains{background:linear-gradient(160deg,#aebfdf,#899cc9)}
+.wenye-redesign .ui-mountains:before{background:#788dbb}
+.wenye-redesign .ui-mountains:after{background:#5c72a5}
+.wenye-redesign .ui-image-caption{background:#263b6666}
+.wenye-redesign .ui-home-quick .ui-sticker{fill:#c0ccef;stroke:#465a8a}
+.wenye-redesign .ui-home-quick button:nth-child(2) .ui-sticker{fill:#ddd2ed;stroke:#665786}
+.wenye-redesign .ui-home-quick button:nth-child(3) .ui-sticker{fill:#c5d5ee;stroke:#4b6489}
+.wenye-redesign :is(.ui-plan-module,.ui-trip-module)>summary{color:var(--ink)}
+.wenye-redesign #plan-content>.plan-section:before,.wenye-redesign .ui-trip-timeline>section:before,.wenye-redesign #walks .ui-record-card:before{background:#b8c9f4;border-color:#dce5fc}
+/* Frosted blue-violet passport; keep the book layout, numbering, seals and serif face. */
+.wenye-redesign #wenye-passport{--ink:var(--sky-ink);--muted:inherit;color:var(--sky-ink);background:linear-gradient(135deg,rgba(179,199,242,.17),rgba(213,194,237,.16));border:1px solid rgba(224,234,255,.3);border-radius:28px;box-shadow:inset 0 1px 0 #ffffff40,0 18px 45px -35px #14254466;backdrop-filter:none;-webkit-backdrop-filter:none}
+.wenye-redesign #wenye-passport :is(.passport-kicker,.passport-intro,.passport-totals small,.passport-number,.passport-empty){color:inherit;opacity:.8}
+.wenye-redesign #wenye-passport .passport-totals{border-color:rgba(223,232,255,.26)}
+.wenye-redesign #wenye-passport .passport-stamp-card{background:rgba(186,203,240,.13);border:1px solid rgba(224,234,255,.28);border-radius:18px;color:inherit}
+.wenye-redesign #wenye-passport .passport-seal{color:var(--sky-ink)}
+.wenye-redesign #wenye-passport .passport-seal[data-variant="1"]{color:var(--sky-ink);opacity:.85}
+.wenye-redesign #wenye-passport .passport-seal[data-variant="2"]{color:var(--sky-ink);opacity:.7}
+.wenye-redesign #wenye-passport :is(h2,h3,a){color:inherit}
+.wenye-redesign #wenye-passport #passport-nav button{background:rgba(172,194,242,.18);border:1px solid #dce7ff60;color:inherit;border-radius:12px}
+}
