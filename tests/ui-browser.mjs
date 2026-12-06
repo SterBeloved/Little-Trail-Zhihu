@@ -71,6 +71,7 @@ try{
   await page.locator('.bottom-tabs [data-ui-nav=archive]').click();
   await page.getByText('自动化测试随记，不是生产内容',{exact:true}).waitFor();
   assert.equal(await page.locator('#wenye-passport').count(),1);
+  assert.notEqual(await page.locator('.journal-groups button[aria-pressed=true]').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(51, 70, 59)');
   assert.equal(await page.locator('#wenye-passport').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#record').count(),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')).trips[0].fields.destination),'测试目的地（自动化隔离数据）');

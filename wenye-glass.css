@@ -113,3 +113,12 @@ body.wenye-redesign :is(#ui-next .ui-continue-card,#trail-insights,#wenye-explor
 .wenye-redesign #wenye-passport :is(h2,h3,a){color:inherit}
 .wenye-redesign #wenye-passport #passport-nav button{background:rgba(172,194,242,.18);border:1px solid #dce7ff60;color:inherit;border-radius:12px}
 }
+@media screen{
+body.wenye-redesign :is(#upcoming-section,#walk-section,.profile-fold,#personal-section){background:linear-gradient(125deg,rgba(170,194,239,.13),rgba(207,192,233,.13));border:1px solid #e0eaff45;box-shadow:inset 0 1px 0 #ffffff30;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink)}
+body.wenye-redesign :is(#upcoming-trips .trip-card,#walks .ui-record-card){background:rgba(157,180,229,.14);border:1px solid #dce7ff40;box-shadow:none;color:var(--ink)}
+body.wenye-redesign :is(#upcoming-trips .trip-card,#walks .ui-record-card) :is(p,small,time){color:var(--muted)}
+body.wenye-redesign .journal-groups button{background:rgba(178,197,238,.12);border:1px solid #dce7ff50;color:var(--ink);box-shadow:none}
+body.wenye-redesign .journal-groups button[aria-pressed=true]{background:rgba(161,184,237,.32);border-color:#e5edff90;color:var(--ink);box-shadow:inset 0 1px 0 #ffffff40}
+body.wenye-redesign :is(#upcoming-section,#walk-section,#personal-section) button{background:rgba(127,157,222,.3);color:var(--ink);border:1px solid #dce7ff60}
+body.wenye-redesign #wenye-kanshan .ks-name{background:rgba(120,149,209,.28);color:var(--ink);border:1px solid #e0eaff60;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
