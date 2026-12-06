@@ -75,3 +75,7 @@ body[data-sky=night] #wenye-global-sky:after,body[data-sky=blue] #wenye-global-s
 .wenye-redesign .form-side,.wenye-redesign .result-side{background:transparent}
 .wenye-redesign .ui-home-hero h1,.wenye-redesign .ui-next-section h2,.wenye-redesign .ui-inspiration-head h2{text-shadow:0 2px 16px #1e2b4524}
 }
+@media screen{
+.wenye-redesign #ui-home-message{background:transparent;border:0;color:var(--ink);box-shadow:none}
+.wenye-redesign #ui-home-message::placeholder{color:var(--muted);opacity:1}
+}

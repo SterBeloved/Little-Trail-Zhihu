@@ -19,6 +19,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'homepage must not overflow '+label);
   await page.locator('.ui-scenic-card').first().waitFor();
   assert.equal(await page.locator('.ui-scenic-card').count(),4);
+  assert.equal(await page.locator('#ui-home-message').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#wenye-global-sky').evaluate(n=>getComputedStyle(n).position),'fixed');
   const firstRoute=await page.locator('.ui-scenic-card').first().getAttribute('data-route');
   await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();
