@@ -24,8 +24,11 @@ try{
   assert.equal(await page.locator('#ui-home-message').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#wenye-global-sky').evaluate(n=>getComputedStyle(n).position),'fixed');
   const beforeSwipe=page.url();
-  await page.dispatchEvent('.ui-scenic-rail','touchstart',{touches:[{clientX:300,clientY:400}]});
-  await page.dispatchEvent('.ui-scenic-rail','touchend',{changedTouches:[{clientX:80,clientY:405}]});
+  await page.locator('.ui-scenic-rail').evaluate(n=>{
+   const start=new Touch({identifier:1,target:n,clientX:300,clientY:400}),end=new Touch({identifier:1,target:n,clientX:80,clientY:405});
+   n.dispatchEvent(new TouchEvent('touchstart',{touches:[start],bubbles:true}));
+   n.dispatchEvent(new TouchEvent('touchend',{changedTouches:[end],bubbles:true}));
+  });
   assert.equal(page.url(),beforeSwipe,'horizontal scenery swipes must not invoke retired page navigation');
   const firstRoute=await page.locator('.ui-scenic-card').first().getAttribute('data-route');
   await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();
