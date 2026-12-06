@@ -1,7 +1,7 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='glass20261207-1', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='glass20261207-2', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -15,6 +15,12 @@ for(const [key,label,href]of destinations){const a=el('a');a.href=href;a.dataset
 if(!nav.isConnected)document.body.append(nav);
 document.body.classList.add('wenye-nav-ready','wenye-redesign');
 document.documentElement.dataset.uiRelease=RELEASE;
+// Version internal documents too: / and index.html otherwise keep independent HTTP caches.
+const pageRoot=new URL('./',location.href);
+function versionLink(a){try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin!==pageRoot.origin||!u.pathname.startsWith(pageRoot.pathname))return;const name=u.pathname.slice(pageRoot.pathname.length);if(!['','index.html','journal.html','trip.html','teams.html','backup.html'].includes(name))return;if(a.getAttribute('href')?.startsWith('#'))return;u.searchParams.set('v',RELEASE);a.href=u.href;}catch{}}
+document.querySelectorAll('a[href]').forEach(versionLink);
+document.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(a)versionLink(a);},true);
+
 const top=$('body>header');
 if(top){let utility=$('.ui-utilities');if(!utility){utility=el('div',undefined,'ui-utilities');const teams=el('a','队伍');teams.href='teams.html';if(teamBadge)teams.append(teamBadge);const archive=el('a','我的档案');archive.href='journal.html';utility.append(teams,archive);top.append(utility);}}
 function markNav(key){for(const a of nav.querySelectorAll('a')){if(a.dataset.uiNav===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}}
