@@ -1,5 +1,5 @@
-// Public endpoint only; no secrets in source.
+// Public endpoint and public widget identifier only; secrets stay on the server.
 window.PLANNER_CONFIG = {
   endpoint: "https://little-trail-zhihu-api.shianqi1116.workers.dev/plan",
-  turnstileSiteKey: "" // Public site key, set before enabling public access.
+  turnstileSiteKey: "0x4AAAAAAGi-EoOw5eNDFNBd"
 };
