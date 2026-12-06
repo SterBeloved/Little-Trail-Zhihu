@@ -1,19 +1,42 @@
-name: Inspect Zhihu deployment requirements
-on: [workflow_dispatch, push]
+name: Prepare Zhihu AI Works package
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/zhihu-package.yml'
+      - 'scripts/prepare-route-images.py'
 permissions:
   contents: read
 jobs:
-  inspect:
+  package:
     runs-on: ubuntu-latest
     steps:
-      - name: Read official deployment helper instructions
+      - uses: actions/checkout@v4
+      - name: Read official deployment requirements
         run: |
           curl --fail --location --retry 2 https://zhstatic.zhihu.com/skill/application/9949-261123/zhihu-ai-works-deploy-helper_v1.2.2.zip -o /tmp/zhihu-helper.zip
-          python3 - <<'PY'
-          import zipfile
-          with zipfile.ZipFile('/tmp/zhihu-helper.zip') as z:
-              print('\n'.join(z.namelist()))
-              for name in z.namelist():
-                  if name.endswith('SKILL.md'):
-                      print(z.read(name).decode('utf-8'))
-          PY
+          unzip -q /tmp/zhihu-helper.zip -d /tmp/zhihu-helper
+          for ref in detection protocol platform-contract remediation collection; do
+            echo "REFERENCE:$ref"
+            cat "/tmp/zhihu-helper/zhihu-ai-works-deploy-helper/references/$ref.md"
+          done
+          python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/check_skill_update.py --skill-dir /tmp/zhihu-helper/zhihu-ai-works-deploy-helper
+      - name: Stage public source and licensed route photographs
+        run: |
+          mkdir -p _delivery/Little-Trail-Zhihu/vendor
+          find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.gif' \) -exec cp {} _delivery/Little-Trail-Zhihu/ \;
+          cp vendor/*.js vendor/*LICENSE* _delivery/Little-Trail-Zhihu/vendor/
+          python3 -m pip install Pillow
+          python3 scripts/prepare-route-images.py _delivery/Little-Trail-Zhihu
+      - name: Inspect isolated static deployment source
+        run: |
+          python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/collection_data.py --project-root _delivery/Little-Trail-Zhihu begin
+          python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/inspect_node_project.py --root _delivery/Little-Trail-Zhihu --output _delivery/Little-Trail-Zhihu/_tmp/deploy-plan.json
+          cat _delivery/Little-Trail-Zhihu/_tmp/deploy-plan.json
+          python3 /tmp/zhihu-helper/zhihu-ai-works-deploy-helper/scripts/validate_deploy_output.py --plan-only _delivery/Little-Trail-Zhihu/_tmp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zhihu-inspected-source
+          path: _delivery
+          include-hidden-files: true
