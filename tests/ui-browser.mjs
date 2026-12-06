@@ -12,6 +12,7 @@ try{
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(route);await page.locator('body.wenye-redesign').waitFor();
   assert.equal(await page.locator('.bottom-tabs a').count(),5);
+  assert.deepEqual(await page.locator('.bottom-tabs a').evaluateAll(ns=>ns.map(n=>n.dataset.uiNav)),['explore','itinerary','home','teams','archive']);
   await page.getByRole('heading',{name:'今天想去哪里？',exact:true}).waitFor();
   assert.equal(await page.locator('#planner').isVisible(),false);
   assert.equal(await page.locator('.ui-start-card').evaluate(n=>getComputedStyle(n).backdropFilter),'none');
@@ -86,6 +87,9 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')).trips[0].fields.destination),'测试目的地（自动化隔离数据）');
   await page.getByRole('link',{name:'我的资料管理',exact:true}).click();
   await page.locator('#ui-profile-dialog[open]').waitFor();
+  assert.equal(await page.locator('#ui-profile-dialog').evaluate(n=>getComputedStyle(n).right),'0px');
+  await page.waitForTimeout(330);
+  assert.ok(await page.locator('#ui-profile-dialog').evaluate(n=>Math.abs(n.getBoundingClientRect().right-innerWidth)<2));
   assert.equal(await page.locator('main .profile-fold').count(),0);
   assert.equal(await page.locator('#ui-profile-dialog details.profile-fold').count(),0);
   assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html')),/v=team.*#itinerary/);

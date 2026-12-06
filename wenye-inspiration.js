@@ -15,7 +15,7 @@ if(document.body.dataset.uiView!=='home')section.classList.add('ui-view-hidden')
 const dialog=create('dialog',undefined,'ui-scenic-dialog');dialog.setAttribute('aria-labelledby','ui-scenic-title');document.body.append(dialog);
 dialog.addEventListener('click',event=>{if(event.target===dialog){const b=dialog.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();}});
 try{
- const response=await fetch('trail-catalog.json?v=team20261207-2');if(!response.ok)throw Error('catalog');const routes=await response.json();let cursor=0;
+ const response=await fetch('trail-catalog.json?v=trail20261207-1');if(!response.ok)throw Error('catalog');const routes=await response.json();let cursor=0;
  function detail(route){
   dialog.replaceChildren();const close=create('button','×','ui-scenic-close');close.type='button';close.setAttribute('aria-label','关闭路线详情');close.onclick=()=>dialog.close();
   const image=create('img');image.src='assets/trails/'+route.id+'.webp';image.alt=route.region+'目的地风景参考';

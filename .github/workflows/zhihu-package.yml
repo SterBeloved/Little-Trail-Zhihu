@@ -1,0 +1,19 @@
+name: Inspect Zhihu deployment requirements
+on: [workflow_dispatch, push]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read official deployment helper instructions
+        run: |
+          curl --fail --location --retry 2 https://zhstatic.zhihu.com/skill/application/9949-261123/zhihu-ai-works-deploy-helper_v1.2.2.zip -o /tmp/zhihu-helper.zip
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('/tmp/zhihu-helper.zip') as z:
+              print('\n'.join(z.namelist()))
+              for name in z.namelist():
+                  if name.endswith('SKILL.md'):
+                      print(z.read(name).decode('utf-8'))
+          PY
