@@ -71,9 +71,10 @@ $('#record').onsubmit=e=>{e.preventDefault();const raw=Object.fromEntries(new Fo
 };
 $('#include-profile').onchange=updateContext;
 $('#screenshot').onchange=e=>{if(shotURL)URL.revokeObjectURL(shotURL);$('#shot-preview').hidden=true;const f=e.target.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>12*1024*1024){message('Choose a PNG, JPEG or WebP image under 12 MB.／請選12 MB以下圖片。');return}shotURL=URL.createObjectURL(f);$('#shot-preview').src=shotURL;$('#shot-preview').hidden=false};
-$('#apply').onclick=()=>{if(!$('#context').value)return;try{sessionStorage.setItem(PENDING,JSON.stringify({text:$('#context').value,created:Date.now()}));location.href='./#planner'}catch{message('Browser storage unavailable. Copy the summary manually.／無法暫存，請手動複製摘要。')}};
+$('#apply').onclick=()=>{if(!$('#context').value)return;try{sessionStorage.setItem(PENDING,JSON.stringify({text:$('#context').value,created:Date.now()}));location.href=window.WenyePageURL('./#planner')}catch{message('Browser storage unavailable. Copy the summary manually.／無法暫存，請手動複製摘要。')}};
 $('#clear').onclick=()=>{if(!confirm('Delete your entire local profile and all walks? Export a backup first if needed.／刪除此瀏覽器全部檔案與記錄？需要保留請先匯出。'))return;try{const previous=state;localStorage.removeItem(KEY);const undoable=TrailSafety.add({type:'journal',journal:previous,label:'已清除歷史與偏好'});sessionStorage.removeItem(PENDING);state=empty();chosen.clear();$('#profile').reset();$('#include-profile').checked=false;resetRecord();render();TrailSafety.markClean($('#profile'));message('已清除歷史與偏好。'+(undoable?'可用下方「撤銷」復原。':'未能保存撤銷資料。'))}catch{message('Could not delete.／未能刪除。')}};
 render();
 
 
 document.addEventListener('trail-local-restored',e=>{if(e.detail?.target!=='journal')return;try{state=cleanData(JSON.parse(localStorage.getItem(KEY)));for(const [k,v] of Object.entries(state.profile))$('#profile').elements.namedItem(k).value=v;TrailSafety.markClean($('#profile'));render();message('已復原最近操作。')}catch{message('未能重新讀取復原資料。')}});
+

@@ -23,6 +23,10 @@ try{
   assert.equal(await page.locator('.ui-scenic-card').count(),4);
   assert.equal(await page.locator('#ui-home-message').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#wenye-global-sky').evaluate(n=>getComputedStyle(n).position),'fixed');
+  const beforeSwipe=page.url();
+  await page.dispatchEvent('.ui-scenic-rail','touchstart',{touches:[{clientX:300,clientY:400}]});
+  await page.dispatchEvent('.ui-scenic-rail','touchend',{changedTouches:[{clientX:80,clientY:405}]});
+  assert.equal(page.url(),beforeSwipe,'horizontal scenery swipes must not invoke retired page navigation');
   const firstRoute=await page.locator('.ui-scenic-card').first().getAttribute('data-route');
   await page.getByRole('button',{name:'换一批 ↻',exact:true}).click();
   assert.notEqual(await page.locator('.ui-scenic-card').first().getAttribute('data-route'),firstRoute);
@@ -80,6 +84,8 @@ try{
   await page.getByRole('link',{name:'我的资料管理',exact:true}).click();
   await page.locator('#ui-profile-dialog[open]').waitFor();
   assert.equal(await page.locator('main .profile-fold').count(),0);
+  assert.equal(await page.locator('#ui-profile-dialog details.profile-fold').count(),0);
+  assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html')),/v=team.*#itinerary/);
   await page.getByRole('button',{name:'关闭资料管理',exact:true}).click();
   await page.getByRole('button',{name:/已完成/}).click();
   await page.locator('#new-walk').click();
