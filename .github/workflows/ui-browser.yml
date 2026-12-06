@@ -27,8 +27,9 @@ jobs:
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/wenye-ui-server.log 2>&1 &
           node tests/team-test-server.mjs > /tmp/wenye-team-test.log 2>&1 &
+          node --check tests/team-test-server.mjs
           node tests/ui-browser.mjs
-          node tests/teams-browser.mjs
+          node tests/teams-browser.mjs || { cat /tmp/wenye-team-test.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
