@@ -122,3 +122,39 @@ body.wenye-redesign .journal-groups button[aria-pressed=true]{background:rgba(16
 body.wenye-redesign :is(#upcoming-section,#walk-section,#personal-section) button{background:rgba(127,157,222,.3);color:var(--ink);border:1px solid #dce7ff60}
 body.wenye-redesign #wenye-kanshan .ks-name{background:rgba(120,149,209,.28);color:var(--ink);border:1px solid #e0eaff60;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 }
+@media screen{
+body.wenye-redesign :focus-visible{outline:2px solid rgba(225,237,255,.85);outline-offset:3px}
+body.wenye-redesign #ui-home-message:focus-visible{outline:none}
+body.wenye-redesign .ui-home-compose:focus-within{border-color:#e1edffb3;box-shadow:0 0 0 2px #d6e5ff35,inset 0 1px 0 #ffffff40}
+body.wenye-redesign .ui-utilities{margin-left:auto;display:flex}
+body.wenye-redesign .ui-utilities .ui-avatar:last-child{display:grid;place-items:center;width:42px;height:42px;min-height:42px;border:1px solid #e0eaff60;border-radius:50%;background:rgba(183,204,245,.18);padding:9px;color:var(--ink);box-shadow:inset 0 1px 0 #ffffff40}
+.ui-avatar svg{width:23px;height:23px}
+body.wenye-redesign .bottom-tabs a{flex:1;min-width:0}
+.ui-profile-dialog{position:fixed;width:min(740px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow-y:auto;margin:auto;padding:28px;border:1px solid #e0eaff70;border-radius:28px;background:rgba(224,234,250,.96);color:#202d49;font-family:var(--sans)}
+.ui-profile-dialog::backdrop{background:#101e3d80;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.wenye-redesign .ui-profile-dialog{--ink:#202d49;--muted:#4e607b;--paper:rgba(214,225,247,.55)}
+body.wenye-redesign .ui-profile-dialog .profile-fold{padding:0;border:0;box-shadow:none;background:none;margin:0}
+.ui-profile-dialog .ui-profile-close{position:sticky;top:0;float:right;margin:0;width:42px;height:42px;padding:0;min-height:42px;border-radius:50%;font-size:28px;background:#c1d0ed;color:#283855;border:1px solid #fff}
+body.wenye-redesign .ui-team-choice{background:none;border:0;box-shadow:none;color:var(--muted);padding:0 0 20px;line-height:1.8}
+.ui-team-choice a{text-decoration:underline;text-underline-offset:4px}
+body.wenye-redesign #ks-panel{z-index:1200;isolation:isolate;background:rgba(34,49,86,.95);color:#f5f8ff;border:1px solid #dce7ff60;box-shadow:0 20px 70px #0e193755;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);font-family:var(--sans)}
+body.wenye-redesign #ks-panel :is(small,.ks-note,.ks-motion,.ks-quick button,.ks-quick a){color:#dbe6ff}
+body.wenye-redesign #ks-panel .ks-head{border-color:#dce7ff40}
+body.wenye-redesign #ks-panel .ks-messages p{background:rgba(160,184,235,.22);color:#f5f8ff}
+body.wenye-redesign #ks-panel .ks-messages .ks-user{background:rgba(192,170,230,.24)}
+body.wenye-redesign #ks-panel :is(.ks-quick button,.ks-quick a,.ks-patch,.ks-memory){border-color:#dce7ff60}
+body.wenye-redesign #ks-panel :is(.ks-compose button,.ks-patch-actions button,.ks-memory-editor button){background:#536caa;color:#fff;border-color:#dce7ff60}
+body.wenye-redesign #ks-panel .ks-memory-editor p{color:#dbe6ff}
+body.wenye-redesign .trip-manager :is(button,.trip-chip),body.wenye-redesign .trip-prep a{background:rgba(155,179,230,.22);color:var(--ink);border:1px solid #dce7ff55}
+body.wenye-redesign .trip-manager .trip-chip[aria-pressed=true]{background:rgba(155,179,230,.4);color:var(--ink)}
+body.wenye-redesign :is(.choice,.effort-card):has(input:checked){background:rgba(155,179,230,.28);border-color:#dce7ff99;color:var(--ink)}
+body.wenye-redesign :is(.choice,.effort-card,.segment) input{accent-color:#829fe5}
+body.wenye-redesign :is(.check,.hint,.optional,.section-zh,label small,legend small){color:var(--muted)}
+body.wenye-redesign #team-entry,body.wenye-redesign #my-teams,body.wenye-redesign #team-room{background:linear-gradient(125deg,#aac2ef20,#cfc0e920);border:1px solid #dce7ff40;border-radius:26px;color:var(--ink)}
+body.wenye-redesign :is(#team-entry,#my-teams,#team-room) button{background:rgba(145,173,232,.24);border:1px solid #dce7ff60;color:var(--ink);margin:8px 8px 8px 0}
+body.wenye-redesign #team-room details{margin:20px 0;padding:16px;border:1px solid #dce7ff40;border-radius:18px}
+.team-route-card,.team-route-editor{margin:20px 0;padding:20px;border:1px solid #dce7ff40;border-radius:22px;background:#b2c5ee18}
+.team-route-card p{line-height:1.8;margin-top:9px}
+.team-member{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){body.wenye-redesign .bottom-tabs a{font-size:10px;gap:5px;padding:7px 2px}body.wenye-redesign .bottom-tabs .nav-icon{width:21px;height:21px}.ui-profile-dialog{padding:20px}.ui-profile-dialog h2{font-size:25px}.team-route-card,.team-route-editor{padding:16px}body.wenye-redesign .ui-home-quick{gap:8px}body.wenye-redesign #ks-panel{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 124px)}}
+}

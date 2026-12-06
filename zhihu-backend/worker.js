@@ -1,3 +1,4 @@
+import {handleWenyeTeams} from './teams-service.js';
 // Zhihu Hackathon edition. Deploy separately from the original Little Trail Worker.
 // Keep ZHIHU_SECRET and ZHIHU_TEST_TOKEN in Cloudflare Secrets.
 const SEARCH_URL = "https://developer.zhihu.com/api/v1/content/zhihu_search";
@@ -172,6 +173,7 @@ async function planTrip(body,env){
 export class WenyeQuota {
  constructor(state){this.state=state;}
  async fetch(request){
+  if(new URL(request.url).pathname.startsWith('/teams'))return handleWenyeTeams(this.state,request);
   const {kind,ip}=await request.json();
   if(!["plan","analyze","search","chat"].includes(kind)||!/^[a-f0-9]{64}$/.test(ip))return json({error:"Invalid quota reservation"},400);
   const now=Date.now(),day=new Date(now+8*3600000).toISOString().slice(0,10),hour=Math.floor(now/3600000);
@@ -305,9 +307,14 @@ export default {
     if(origin&&!permitted)return json({error:"Origin not allowed"},403);
     const cors={"Access-Control-Allow-Origin":origin||"","Vary":"Origin","Access-Control-Allow-Methods":"POST, GET, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type, X-Turnstile-Token","Access-Control-Max-Age":"600"};
     if(request.method==="OPTIONS")return permitted?new Response(null,{status:204,headers:cors}):json({error:"Origin not allowed"},403);
-    const response=await handler.fetch(request,env);
+    let response;
+    if(new URL(request.url).pathname.startsWith('/teams')){
+      if(!permitted)return json({error:'Origin not allowed'},403);
+      response=env.WENYE_QUOTA?await env.WENYE_QUOTA.get(env.WENYE_QUOTA.idFromName('teams-v2')).fetch(request):json({error:'队伍服务未配置'},503);
+    }else response=await handler.fetch(request,env);
     if(!permitted)return response;
     const headers=new Headers(response.headers);for(const [k,v] of Object.entries(cors))headers.set(k,v);
     return new Response(response.body,{status:response.status,headers});
   }
 };
+

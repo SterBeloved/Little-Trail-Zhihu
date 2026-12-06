@@ -4,7 +4,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 const code=await readFile(new URL("./worker.js",import.meta.url),"utf8");
-const worker=(await import("data:text/javascript;base64,"+Buffer.from(code).toString("base64"))).default;
+const worker=(await import("./worker.js")).default;
 const env={ZHIHU_SECRET:"fake",ZHIHU_TEST_TOKEN:"test",LLM_PROVIDER:"qwen",LLM_MODEL:"qwen3.8-flash",LLM_API_KEY:"fake",LLM_BASE_URL:"https://fixture.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"};
 const post="测试攻略：上坡路段没有补给，需要提前检查饮用水。";
 const comment="我们走完以后发现手套可以减少登山杖摩擦。";
@@ -137,3 +137,4 @@ test("companion memory is opt-in and excludes unsupported data",async t=>{
  const on=await request("/chat",{message:"记住我喜欢森林和摄影",memory:{profile:{preferences:"森林",nickname:"private"},walks:[{route:"山路",date:"2026-11-29",distance:20,heart:150,recovery:"private"}]}});
  assert.equal(on.status,200);assert.deepEqual(on.data.memoryPatch,{preferences:"森林与摄影",food:""});
 });
+

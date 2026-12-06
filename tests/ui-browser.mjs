@@ -11,7 +11,7 @@ try{
   const page=await context.newPage();const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(route);await page.locator('body.wenye-redesign').waitFor();
-  assert.equal(await page.locator('.bottom-tabs a').count(),4);
+  assert.equal(await page.locator('.bottom-tabs a').count(),5);
   await page.getByRole('heading',{name:'今天想去哪里？',exact:true}).waitFor();
   assert.equal(await page.locator('#planner').isVisible(),false);
   assert.equal(await page.locator('.ui-start-card').evaluate(n=>getComputedStyle(n).backdropFilter),'none');
@@ -51,6 +51,8 @@ try{
   // The homepage input hands off to the existing chat, preserving confirmation logic.
   await page.getByRole('button',{name:'装备准备',exact:true}).click();
   assert.equal(await page.locator('#ks-panel').isVisible(),true);
+  assert.equal(await page.locator('#ks-panel').evaluate(n=>n.parentElement===document.body),true);
+  assert.equal(await page.locator('#ks-panel').evaluate(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.x+20,r.y+20));}),true);
   assert.equal(await page.getByRole('textbox',{name:'给看山留言',exact:true}).inputValue(),'我想检查这次徒步需要准备的装备。');
   await page.getByRole('button',{name:'收起聊天',exact:true}).click();
   const fixture={id:'ui-regression-trip',title:'自动化测试行程',status:'preparing',created:Date.now(),fields:{destination:'自动化测试目的地',preferred_route:'自动化测试路线',hike_date:'2026-12-22',available_hours:'4'},departure:{expectedHours:3.5},gpx:{key:"ui-test-gpx",distanceKm:8.5},checklists:[],trailNotes:[{id:'ui-note',time:Date.now(),text:'自动化测试随记，不是生产内容',photo:''}]};
@@ -75,6 +77,10 @@ try{
   assert.equal(await page.locator('#wenye-passport').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#record').count(),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')).trips[0].fields.destination),'测试目的地（自动化隔离数据）');
+  await page.getByRole('link',{name:'我的资料管理',exact:true}).click();
+  await page.locator('#ui-profile-dialog[open]').waitFor();
+  assert.equal(await page.locator('main .profile-fold').count(),0);
+  await page.getByRole('button',{name:'关闭资料管理',exact:true}).click();
   await page.getByRole('button',{name:/已完成/}).click();
   await page.locator('#new-walk').click();
   await page.getByRole('dialog').waitFor();
