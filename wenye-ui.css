@@ -42,7 +42,7 @@ body.wenye-nav-ready #toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.bottom-tabs{scroll-behavior:auto}}
 }
 
-/* ui20261207-1 — outdoor glass shell. Original body and five sky palettes stay intact. */
+/* ui20261207-2 — outdoor glass shell. Original body and five sky palettes stay intact. */
 @media screen{
 :root{--ui-glass:rgba(255,255,249,.68);--ui-border:rgba(255,255,255,.78);--ui-shadow:0 20px 65px -35px rgba(37,63,48,.24);--ui-radius:30px}
 .wenye-redesign{--ui-space:32px}
@@ -252,3 +252,7 @@ body.wenye-redesign{padding:0 0 calc(110px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.wenye-redesign *{scroll-behavior:auto!important}.wenye-redesign .ui-route-card,.wenye-redesign .bottom-tabs a{transition:none}}
 }
 @media print{.ui-view-hidden{display:block!important}.ui-home-compose,.ui-home-quick,.ui-release,.ui-utilities{display:none!important}}
+@media screen{
+.wenye-redesign .ui-home-hero .wenye-hero-content{background:transparent;border:0;box-shadow:none;border-radius:0}
+.wenye-redesign .ui-home-hero .wenye-clock{background:transparent;border:0;padding:0}
+}

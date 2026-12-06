@@ -34,7 +34,7 @@ try{
   assert.equal(await page.locator('#ks-panel').isVisible(),true);
   assert.equal(await page.getByRole('textbox',{name:'给看山留言',exact:true}).inputValue(),'我想检查这次徒步需要准备的装备。');
   await page.getByRole('button',{name:'收起聊天',exact:true}).click();
-  const fixture={id:'ui-regression-trip',title:'自动化测试行程',status:'preparing',created:Date.now(),fields:{destination:'自动化测试目的地',preferred_route:'自动化测试路线',hike_date:'2026-12-22',available_hours:'4'},departure:{expectedHours:3.5},gpx:{distanceKm:8.5},checklists:[],trailNotes:[{id:'ui-note',time:Date.now(),text:'自动化测试随记，不是生产内容',photo:''}]};
+  const fixture={id:'ui-regression-trip',title:'自动化测试行程',status:'preparing',created:Date.now(),fields:{destination:'自动化测试目的地',preferred_route:'自动化测试路线',hike_date:'2026-12-22',available_hours:'4'},departure:{expectedHours:3.5},gpx:{key:"ui-test-gpx",distanceKm:8.5},checklists:[],trailNotes:[{id:'ui-note',time:Date.now(),text:'自动化测试随记，不是生产内容',photo:''}]};
   await page.evaluate(fixture=>{const data=JSON.parse(localStorage.getItem('little-trail-trips-v2'));data.trips.push(fixture);localStorage.setItem('little-trail-trips-v2',JSON.stringify(data));},fixture);
   await page.locator('.bottom-tabs [data-ui-nav=explore]').click();
   await page.getByRole('heading',{name:'自动化测试行程',exact:true}).waitFor();
