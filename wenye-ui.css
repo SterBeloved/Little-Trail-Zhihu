@@ -256,3 +256,33 @@ body.wenye-redesign{padding:0 0 calc(110px + env(safe-area-inset-bottom,0px))}
 .wenye-redesign .ui-home-hero .wenye-hero-content{background:transparent;border:0;box-shadow:none;border-radius:0}
 .wenye-redesign .ui-home-hero .wenye-clock{background:transparent;border:0;padding:0}
 }
+
+/* Keep the interface focused on controls and content, without explanatory microcopy. */
+@media screen {
+.wenye-redesign .ui-eyebrow,
+.wenye-redesign .ui-lead,
+.wenye-redesign .ui-home-privacy,
+.wenye-redesign .wenye-english,
+.wenye-redesign .section-zh,
+.wenye-redesign .hint,
+.wenye-redesign p.muted:not([id]):not([role]),
+.wenye-redesign .ti-muted:not([id]),
+.wenye-redesign .eyebrow,
+.wenye-redesign .passport-kicker,
+.wenye-redesign .passport-intro,
+.wenye-redesign .walk-kicker,
+.wenye-redesign .ks-note,
+.wenye-redesign .ks-head small,
+.wenye-redesign .ui-release,
+.wenye-redesign .feedback-note,
+.wenye-redesign #personal-supplies-note,
+.wenye-redesign .ui-team-choice > p,
+.wenye-redesign .ui-empty > p,
+.wenye-redesign .ui-start-card > p,
+.wenye-redesign .trip-prep > p:not([id]),
+.wenye-redesign #wenye-walk > p:not([id]),
+.wenye-redesign .adopt-choice small,
+.wenye-redesign #ks-panel details > p,
+.wenye-redesign #wenye-passport .passport-totals > div > small:last-child {display:none!important}
+.wenye-redesign #trail-insights > header {margin-bottom:24px}
+}
