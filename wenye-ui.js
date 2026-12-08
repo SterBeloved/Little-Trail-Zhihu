@@ -1,7 +1,7 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='trail20261207-1', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='clean20261209-1', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -62,10 +62,10 @@ if(isPlanner){
  for(const [label,question]of [['周末去哪','我想安排一次周末徒步，请先问我出发地、时间和体能。'],['装备准备','我想检查这次徒步需要准备的装备。'],['知友经验',null]]){const b=el('button',label);b.type='button';b.onclick=()=>{if(question)talk(question);else{location.hash='explore';$('#ti-route')?.focus();}};quick.append(b);}
  hero.append(compose,privacy,quick);
  const next=el('section',undefined,'ui-next-section');next.id='ui-next';next.dataset.uiView='home';next.append(el('p','YOUR NEXT LITTLE ADVENTURE','ui-eyebrow'),el('h2','我的下一站'));const nextContent=el('div');next.append(nextContent);hero.after(next);
- const explore=el('section',undefined,'ui-explore-section');explore.id='wenye-explore';explore.dataset.uiView='explore';explore.append(el('p','FIND YOUR OWN TRAIL','ui-eyebrow'),el('h1','把心情，交给山野。'),el('p','从你的路线出发，也听听走过的人怎么说。','ui-lead'));
+ const explore=el('section',undefined,'ui-explore-section');explore.id='wenye-explore';explore.dataset.uiView='explore';explore.append(el('h1','把心情，交给山野。'));
  const tools=el('div',undefined,'ui-explore-tools');const search=el('input');search.type='search';search.placeholder='搜索已保存的目的地或路线';search.setAttribute('aria-label','搜索已保存路线');tools.append(search);const newPlan=el('a','＋ 规划新路线','ui-link-button');newPlan.href='#itinerary';tools.append(newPlan);explore.append(tools);
  const cards=el('div',undefined,'ui-route-grid');cards.setAttribute('aria-live','polite');explore.append(cards);insights.before(explore);
- refreshExplore=()=>{const query=search.value.trim().toLowerCase();cards.replaceChildren();const rows=trips().filter(t=>t.fields?.preferred_route||t.fields?.destination||t.plan?.text).filter(t=>(tripName(t)+' '+(t.fields?.destination||'')).toLowerCase().includes(query));for(const t of rows)cards.append(routeCard(t));if(!rows.length){const empty=el('div',undefined,'ui-empty');empty.append(el('span','↗','ui-empty-symbol'),el('h3',query?'还没找到这条路线':'你的第一片山野，等你发现。'),el('p',query?'换个关键词，或到下方检索知乎经验。':'生成并保存路线后，它会出现在这里。距离来自导入的 GPX，不会凭空估算。'));cards.append(empty);}};
+ refreshExplore=()=>{const query=search.value.trim().toLowerCase();cards.replaceChildren();const rows=trips().filter(t=>t.fields?.preferred_route||t.fields?.destination||t.plan?.text).filter(t=>(tripName(t)+' '+(t.fields?.destination||'')).toLowerCase().includes(query));for(const t of rows)cards.append(routeCard(t));if(!rows.length){const empty=el('div',undefined,'ui-empty');empty.append(el('span','↗','ui-empty-symbol'),el('h3',query?'还没找到这条路线':'你的第一片山野，等你发现。'));cards.append(empty);}};
  search.oninput=refreshExplore;
  refreshHome=()=>{let nickname='',personal='';try{const p=JSON.parse(localStorage.getItem('little-trail-journal-v1')||'{}').profile;nickname=typeof p?.nickname==='string'?p.nickname.slice(0,60):'';if(window.WenyeMemory?.enabled())personal=WenyeMemory.greeting(WenyeMemory.context());}catch{}
  const hour=new Date().getHours();const hello=hour<5||hour>=23?'夜深了':hour<11?'早上好':hour<18?'午后好':'晚上好';greeting.textContent=personal||hello+(nickname?'，'+nickname:'')+'。和看山一起，寻找下一片山野。';
