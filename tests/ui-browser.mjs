@@ -92,7 +92,9 @@ try{
   assert.ok(await page.locator('#ui-profile-dialog').evaluate(n=>Math.abs(n.getBoundingClientRect().right-innerWidth)<2));
   assert.equal(await page.locator('main .profile-fold').count(),0);
   assert.equal(await page.locator('#ui-profile-dialog details.profile-fold').count(),0);
-  assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html')),/v=[^#]+#itinerary/);
+  assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html')),/v=[^#]+#home/);
+  assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html#planner')),/v=[^#]+#itinerary/);
+  assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html?plan=existing')),/v=[^#]+#itinerary/);
   await page.getByRole('button',{name:'关闭资料管理',exact:true}).click();
   await page.getByRole('button',{name:/已完成/}).click();
   await page.locator('#new-walk').click();
