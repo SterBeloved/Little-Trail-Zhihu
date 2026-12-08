@@ -1,7 +1,7 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='clean20261209-2', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='home20261209-1', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -15,7 +15,7 @@ for(const [key,label,href]of destinations){const a=el('a');a.href=href;a.dataset
 if(!nav.isConnected)document.body.append(nav);
 document.body.classList.add('wenye-nav-ready','wenye-redesign');
 document.documentElement.dataset.uiRelease=RELEASE;
-window.WenyePageURL=href=>{const u=new URL(href,location.href);u.searchParams.set('v',RELEASE);if((u.pathname.endsWith('/index.html')||u.pathname.endsWith('/'))&&(!u.hash||u.hash==='#planner'))u.hash='itinerary';return u.href;};
+window.WenyePageURL=href=>{const u=new URL(href,location.href);u.searchParams.set('v',RELEASE);if(u.pathname.endsWith('/index.html')||u.pathname.endsWith('/')){if(u.hash==='#planner'||(!u.hash&&u.searchParams.has('plan')))u.hash='itinerary';else if(!u.hash)u.hash='home';}return u.href;};
 // Version internal documents too: / and index.html otherwise keep independent HTTP caches.
 const pageRoot=new URL('./',location.href);
 function versionLink(a){try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin!==pageRoot.origin||!u.pathname.startsWith(pageRoot.pathname))return;const name=u.pathname.slice(pageRoot.pathname.length);if(!['','index.html','journal.html','trip.html','teams.html','backup.html'].includes(name))return;if(a.getAttribute('href')?.startsWith('#'))return;u.searchParams.set('v',RELEASE);a.href=u.href;}catch{}}
@@ -43,6 +43,7 @@ function metrics(t){const distance=typeof t.gpx?.distanceKm==='number'&&Number.i
 function routeCard(t){const a=el('a',undefined,'ui-route-card');a.href=routeLink(t);a.append(art(t));const content=el('div',undefined,'ui-route-copy');content.append(el('small',t.status==='completed'?'走过的山野':'我的路线'),el('h3',tripName(t)),el('p',t.fields?.destination||t.fields?.preferred_route||'路线待补充'));const row=el('div',undefined,'ui-route-metrics');for(const value of metrics(t))row.append(el('span',value));content.append(row,el('span','查看行程 ↗','ui-card-action'));a.append(content);return a;}
 let refreshHome=()=>{},refreshExplore=()=>{},showView=()=>{};
 if(isPlanner){
+ if(!location.hash&&!new URLSearchParams(location.search).has('plan'))history.replaceState(null,'',location.pathname+location.search+'#home');
  document.body.classList.add('ui-planner-page');
  const hero=$('.wenye-hero'),insights=$('#trail-insights');
  for(const child of main.children)child.dataset.uiView=child===hero?'home':child===insights?'explore':child.tagName==='FOOTER'?'all':'itinerary';
