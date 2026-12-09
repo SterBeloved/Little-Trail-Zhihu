@@ -333,7 +333,7 @@ async function authorize(request, env, path) {
     const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.QUOTA_HASH_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     const bytes = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(ip)));
     const hash = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-    return await reserveQuota(env, { kind: path.slice(1), ip: hash });
+    return await reserveQuota(env, { kind: path === '/assist' ? 'chat' : path.slice(1), ip: hash });
   } catch {
     return json({ error: "\u989D\u5EA6\u670D\u52A1\u4E0D\u53EF\u7528" }, 503);
   }

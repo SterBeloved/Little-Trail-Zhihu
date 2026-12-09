@@ -1,7 +1,7 @@
 name: Wenye responsive UI checks
 on:
   push:
-    branches: [main]
+    branches: [main, workflow-rebuild]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,7 @@ jobs:
           node tests/team-test-server.mjs > /tmp/wenye-team-test.log 2>&1 &
           node --check tests/team-test-server.mjs
           node tests/ui-browser.mjs
+          node tests/workflow-browser.mjs
           node tests/teams-browser.mjs || { cat /tmp/wenye-team-test.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()

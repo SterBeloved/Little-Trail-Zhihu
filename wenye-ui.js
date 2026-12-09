@@ -1,7 +1,7 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='home20261209-1', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='workflow20261209-1', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -66,7 +66,7 @@ if(isPlanner){
  const explore=el('section',undefined,'ui-explore-section');explore.id='wenye-explore';explore.dataset.uiView='explore';explore.append(el('h1','探索路线'));
  const tools=el('div',undefined,'ui-explore-tools');const search=el('input');search.type='search';search.placeholder='搜索已保存的目的地或路线';search.setAttribute('aria-label','搜索已保存路线');tools.append(search);const newPlan=el('a','＋ 规划新路线','ui-link-button');newPlan.href='#itinerary';tools.append(newPlan);explore.append(tools);
  const cards=el('div',undefined,'ui-route-grid');cards.setAttribute('aria-live','polite');explore.append(cards);insights.before(explore);
- refreshExplore=()=>{const query=search.value.trim().toLowerCase();cards.replaceChildren();const rows=trips().filter(t=>t.fields?.preferred_route||t.fields?.destination||t.plan?.text).filter(t=>(tripName(t)+' '+(t.fields?.destination||'')).toLowerCase().includes(query));for(const t of rows)cards.append(routeCard(t));if(!rows.length){const empty=el('div',undefined,'ui-empty');empty.append(el('span','↗','ui-empty-symbol'),el('h3',query?'还没找到这条路线':'你的第一片山野，等你发现。'));cards.append(empty);}};
+ refreshExplore=()=>{const query=search.value.trim().toLowerCase();cards.replaceChildren();const rows=trips().filter(t=>t.fields?.preferred_route||t.fields?.destination||t.plan?.text).filter(t=>(tripName(t)+' '+(t.fields?.destination||'')).toLowerCase().includes(query));for(const t of rows)cards.append(routeCard(t));if(!rows.length){const empty=el('div',undefined,'ui-empty');empty.append(el('span','↗','ui-empty-symbol'),el('h3',query?'还没找到这条路线':'暂无已保存路线'));cards.append(empty);}};
  search.oninput=refreshExplore;
  refreshHome=()=>{let nickname='',personal='';try{const p=JSON.parse(localStorage.getItem('little-trail-journal-v1')||'{}').profile;nickname=typeof p?.nickname==='string'?p.nickname.slice(0,60):'';if(window.WenyeMemory?.enabled())personal=WenyeMemory.greeting(WenyeMemory.context());}catch{}
  const hour=new Date().getHours();const hello=hour<5||hour>=23?'夜深了':hour<11?'早上好':hour<18?'午后好':'晚上好';greeting.textContent=personal||hello+(nickname?'，'+nickname:'')+'。和看山一起，寻找下一片山野。';
