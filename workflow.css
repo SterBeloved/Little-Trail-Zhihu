@@ -31,3 +31,9 @@ body.wf-ready .trip-manager,body.wf-ready .trip-prep{display:none!important}
 .wenye-redesign .wf-card p,.wenye-redesign .wf-card h3,.wenye-redesign .wf-dialog p{margin:12px 0;line-height:1.65}
 .wenye-redesign .wf-row button,.wenye-redesign .wf-items button,.wenye-redesign .wf-dialog button{padding:10px 14px!important;border:1px solid #bed0f27a!important;border-radius:16px!important;background:#b8c9ee1a!important;color:#fff!important;min-height:44px}
 .wenye-redesign #record-section:not(.is-open){display:none!important}
+.wenye-redesign .departure-at-glance,.wenye-redesign .flow-summary{background:#203a61!important;color:#fff!important}
+.wenye-redesign .departure-at-glance dd,.wenye-redesign .departure-at-glance dt,.wenye-redesign .departure-quick button,.wenye-redesign .flow-summary *{color:#fff!important}
+.wenye-redesign .departure-at-glance>p{display:none}
+.wenye-redesign .ui-trip-module>section{background:transparent!important;box-shadow:none!important}
+.wenye-redesign .ui-trip-module>section>.trip-heading>h2{display:none}
+.wenye-redesign .unit-field>span{color:#253753!important}
