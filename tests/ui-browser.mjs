@@ -48,7 +48,7 @@ try{
   const palette={dawn:'#8fb8e0',day:'#0e8f6e',dusk:'#8eb7ff',night:'#062a4a',blue:'#1e2a5a'};
   for(const [phase,color]of Object.entries(palette))assert.equal(await page.evaluate(({phase})=>{document.body.dataset.sky=phase;return getComputedStyle(document.body).getPropertyValue('--sky-a').trim();},{phase}),color);
   await page.locator('.bottom-tabs [data-ui-nav=explore]').click();
-  await page.getByRole('heading',{name:'你的第一片山野，等你发现。',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'暂无已保存路线',exact:true}).waitFor();
   assert.equal(await page.locator('#trail-insights').isVisible(),true);
   await page.locator('.bottom-tabs [data-ui-nav=itinerary]').click();
   await page.locator('#destination').fill('测试目的地（自动化隔离数据）');
