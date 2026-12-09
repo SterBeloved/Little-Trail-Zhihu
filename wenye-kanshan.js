@@ -143,7 +143,7 @@ compose.addEventListener("submit",async e=>{
   if(!endpoint.pathname.endsWith("/chat"))throw Error("对话服务地址尚未配置");
   const headers=await window.WenyeAccess.headers(controller.signal);
   timeout=setTimeout(()=>controller.abort(),45000);
-  const r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({message,current:base,history:previous,memory:memoryContext,checklist:checklist?.items.slice(0,60).map(i=>({key:i.key,list:String(i.list||"").slice(0,100),name:String(i.name||"").slice(0,100),quantity:String(i.quantity||"").slice(0,40),availability:i.availability,packed:i.packed}))||[]}),signal:controller.signal});
+  const r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({workflow:window.TrailWorkflow?.context(),message,current:base,history:previous,memory:memoryContext,checklist:checklist?.items.slice(0,60).map(i=>({key:i.key,list:String(i.list||"").slice(0,100),name:String(i.name||"").slice(0,100),quantity:String(i.quantity||"").slice(0,40),availability:i.availability,packed:i.packed}))||[]}),signal:controller.signal});
   const data=await r.json();if(!r.ok)throw Error(data.error||"对话服务暂时不可用");
   if(controller.signal.aborted||tripId()!==id||JSON.stringify(memorySnapshot())!==JSON.stringify(memoryContext))return;
   if(typeof data.reply!=="string")throw Error("没有收到有效回复");

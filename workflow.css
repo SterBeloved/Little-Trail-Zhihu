@@ -1,0 +1,33 @@
+/* Functional labels, predictable contrast and a single workspace. Sky and font tokens stay intact. */
+.wenye-redesign h1:focus,.wenye-redesign h2:focus,.wenye-redesign [tabindex="-1"]:focus{outline:none!important}
+.wenye-redesign .ui-home-hero,.wenye-redesign .wenye-hero-content,.wenye-redesign .ui-hero-companion,.wenye-redesign .ui-route-image,.wenye-redesign .ui-route-image img,.wenye-redesign .ui-scenic-card img,.wenye-redesign .ks-launch img{border:0!important;outline:0!important;box-shadow:none!important}
+.wenye-redesign .ui-avatar,.wenye-redesign .ui-profile-close{display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;flex-shrink:0}
+.wenye-redesign .ui-avatar svg{display:block;margin:auto}
+.wenye-redesign .ui-profile-close{font-family:Arial,sans-serif!important;font-size:30px!important}
+.wenye-redesign .ui-route-copy,.wenye-redesign .ui-route-metrics,.wenye-redesign .ui-card-action,.wenye-redesign #team-status{color:#fff!important}
+.wenye-redesign #team-status{background:transparent!important}
+.wenye-redesign .step-button,.wenye-redesign .step-circle,.wenye-redesign .step-number{color:#fff!important;border-color:#c6d8f5!important}
+.wenye-redesign .step-button[aria-selected="true"],.wenye-redesign .step.active{color:#142345!important;background:#dae5fa!important}
+.wenye-redesign #record-section.is-open{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;overflow:auto!important;z-index:300!important;background:#172b50!important;backdrop-filter:none!important;transform:none!important;padding:28px max(20px,calc((100vw - 800px)/2)) 100px!important;box-sizing:border-box}
+.wenye-redesign .departure-overview,.wenye-redesign .departure-summary{background:#253d64!important;color:#fff!important}
+.wenye-redesign .departure-overview *,.wenye-redesign .departure-summary *{color:inherit!important}
+.wf-card{padding:20px;margin:16px 0;border:1px solid #c9d7f04d;border-radius:24px;background:#13284b55;color:#fff}
+.wf-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wf-row>*{min-width:0}
+.wf-scroll{display:flex;gap:12px;overflow-x:auto;padding:12px 0;scroll-snap-type:x proximity}.wf-scroll>button{flex:0 0 auto;max-width:240px;scroll-snap-align:start}
+.wf-scroll>button[aria-pressed=true],.wf-stages button[aria-selected=true]{background:#d9e4ff!important;color:#142345!important;border-color:white!important}
+.wf-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}.wf-stages button{padding:12px 6px!important;font-size:14px!important;color:#fff!important}
+.wf-card input:not([type=checkbox]),.wf-card select,.wf-card textarea,.wf-dialog input:not([type=checkbox]),.wf-dialog select,.wf-dialog textarea{background:#eef3fc!important;color:#172742!important;border-color:#c6d5ed!important;box-sizing:border-box;width:100%;min-width:0}
+.wf-card label,.wf-dialog label{display:block;margin:10px 0;color:inherit}.wf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wf-items{display:grid;gap:12px}.wf-item{padding:14px;border-radius:16px;background:#19345977}.wf-item strong{color:#fff!important}.wf-item small{display:block;color:#e1eaff!important}
+.wf-totals{display:flex;gap:16px;flex-wrap:wrap;padding:14px 0}.wf-task[data-state=done],.wf-task[data-state=ignored]{opacity:.7}.wf-task[data-state=done] strong,.wf-task[data-state=ignored] strong{text-decoration:line-through}
+.wf-dialog{background:#203656!important;color:#fff!important;border:1px solid #c9d7f0;border-radius:24px;padding:24px;max-width:640px;width:calc(100vw - 40px);max-height:90dvh;overflow:auto;box-sizing:border-box}.wf-dialog::backdrop{background:#071326aa}.wf-dialog button{color:#fff}.wf-dialog [hidden],.wf-card [hidden]{display:none!important}.wf-error{color:#ffdbb1!important}
+.wf-body{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}.wf-body svg{width:100px;height:220px;color:#cbdcf8}.wf-body button[aria-pressed=true]{background:#d9e4ff!important;color:#142345!important}
+body.wf-ready .trip-manager,body.wf-ready .trip-prep{display:none!important}
+@media(max-width:480px){.wf-grid{grid-template-columns:1fr}.wf-card{padding:16px}.wf-stages{gap:4px}.wf-stages button{font-size:12px!important}.wf-row button{max-width:100%}}
+.wenye-redesign .steps button,.wenye-redesign .steps b,.wenye-redesign .steps span{color:#f6f8ff!important;border-color:#d0e0ff!important}
+.wenye-redesign .steps button.active,.wenye-redesign .steps button[aria-current=step]{background:#d9e4ff!important;color:#172742!important}
+.wenye-redesign .steps button.active *,.wenye-redesign .steps button[aria-current=step] *{color:#172742!important;border-color:#304e7e!important}
+.wenye-redesign .ui-route-copy small,.wenye-redesign .ui-route-copy p{color:#e6edff!important}
+.wenye-redesign .wf-card p,.wenye-redesign .wf-card h3,.wenye-redesign .wf-dialog p{margin:12px 0;line-height:1.65}
+.wenye-redesign .wf-row button,.wenye-redesign .wf-items button,.wenye-redesign .wf-dialog button{padding:10px 14px!important;border:1px solid #bed0f27a!important;border-radius:16px!important;background:#b8c9ee1a!important;color:#fff!important;min-height:44px}
+.wenye-redesign #record-section:not(.is-open){display:none!important}

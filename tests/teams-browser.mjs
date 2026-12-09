@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {chromium} from 'playwright';
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{})});
 try{
  const captain=await browser.newContext({viewport:{width:1440,height:1000}}),member=await browser.newContext({viewport:{width:390,height:844}});
  const a=await captain.newPage(),b=await member.newPage();

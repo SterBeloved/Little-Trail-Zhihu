@@ -39,6 +39,7 @@
  function changeTask(id,done,remove){try{const v=TrailTrips.read(),t=v.trips.find(t=>t.id===v.active);if(!t)return;t.communityTasks=(t.communityTasks||[]).filter(x=>!remove||x.id!==id).map(x=>x.id===id?{...x,done}:x);TrailTrips.write(v);renderTasks()}catch{setStatus('未能保存修改。')}}
  function render(data,tripId,query){
   results.replaceChildren();
+  const apply=el('button','应用到行程');apply.type='button';apply.onclick=()=>window.TrailWorkflow?.applyRoute({name:query,origin:'知乎社区经验',community:(data.insights||[]).map(i=>i.title+'：'+i.advice+(i.condition?'（'+i.condition+'）':'')).join('\n'),sources:(data.insights||[]).flatMap(i=>(i.evidence||[]).filter(e=>safeLink(e.url)).map(e=>({url:e.url,title:e.title,kind:'community'})))});results.append(apply);
   const entries=Array.isArray(data.insights)?data.insights:[];
   results.append(el('p','参考 '+(data.postCount||0)+' 篇攻略、'+(data.commentSampleCount||0)+' 条评论样本。评论并非完整讨论串。','ti-muted'));
   if(data.stages?.some(s=>s.status==='failed'))results.append(el('p','部分分析未完成，以下仅显示成功的结果。','ti-warning'));
