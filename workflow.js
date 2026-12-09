@@ -11,7 +11,7 @@ const root=n('section',undefined,'wf-card');root.id='trip-workspace';host.prepen
 let bulk=null;const legacy=planner&&document.getElementById('shopping-checklists');if(legacy){bulk=n('details');bulk.id='wf-bulk';bulk.dataset.uiView='itinerary';legacy.before(bulk);legacy.classList.remove('ui-view-hidden');legacy.removeAttribute('data-ui-view');bulk.append(n('summary','批量管理物资'),legacy);bulk.classList.toggle('ui-view-hidden',document.body.dataset.uiView!=='itinerary');}
 const notice=n('p');notice.role='status';notice.setAttribute('aria-live','polite');root.after(notice);
 let revision=0,busy=false,sessionHealthRisk=new Map();
-function error(e){notice.textContent=e.message||'操作失败，请重试';notice.className='wf-error'}
+function error(e){notice.textContent=e.message||'操作失败，请重试';notice.className='wf-error';const d=document.querySelector('dialog.wf-dialog[open]');if(d){let alert=d.querySelector('.wf-error');if(!alert){alert=n('p',undefined,'wf-error');alert.role='alert';d.append(alert)}alert.textContent=notice.textContent}}
 function current(){return T.read().trips.find(t=>t.id===id)}
 function w(){return C.flow(current()?.workflow)}
 function save(patch){if(!current())throw Error('请先选择行程');T.updateById(id,{...patch,updatedAt:Date.now()});revision++;window.WenyeUI?.refresh();document.dispatchEvent(new CustomEvent('trail-workflow-change',{detail:{tripId:id}}));}
@@ -53,5 +53,5 @@ window.TrailWorkflow={context:()=>current()?C.context(current()):null,applyRoute
 document.addEventListener('trail-trip-change',()=>{if(planner)id=T.active()?.id;revision++;render()});
 document.addEventListener('trail-checklist-updated',()=>{revision++;render()});
 window.addEventListener('storage',()=>{revision++;render()});
-render();
+render();document.documentElement.dataset.workflowReady='true';
 })();
