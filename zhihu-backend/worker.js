@@ -98,6 +98,7 @@ async function analyze(items, query, profile, env) {
         }
         evidence.push({ sourceId: s.id, kind: s.kind, title: s.title, author: s.author, url: s.url, quote: q });
       }
+      if(!mismatch){const quotes=evidence.map(e=>e.quote).join(' ');const claims=(String(v.advice)+' '+String(v.condition||'')).match(/\d+(?:\.\d+)?/g)||[];if(claims.some(value=>!quotes.includes(value)))mismatch='numeric_claim_without_quoted_evidence';}
       if (mismatch) {
         reject("quote_or_source_mismatch", mismatch);
         continue;
