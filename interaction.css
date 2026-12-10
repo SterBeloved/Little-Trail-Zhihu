@@ -112,3 +112,4 @@ body.wenye-redesign .ux-tour button[data-action=primary][data-action=primary]{co
 @media screen{body.wenye-redesign .steps :is(button,b,span){color:inherit!important}body.wenye-redesign .ti-warning{color:#6f1d10}body.wenye-redesign:is([data-sky=night],[data-sky=blue]) .ti-warning{color:#ffdbb1}body.wenye-redesign .ti-muted{color:inherit;opacity:1}}
 
 @media screen{body.wenye-redesign :is(.ux-tour-close,.ux-task-close,.ui-profile-close,.ui-scenic-close){text-decoration:none!important;display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;min-width:44px!important;min-height:44px!important}}
+@media screen{body.wenye-redesign .ui-home-hero{color:var(--ux-ink)!important}}
