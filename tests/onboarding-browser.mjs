@@ -13,7 +13,7 @@ try{for(const width of [1440,390,320]){
  await p.getByRole('button',{name:'完成',exact:true}).click();assert.equal(await p.evaluate(()=>WenyeOnboarding.progress().count),0);
  await p.reload();assert.equal(await p.locator('.ux-tour[open]').count(),0);assert.equal(await p.locator('#ux-getting-started progress').getAttribute('value'),'0');
  // Task destinations perform actions; page visits alone leave completion unchanged.
- await p.getByRole('button',{name:'探索徒步路线',exact:true}).click();await p.locator('#ux-explore-routes .ui-scenic-card').first().click();
+ await p.getByRole('button',{name:'探索徒步路线',exact:true}).click();await p.locator('#ux-explore-routes').getByRole('button',{name:'查看武功山金顶步道路线详情',exact:true}).click();
  await p.getByRole('button',{name:'应用到行程',exact:true}).click();await p.getByRole('button',{name:'确认应用',exact:true}).click();await p.locator('#trip-workspace').waitFor();
  assert.equal(await p.evaluate(()=>WenyeOnboarding.progress().count),2);assert.match(await p.evaluate(()=>TrailTrips.active().workflow.route.name),/武功山/);
  assert.ok((await p.evaluate(()=>TrailTrips.active().workflow.route.sources)).length>0);
