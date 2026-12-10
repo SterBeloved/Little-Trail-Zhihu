@@ -1,0 +1,26 @@
+/* Mobile-first page boundaries; passport and original sky/animation assets are untouched. */
+[data-app-hidden]{display:none!important}
+html[data-app-shell] .wf-scroll,html[data-app-shell] .wf-stages,html[data-app-shell] #trip-workspace>.wf-manage{display:none!important}
+html[data-app-shell] .app-more .wf-manage{display:flex!important;flex-direction:column;align-items:stretch}
+.app-screen{margin:0!important;padding:0!important;color:inherit;min-width:0}
+.app-heading{display:flex!important;flex-wrap:wrap;gap:12px;align-items:center;background:none!important;border:0!important;padding:10px 0 18px!important;margin:0!important}
+.app-heading h1{flex:1 1 65%;font-size:27px!important;margin:0!important}.app-back{display:block;flex:1 1 100%;min-height:44px;line-height:44px;text-decoration:none}
+.app-more{position:relative}.app-more>summary{min-width:44px;min-height:44px;line-height:44px;cursor:pointer}.app-more[open]>.wf-manage{position:absolute;right:0;top:44px;width:190px;background:var(--ux-panel);color:var(--ux-panel-ink);padding:16px;border-radius:12px;z-index:60}
+.app-trip-card,.app-row{position:relative;display:block;box-sizing:border-box;width:100%;padding:18px 42px 18px 18px;margin:12px 0;border:1px solid var(--ux-edge);border-left:3px solid #7c9bcf;border-radius:12px;color:inherit;text-decoration:none;background:transparent}
+.app-trip-card h2{font-size:20px!important;margin:0 0 8px!important}.app-trip-card p{margin:6px 0;font-size:14px}.app-trip-card:after,.app-row:after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:28px}
+.app-primary-link{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:10px;background:#1459b8;color:#fff!important;text-decoration:none;padding:10px 16px;margin:16px 0}
+html[data-app-shell] body.wenye-redesign main{padding-top:8px!important}html[data-app-shell] body>header{padding-top:12px!important;padding-bottom:4px!important;min-height:44px}
+html[data-app-shell] .ui-planner-heading{display:none!important}html[data-app-shell] #trip-workspace{margin:0!important;border-radius:0!important;padding:12px 0!important;background:transparent!important;color:inherit!important}
+html[data-app-shell] .form-side{padding:0!important}html[data-app-shell] #ux-ai-planning{border:0;margin:0;padding:0}html[data-app-shell] #ux-ai-planning>summary{display:none}
+html[data-app-shell] .storage-note,html[data-app-shell] .storage-note :is(aside,p,summary){background:none!important;background-image:none!important;border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;color:var(--ux-ink)!important;padding:8px 0!important}
+html[data-app-shell] .storage-note{margin:24px 0 0!important;clear:both}html[data-app-shell] .journal-groups{display:none!important}
+html[data-app-shell] .bottom-tabs a[aria-current=page]{border:0!important;background:transparent!important;box-shadow:none!important;font-weight:750;text-decoration:underline;text-underline-offset:6px}
+html[data-app-shell] .bottom-tabs{border-radius:12px!important;padding:3px 6px!important}html[data-app-shell] .bottom-tabs a{min-height:44px!important;padding:4px 2px!important;gap:2px!important}
+html[data-app-shell] .bottom-tabs .nav-icon{height:19px!important;width:19px!important}
+html[data-app-shell] #team-list{display:flex;flex-direction:column;overflow:visible;gap:12px}html[data-app-shell] #team-list button{width:100%;max-width:none;text-align:left;min-height:62px;white-space:normal}html[data-app-shell] #team-list button:after{content:' ›';float:right}
+.app-route-detail>img{width:100%;max-height:280px;object-fit:cover;border:0;border-radius:10px}.app-route-detail .ui-scenic-body{padding:16px 0}.app-route-detail .ui-scenic-start{margin-bottom:16px}
+.app-library-row{border-bottom:1px solid var(--ux-edge);padding:12px 0}.app-library-row h2{font-size:20px!important}
+.app-companion-toggle{font-size:12px!important;min-height:36px!important;display:block}.app-collapsed .ks-launch img,.app-collapsed .ks-name,.app-collapsed .ks-status{display:none!important}.app-collapsed .ks-launch{display:none!important}
+@media(max-width:700px){html[data-app-shell] .bottom-tabs{bottom:env(safe-area-inset-bottom,0px)!important;min-height:52px!important}html[data-app-shell] body.wenye-redesign .wf-stage-action{left:16px!important;right:16px!important;bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;background:var(--ux-panel)!important;color:var(--ux-panel-ink)!important;padding:8px!important;border-radius:10px!important}html[data-app-shell] body.wenye-redesign #wenye-kanshan:not(.ui-hero-companion){bottom:calc(136px + env(safe-area-inset-bottom,0px))!important;right:12px!important}.app-companion-toggle{padding:4px 8px!important}html[data-app-shell] .wf-dialog{width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:16px 16px 0 0!important}html[data-app-shell] main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}.keyboard-open .wf-stage-action{position:static!important}.app-row{padding-block:20px}}
+
+html[data-app-shell] body>header>a:not(.brand){display:none!important}html[data-app-shell] body:not([data-app-route=home]) footer{display:none}html[data-app-shell] :is(#upcoming-section,#walk-section,#ui-moments)>h2{display:none!important}

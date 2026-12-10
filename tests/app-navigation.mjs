@@ -1,0 +1,4 @@
+// Explicit user paths through the new hierarchy; no production data is fabricated here.
+export async function createTrip(page){await page.locator('[data-ui-nav=itinerary]').click();await page.getByRole('button',{name:'新建行程',exact:true}).click();await page.locator('#app-content').getByRole('link',{name:'路线规划 ›',exact:true}).waitFor();return page.evaluate(()=>TrailTrips.active().id)}
+export async function modulePage(page,module){let id=await page.evaluate(()=>window.TrailTrips?.active()?.id);if(!id)id=await createTrip(page);await page.goto(new URL('index.html#itinerary/'+encodeURIComponent(id),page.url()).href);const labels={plan:'路线规划',prepare:'出发准备',check:'行前检查',during:'徒步途中',summary:'徒步总结'};await page.locator('#app-content').getByRole('link',{name:labels[module]+' ›',exact:true}).click();}
+export async function openPlan(page){await modulePage(page,'plan');await page.locator('#destination').waitFor()}

@@ -8,9 +8,9 @@ let card=null,tour=null,tourStep=0,returnFocus=null;
 const status=n('p',undefined,'ux-status');status.role='status';status.setAttribute('aria-live','polite');
 function write(){try{localStorage.setItem(C.KEY,JSON.stringify(saved));return true}catch{status.textContent='引导状态未能保存，下次打开可能再次显示。';return false}}
 function data(){let trips=[],journal={};try{trips=window.TrailTrips?.read().trips||[]}catch{}try{journal=JSON.parse(localStorage.getItem('little-trail-journal-v1')||'{}')}catch{}return C.progress(trips,saved,journal)}
-function record(key){if(!C.TASKS.some(([k])=>k===key))return;saved.evidence[key]=true;write();render()}
+function record(key){if(saved.evidence[key]||!C.TASKS.some(([k])=>k===key))return;saved.evidence[key]=true;write();render()}
 function gotoTask(view,target,focus=false){location.hash=view;window.WenyeUI?.showView(view);requestAnimationFrame(()=>requestAnimationFrame(()=>{const el=document.querySelector(target);el?.scrollIntoView({block:'start',behavior:'instant'});if(focus)el?.focus({preventScroll:true})}))}
-function navigate(task){
+function navigate(task){if(window.WenyeApp){window.WenyeApp.onboarding(task);return}
  if(task==='explore')return gotoTask('explore','#ux-explore-routes');
  if(task==='community')return gotoTask('explore','#ti-route',true);
  if(task==='trip'){window.TrailWorkflow?.create();return gotoTask('itinerary','#trip-workspace')}

@@ -17,7 +17,7 @@ const dialog=create('dialog',undefined,'ui-scenic-dialog');dialog.setAttribute('
 dialog.addEventListener('click',event=>{if(event.target===dialog){const b=dialog.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();}});
 try{
  const response=await fetch('trail-catalog.json?v='+window.WenyeUI.release);if(!response.ok)throw Error('catalog');const routes=await response.json();let cursor=0;
- function detail(route){document.dispatchEvent(new CustomEvent('trail-onboarding-evidence',{detail:{task:'explore'}}));
+ function detail(route){if(window.WenyeApp&&!window.WenyeApp.renderingRoute){window.WenyeApp.navigate('explore/catalog/'+route.id);return}document.dispatchEvent(new CustomEvent('trail-onboarding-evidence',{detail:{task:'explore'}}));
   dialog.replaceChildren();const close=create('button','×','ui-scenic-close');close.type='button';close.setAttribute('aria-label','关闭路线详情');close.onclick=()=>dialog.close();
   const image=create('img');image.src='assets/trails/'+route.id+'.webp';image.alt=route.region+'目的地风景参考';
   const body=create('div',undefined,'ui-scenic-body'),label=create('p',route.region+' · '+route.landscape,'ui-eyebrow'),h=create('h2',route.name);h.id='ui-scenic-title';
@@ -28,9 +28,9 @@ try{
   const start=create('button','应用到行程','ui-scenic-start');start.type='button';const feedback=create('p');feedback.setAttribute('role','status');
   start.onclick=()=>{dialog.close();window.TrailWorkflow?.applyRoute({name:route.name,destination:route.region+' '+route.name,origin:'公开路线资料',risks:route.notice,sources:[{url:route.source,title:route.name+' · 官方资料',kind:'route'}]})};
   const analyze=create('button','总结知友经验');analyze.type='button';analyze.onclick=()=>{dialog.close();location.hash='explore';window.WenyeUI.showView('explore');const input=document.querySelector('#ti-route');input.value=route.name;document.querySelector('#ti-run').click();document.querySelector('#trail-insights').scrollIntoView({block:'start'})};body.append(analyze);
-  body.append(start,feedback);dialog.append(image,close,body);dialog.showModal();
+  body.append(start,feedback);dialog.append(image,close,body);if(window.WenyeApp)window.WenyeApp.mountRoute(dialog,route);else dialog.showModal();
  }
  function render(){rail.replaceChildren();for(let i=0;i<4;i++){const route=routes[(cursor+i)%routes.length];const card=create('button',undefined,'ui-scenic-card');card.type='button';card.dataset.route=route.id;card.setAttribute('aria-label','查看'+route.name+'路线详情');const img=create('img');img.src='assets/trails/'+route.id+'.webp';img.alt=route.region+' · '+route.landscape;img.loading='lazy';img.width=800;img.height=600;const text=create('div',undefined,'ui-scenic-copy');text.append(create('span',route.region,'ui-scenic-region'),create('h3',route.name));const meta=create('p',undefined,'ui-scenic-meta');meta.append(sticker('mountain'),document.createTextNode(route.landscape+' · '+route.effort));text.append(meta);card.append(img,text);card.onclick=()=>detail(route);rail.append(card);}exploreRail.replaceChildren();for(const card of rail.children){const clone=card.cloneNode(true);clone.onclick=card.onclick;exploreRail.append(clone)}rail.scrollLeft=0;status.textContent='看山精选 · '+routes.length+' 条国内路线灵感 · 左右滑动看看风景';}
- shuffle.disabled=false;shuffle.onclick=()=>{cursor=(cursor+4)%routes.length;render();};render();
+ window.WenyeCatalog={routes,detail};document.dispatchEvent(new Event('trail-catalog-ready'));shuffle.disabled=false;shuffle.onclick=()=>{cursor=(cursor+4)%routes.length;render();};render();
 }catch{status.textContent='路线灵感暂时未能加载。';shuffle.disabled=false;shuffle.textContent='重新加载 ↻';shuffle.onclick=()=>location.reload();}
 })();

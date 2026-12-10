@@ -2,7 +2,7 @@ name: Prepare Zhihu AI Works package
 on:
   workflow_dispatch:
   push:
-    branches: [main, workflow-rebuild, usability-rebuild]
+    branches: [main, workflow-rebuild, usability-rebuild, mobile-architecture]
     paths:
       - '*.html'
       - '*.js'

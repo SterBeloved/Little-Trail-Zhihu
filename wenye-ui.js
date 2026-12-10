@@ -1,7 +1,7 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='usability20261210-3', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='app20261211-1', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -38,9 +38,9 @@ function notes(t){const raw=t.trailNotes??t.companionWalk?.notes;return Array.is
 function photo(t){const n=notes(t).find(n=>typeof n.photo==='string'&&n.photo.length<=150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(n.photo));return n?.photo||'';}
 function tripName(t){return t.title||t.fields?.preferred_route||t.fields?.destination||'尚未命名的行程';}
 function art(t){const media=el('div',undefined,'ui-route-image');const src=photo(t);if(src){const img=el('img');img.src=src;img.alt=tripName(t)+' · 我的山野随记';img.loading='lazy';media.append(img);}else{media.classList.add('ui-mountains');media.setAttribute('aria-label','山野插画，占位图并非路线实景');media.append(el('span','山野插画 · 非路线实景','ui-image-caption'));}return media;}
-function routeLink(t){return 'trip.html?id='+encodeURIComponent(t.id);}
-function metrics(t){const distance=typeof t.gpx?.distanceKm==='number'&&Number.isFinite(t.gpx.distanceKm)?t.gpx.distanceKm.toFixed(1)+' km · GPX':'距离待确认';const hours=t.departure?.expectedHours?String(t.departure.expectedHours)+' h · 自行确认':'预计耗时待确认';return [distance,'难度待确认',hours];}
-function routeCard(t){const a=el('a',undefined,'ui-route-card');a.href=routeLink(t);a.append(art(t));const content=el('div',undefined,'ui-route-copy');content.append(el('small',t.status==='completed'?'走过的山野':'我的路线'),el('h3',tripName(t)),el('p',t.fields?.destination||t.fields?.preferred_route||'路线待补充'));const row=el('div',undefined,'ui-route-metrics');for(const value of metrics(t))row.append(el('span',value));content.append(row,el('span','查看行程 ↗','ui-card-action'));a.append(content);return a;}
+function routeLink(t){return 'index.html#itinerary/'+encodeURIComponent(t.id);}
+function metrics(t){const r=t.workflow?.route||{};const out=[];if(typeof t.gpx?.distanceKm==='number')out.push(t.gpx.distanceKm.toFixed(1)+' km · GPX');else if(typeof r.distanceKm==='number')out.push(r.distanceKm+' km');if(typeof r.ascentM==='number')out.push(r.ascentM+' m 爬升');const hours=r.hours??t.departure?.expectedHours;if(typeof hours==='number')out.push(hours+' h');return out;}
+function routeCard(t){const a=el('a',undefined,'ui-route-card');a.href='index.html#explore/trip/'+encodeURIComponent(t.id);a.append(art(t));const content=el('div',undefined,'ui-route-copy');content.append(el('small',t.status==='completed'?'走过的山野':'我的路线'),el('h3',tripName(t)),el('p',t.fields?.destination||t.fields?.preferred_route||'路线待补充'));const row=el('div',undefined,'ui-route-metrics');for(const value of metrics(t))row.append(el('span',value));content.append(row,el('span','查看行程 ↗','ui-card-action'));a.append(content);return a;}
 let refreshHome=()=>{},refreshExplore=()=>{},showView=()=>{};
 if(isPlanner){
  if(!location.hash&&!new URLSearchParams(location.search).has('plan'))history.replaceState(null,'',location.pathname+location.search+'#home');
@@ -58,7 +58,7 @@ if(isPlanner){
  const send=el('button','↗');send.type='submit';send.setAttribute('aria-label','和看山聊聊出行计划');compose.append(input,send);
  const privacy=el('p','发送后将使用现有看山对话服务；修改行程前仍需你确认。','ui-home-privacy');
  const quick=el('div',undefined,'ui-home-quick');quick.setAttribute('aria-label','快捷建议');
- function talk(text,submit=false){const launch=$('#wenye-kanshan .ks-launch'),entry=$('#ks-panel .ks-compose input'),form=$('#ks-panel .ks-compose');if(!launch||!entry||!form)return;if(launch.getAttribute('aria-expanded')!=='true')launch.click();entry.value=text;entry.dispatchEvent(new Event('input',{bubbles:true}));if(submit)form.requestSubmit();else entry.focus();}
+ function talk(text,submit=false){if(submit&&!TrailTrips.active()){TrailTrips.create();window.restorePlannerTrip?.();}const launch=$('#wenye-kanshan .ks-launch'),entry=$('#ks-panel .ks-compose input'),form=$('#ks-panel .ks-compose');if(!launch||!entry||!form)return;if(launch.getAttribute('aria-expanded')!=='true')launch.click();entry.value=text;entry.dispatchEvent(new Event('input',{bubbles:true}));if(submit)form.requestSubmit();else entry.focus();}
  compose.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())talk(input.value.trim(),true);});
  function renderQuick(){quick.replaceChildren();const t=window.TrailTrips?.active();const configured=!!(t?.fields?.destination||t?.workflow?.route?.name);const actions=configured?[['装备准备',()=>{location.hash='itinerary';window.TrailWorkflow?.setStage('prepare');document.querySelector('#wf-supplies')?.scrollIntoView({block:'start'})}],['推荐周末徒步路线',()=>talk('请推荐周末徒步路线，先结合当前资料确认出发地、时间与体能。',true)]]:[['推荐周末徒步路线',()=>talk('请推荐周末徒步路线，先确认我的出发地、时间与体能。',true)],['帮我规划一次徒步',()=>talk('请帮我规划一次徒步，使用当前行程资料，先确认缺少的信息。',true)]];for(const [label,fn]of actions){const b=el('button',label);b.type='button';b.onclick=fn;quick.append(b)}}renderQuick();
 
@@ -75,7 +75,7 @@ if(isPlanner){
  if(t&&((t.title&&!/^未命名行程 \d+$/.test(t.title))||Object.values(t.fields||{}).some(v=>String(v||'').trim()&&!['1','公共交通'].includes(String(v))))){const link=el('a',undefined,'ui-continue-card');link.href=routeLink(t);link.append(art(t));const copy=el('div');copy.append(el('small','继续上次行程'),el('h3',tripName(t)),el('p',[t.fields?.hike_date||'日期待定',t.fields?.preferred_route||t.fields?.destination||'路线待定'].join(' · ')),el('span','路线 · 装备 · 出发准备 →','ui-card-action'));link.append(copy);nextContent.append(link);}else{const a=el('a',undefined,'ui-start-card');a.href='#itinerary';a.onclick=()=>{window.TrailWorkflow?.create()};a.append(el('span','↗','ui-empty-symbol'),el('h3','创建第一条行程'));nextContent.append(a);}};
  let current='';
  showView=(view,focus=false)=>{if(!['home','explore','itinerary'].includes(view))view='home';current=view;document.body.dataset.uiView=view;if(companion){if(view==='home'){hero.insertBefore(companion,hero.querySelector('.wenye-hero-content'));companion.classList.add('ui-hero-companion');}else{document.body.append(companion);companion.classList.remove('ui-hero-companion');}}for(const child of main.children){const key=child.dataset.uiView;if(key)child.classList.toggle('ui-view-hidden',key!=='all'&&key!==view);}markNav(view);if(view==='home')refreshHome();if(view==='explore')refreshExplore();if(focus){const target=view==='home'?title:view==='explore'?explore.querySelector('h1'):$('#planner h2');if(target){target.tabIndex=-1;target.focus({preventScroll:true});}window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}};
- function hashView(){const h=location.hash.slice(1);return h==='explore'||h==='trail-insights'?'explore':h==='itinerary'||h==='planner'||h.startsWith('plan-section-')||h==='shopping-checklists'?'itinerary':new URLSearchParams(location.search).has('plan')?'itinerary':'home';}
+ function hashView(){const h=location.hash.slice(1);return h==='explore'||h.startsWith('explore/')||h==='trail-insights'?'explore':h==='itinerary'||h.startsWith('itinerary/')||h==='planner'||h.startsWith('plan-section-')||h==='shopping-checklists'?'itinerary':new URLSearchParams(location.search).has('plan')?'itinerary':'home';}
  window.addEventListener('hashchange',()=>showView(hashView(),true));
  document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.id==='preview'||b.id==='fill-sample'||b.closest('#plan-form')||b.dataset.target==='plan-form')showView('itinerary');if(b.id==='ti-run'||b.dataset.target==='trail-insights')showView('explore');},true);
  document.addEventListener('submit',e=>{if(e.target.id==='plan-form')showView('itinerary');},true);

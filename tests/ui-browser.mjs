@@ -1,3 +1,4 @@
+import {createTrip,openPlan,modulePage} from './app-navigation.mjs';
 // Isolated browser regression data; never shipped as production route content.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
@@ -39,18 +40,18 @@ try{
   await page.locator('.ui-scenic-card').first().scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>{const img=document.querySelector('.ui-scenic-card img');return img.complete&&img.naturalWidth>0;});
   await page.locator('.ui-scenic-card').first().click();
-  await page.getByRole('dialog').waitFor();
+  await page.locator('.app-route-detail').waitFor();
   await page.getByRole('heading',{name:'为什么推荐',exact:true}).waitFor();await page.getByText('路线来源与图片许可',{exact:true}).click();
   assert.match(await page.locator('.ui-photo-credit').innerText(),/CC/);
-  await page.getByRole('button',{name:'关闭路线详情',exact:true}).click();
+  await page.locator('.app-back').click();await page.locator('[data-ui-nav=home]').click();
   await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:'test-results/'+label+'-home.png',fullPage:true});
   const palette={dawn:'#8fb8e0',day:'#0e8f6e',dusk:'#8eb7ff',night:'#062a4a',blue:'#1e2a5a'};
   for(const [phase,color]of Object.entries(palette))assert.equal(await page.evaluate(({phase})=>{document.body.dataset.sky=phase;return getComputedStyle(document.body).getPropertyValue('--sky-a').trim();},{phase}),color);
   await page.locator('.bottom-tabs [data-ui-nav=explore]').click();
   await page.getByRole('heading',{name:'暂无已保存路线',exact:true}).waitFor();assert.equal(await page.getByLabel('国内徒步路线灵感',{exact:true}).isVisible(),false);assert.equal(await page.getByLabel('国内徒步路线推荐',{exact:true}).isVisible(),true);assert.equal(await page.locator('#ux-explore-routes .ui-scenic-card').count(),4);
-  assert.equal(await page.locator('#trail-insights').isVisible(),true);
-  await page.locator('.bottom-tabs [data-ui-nav=itinerary]').click();
+  assert.equal(await page.locator('#trail-insights').isVisible(),false);
+  await createTrip(page);await openPlan(page);
   await page.locator('#destination').fill('测试目的地（自动化隔离数据）');
   const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
   assert.equal(before.trips[0].fields.destination,'测试目的地（自动化隔离数据）');
@@ -68,20 +69,20 @@ try{
   await page.locator('.bottom-tabs [data-ui-nav=explore]').click();
   await page.getByRole('heading',{name:'自动化测试行程',exact:true}).waitFor();
   assert.ok((await page.locator('.ui-route-grid').innerText()).includes('8.5 km · GPX'));
-  assert.ok((await page.locator('.ui-route-grid').innerText()).includes('难度待确认'));
+  assert.equal((await page.locator('.ui-route-grid').innerText()).includes('难度待确认'),false);
   await page.getByRole('searchbox',{name:'搜索已保存路线',exact:true}).fill('无此路线');
   await page.getByRole('heading',{name:'还没找到这条路线',exact:true}).waitFor();
   await page.getByRole('searchbox',{name:'搜索已保存路线',exact:true}).fill('自动化');
   await page.locator('.ui-route-card').filter({hasText:'自动化测试行程'}).click();
-  await page.locator('#departure-content:not([hidden])').waitFor();
+  await page.locator('.app-heading h1').filter({hasText:'自动化测试行程'}).waitFor();await modulePage(page,'plan');await page.getByRole('link',{name:/路线资料、GPX/}).click();await page.locator('#departure-content:not([hidden])').waitFor();
   assert.ok(await page.locator('.ui-trip-module').count()>2);
   const module=page.locator('.ui-trip-module').filter({has:page.locator('#departure-progress')});
   await module.locator('summary').click();assert.equal(await page.locator('#departure-progress').isVisible(),true);
   await module.locator('summary').click();assert.equal(await page.locator('#departure-progress').isVisible(),false);
   await page.locator('.bottom-tabs [data-ui-nav=archive]').click();
-  await page.getByText('自动化测试随记，不是生产内容',{exact:true}).waitFor();
+  await page.locator('#app-content').getByRole('link',{name:'山野随记 ›',exact:true}).click();await page.getByText('自动化测试随记，不是生产内容',{exact:true}).waitFor();await page.locator('.app-back').click();await page.getByRole('link',{name:'山野护照 ›',exact:true}).click();
   assert.equal(await page.locator('#wenye-passport').count(),1);
-  assert.notEqual(await page.locator('.journal-groups button[aria-pressed=true]').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(51, 70, 59)');
+  assert.equal(await page.locator('#wenye-passport').isVisible(),true);
   assert.equal(await page.locator('#wenye-passport').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#record').count(),1);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')).trips[0].fields.destination),'测试目的地（自动化隔离数据）');
@@ -96,7 +97,7 @@ try{
   assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html#planner')),/v=[^#]+#itinerary/);
   assert.match(await page.evaluate(()=>window.WenyePageURL('./index.html?plan=existing')),/v=[^#]+#itinerary/);
   await page.getByRole('button',{name:'关闭资料管理',exact:true}).click();
-  await page.getByRole('button',{name:/已完成/}).click();
+  await page.locator('.app-back').click();await page.getByRole('link',{name:'徒步记录 ›',exact:true}).click();
   await page.locator('#new-walk').click();
   await page.getByRole('dialog').waitFor();
   assert.equal(await page.locator('#record input[name=route]').isVisible(),true);
@@ -108,11 +109,11 @@ try{
   await context.close();
  }
  const context=await browser.newContext({viewport:{width:390,height:844}});await context.addInitScript(()=>localStorage.setItem("wenye-onboarding-v1",JSON.stringify({tour:"skipped"})));const page=await context.newPage();await page.goto(route);
- await page.locator('.bottom-tabs [data-ui-nav=itinerary]').click();await page.locator('#destination').fill('保留原有草稿');
+ await createTrip(page);await openPlan(page);await page.locator('#destination').fill('保留原有草稿');
  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
  await page.locator('.bottom-tabs [data-ui-nav=home]').click();await page.locator('.ui-scenic-card').first().click();
  await page.getByRole('button',{name:'应用到行程',exact:true}).click();
- await page.getByRole('button',{name:'确认应用',exact:true}).click();await page.locator('#ux-ai-planning>summary').click();await page.locator('#destination').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
+ await page.getByRole('button',{name:'确认应用',exact:true}).click();await openPlan(page);await page.locator('#destination').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
  assert.equal(after.trips.length,before.trips.length+1);assert.deepEqual(after.trips.find(t=>t.id===before.active),before.trips.find(t=>t.id===before.active));
  assert.notEqual(after.active,before.active);assert.match(await page.locator('#destination').inputValue(),/武功山/);
  await page.goto(route+'journal.html');assert.equal(await page.locator('#wenye-global-sky').count(),1);

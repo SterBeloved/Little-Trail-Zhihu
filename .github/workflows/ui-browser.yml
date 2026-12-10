@@ -1,7 +1,7 @@
 name: Wenye responsive UI checks
 on:
   push:
-    branches: [main, workflow-rebuild, usability-rebuild]
+    branches: [main, workflow-rebuild, usability-rebuild, mobile-architecture]
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +36,9 @@ jobs:
       - name: Fresh visitor task walkthroughs
         if: ${{ !cancelled() }}
         run: node tests/onboarding-browser.mjs
+      - name: App page architecture
+        if: ${{ !cancelled() }}
+        run: node tests/app-router-browser.mjs
       - name: Two-browser team workflows
         if: ${{ !cancelled() }}
         run: node tests/teams-browser.mjs || { cat /tmp/wenye-team-test.log; exit 1; }
