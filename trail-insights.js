@@ -3,14 +3,14 @@
  const host=document.getElementById('trail-insights');if(!host)return;
  const endpoint="https://little-trail-zhihu-api.shianqi1116.workers.dev/analyze";
  const $=id=>document.getElementById(id), results=$('ti-results'),status=$('ti-status'),go=$('ti-run'),route=$('ti-route'),profile=$('ti-profile');
- let controller=null,version=0;
+ let controller=null,version=0,summaryReady=false;const markViewed=()=>{if(!summaryReady||document.body.dataset.uiView!=='explore')return;const r=results.getBoundingClientRect();if(r.top<innerHeight-60&&r.bottom>60)document.dispatchEvent(new CustomEvent('trail-onboarding-evidence',{detail:{task:'community'}}))};if('IntersectionObserver'in window)new IntersectionObserver(markViewed,{threshold:[0,.05,.2]}).observe(results);window.addEventListener('hashchange',()=>requestAnimationFrame(markViewed));window.addEventListener('scroll',markViewed,{passive:true});
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const val=id=>$(id)?.value?.trim()||'';
  function current(){try{return TrailTrips.active()?.id||null}catch{return null}}
  function setStatus(s){status.textContent=s}
  function safeLink(s){try{const u=new URL(s);return u.protocol==='https:'&&(u.hostname==='zhihu.com'||u.hostname.endsWith('.zhihu.com'))&&!u.username&&!u.password?u.href:''}catch{return ''}}
  function sync(){route.value=[val('destination'),val('preferred_route')].filter(Boolean).join(' ').slice(0,150);profile.value=[document.querySelector('[name=last_hike_effort]:checked')?.value,val('exercise_habits'),val('preferences_requests'),val('gear_details')].filter(Boolean).join('；').slice(0,500)}
- function reset(){version++;controller?.abort();controller=null;go.disabled=false;results.replaceChildren();setStatus('');sync()}
+ function reset(){summaryReady=false;version++;controller?.abort();controller=null;go.disabled=false;results.replaceChildren();setStatus('');sync()}
  function addTask(item,tripId,query,button){
   if(!tripId||current()!==tripId){setStatus('行程已切换，请重新分析。');return}
   try{
@@ -39,7 +39,7 @@
  function changeTask(id,done,remove){try{const v=TrailTrips.read(),t=v.trips.find(t=>t.id===v.active);if(!t)return;t.communityTasks=(t.communityTasks||[]).filter(x=>!remove||x.id!==id).map(x=>x.id===id?{...x,done}:x);TrailTrips.write(v);renderTasks()}catch{setStatus('未能保存修改。')}}
  function render(data,tripId,query){
   results.replaceChildren();
-if(entries.length)document.dispatchEvent(new CustomEvent('trail-onboarding-evidence',{detail:{task:'community'}}));const apply=el('button','应用到行程');apply.dataset.action='primary';apply.disabled=!entries.length;apply.type='button';apply.onclick=()=>window.TrailWorkflow?.applyRoute({name:query,origin:'知乎社区经验',community:(data.insights||[]).map(i=>i.title+'：'+i.advice+(i.condition?'（'+i.condition+'）':'')).join('\n'),sources:(data.insights||[]).flatMap(i=>(i.evidence||[]).filter(e=>safeLink(e.url)).map(e=>({url:e.url,title:e.title,kind:'community'})))});results.append(apply);
+summaryReady=entries.length>0;const apply=el('button','应用到行程');apply.dataset.action='primary';apply.disabled=!entries.length;apply.type='button';apply.onclick=()=>window.TrailWorkflow?.applyRoute({name:query,origin:'知乎社区经验',community:(data.insights||[]).map(i=>i.title+'：'+i.advice+(i.condition?'（'+i.condition+'）':'')).join('\n'),sources:(data.insights||[]).flatMap(i=>(i.evidence||[]).filter(e=>safeLink(e.url)).map(e=>({url:e.url,title:e.title,kind:'community'})))});results.append(apply);
 
   results.append(el('p','参考 '+(data.postCount||0)+' 篇攻略、'+(data.commentSampleCount||0)+' 条评论样本。评论并非完整讨论串。','ti-muted'));
   if(data.stages?.some(s=>s.status==='failed'))results.append(el('p','部分分析未完成，以下仅显示成功的结果。','ti-warning'));
@@ -54,14 +54,14 @@ if(entries.length)document.dispatchEvent(new CustomEvent('trail-onboarding-evide
     for(const e of item.evidence||[]){const quote=el('blockquote',e.quote);detail.append(quote);const url=safeLink(e.url);if(url){const a=el('a',(e.kind==='comment'?'评论所在文章：':'攻略：')+(e.title||'知乎原文'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';detail.append(a)}}
     card.append(detail);const add=el('button','＋ 加入准备事项','ti-add');add.type='button';add.disabled=!tripId;add.onclick=()=>addTask(item,tripId,query,add);card.append(add);section.append(card);
    }results.append(section);
-  }
+  }requestAnimationFrame(markViewed);
  }
  $('ti-sync').onclick=sync;
  go.onclick=async()=>{if(go.disabled)return;
   const query=route.value.trim(),p=profile.value.trim();
   if(!query){setStatus('请先輸入想查詢的路线。');return}
   const tripId=current(),id=++version;controller?.abort();controller=new AbortController();const signal=controller.signal;
-  go.disabled=true;go.setAttribute('aria-busy','true');results.replaceChildren();setStatus('正在搜索知乎攻略与评论，并整理原文证据…');
+  summaryReady=false;go.disabled=true;go.setAttribute('aria-busy','true');results.replaceChildren();setStatus('正在搜索知乎攻略与评论，并整理原文证据…');
   let timeout;
   try{
    const headers=await window.WenyeAccess.headers(signal);timeout=setTimeout(()=>controller?.abort(),70000);

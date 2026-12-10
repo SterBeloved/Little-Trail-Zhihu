@@ -1,7 +1,7 @@
 /* Shared affordances. Sky palettes, typefaces, official animation and passport stay intact. */
 @media screen {
 body.wenye-redesign{--ux-ink:#10283f;--ux-muted:#243e54;--ux-accent:#1459b8;--ux-on-accent:#fff;--ux-panel:#f1f5fceF;--ux-panel-ink:#172b46;--ux-edge:#516b8a;--ink:var(--ux-ink);--muted:var(--ux-muted);color:var(--ux-ink)}
-body.wenye-redesign[data-sky=day]{--ux-ink:#001d15;--ux-muted:#062c24}
+body.wenye-redesign[data-sky=day]{--ux-ink:#00100b;--ux-muted:#00100b}
 body.wenye-redesign:is([data-sky=night],[data-sky=blue]){--ux-ink:#fff;--ux-muted:#ecf2ff;--ux-panel:#152d4bf5;--ux-panel-ink:#fff;--ux-edge:#a4bbdc}
 body.wenye-redesign[data-sky=blue] #wenye-global-sky:after{background:rgba(5,15,37,.49)}
 body.wenye-redesign[data-sky=night] #wenye-global-sky:after{background:rgba(5,15,37,.12)}
@@ -108,3 +108,7 @@ body.wenye-redesign .ux-tour button[data-action=primary][data-action=primary]{co
 
 @media screen{body.wenye-redesign label.trail-switch input[type=checkbox],body.wenye-redesign .segment input[type=radio],body.wenye-redesign .packing-choice input[type=checkbox]{position:static!important;opacity:1!important;width:20px!important;height:20px!important;min-height:20px!important;flex-basis:20px!important;margin:0!important}.packing-mark{display:none!important}body.wenye-redesign .segment{display:flex;gap:10px;align-items:center;padding:8px 12px}body.wenye-redesign .segment span{background:none;border:0;min-height:0;padding:0}body.wenye-redesign .ux-planning{border-top:1px solid var(--ux-edge);margin:28px 0 20px;padding:16px 0}body.wenye-redesign .ux-planning>summary{font-size:20px;font-weight:650;min-height:44px;cursor:pointer}}
 @media(max-width:700px){body.wenye-redesign[data-ui-view=itinerary] #wenye-kanshan:not(.ui-hero-companion){bottom:180px!important}.wf-dialog[open]~#wenye-kanshan{visibility:hidden}}
+
+@media screen{body.wenye-redesign .steps :is(button,b,span){color:inherit!important}body.wenye-redesign .ti-warning{color:#6f1d10}body.wenye-redesign:is([data-sky=night],[data-sky=blue]) .ti-warning{color:#ffdbb1}body.wenye-redesign .ti-muted{color:inherit;opacity:1}}
+
+@media screen{body.wenye-redesign :is(.ux-tour-close,.ux-task-close,.ui-profile-close,.ui-scenic-close){text-decoration:none!important;display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;min-width:44px!important;min-height:44px!important}}
