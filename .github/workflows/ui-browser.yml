@@ -23,15 +23,22 @@ jobs:
       - run: node --test tests/sw.test.mjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Verify interface and preserved local workflows
+      - name: Start local test services
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/wenye-ui-server.log 2>&1 &
           node tests/team-test-server.mjs > /tmp/wenye-team-test.log 2>&1 &
           node --check tests/team-test-server.mjs
-          node tests/ui-browser.mjs
-          node tests/workflow-browser.mjs
-          node tests/onboarding-browser.mjs
-          node tests/teams-browser.mjs || { cat /tmp/wenye-team-test.log; exit 1; }
+      - name: Existing responsive workflows
+        run: node tests/ui-browser.mjs
+      - name: Trip and supply workflows
+        if: ${{ !cancelled() }}
+        run: node tests/workflow-browser.mjs
+      - name: Fresh visitor task walkthroughs
+        if: ${{ !cancelled() }}
+        run: node tests/onboarding-browser.mjs
+      - name: Two-browser team workflows
+        if: ${{ !cancelled() }}
+        run: node tests/teams-browser.mjs || { cat /tmp/wenye-team-test.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

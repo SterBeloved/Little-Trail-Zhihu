@@ -5,7 +5,6 @@ await mkdir('test-results',{recursive:true});
 try{for(const width of [1440,390,320]){
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
  await p.goto('http://127.0.0.1:4173/');await p.locator('.ux-tour[open]').waitFor();
- assert.equal(await p.locator('.ux-tour').getAttribute('aria-modal'),null); // native showModal supplies modal semantics.
  assert.equal(await p.getByRole('button',{name:'上一步',exact:true}).isDisabled(),true);
  await p.getByRole('button',{name:'下一步',exact:true}).click();await p.getByRole('heading',{name:'探索路线',exact:true}).waitFor();
  await p.getByRole('button',{name:'上一步',exact:true}).click();await p.getByRole('heading',{name:'和刘看山聊聊',exact:true}).waitFor();

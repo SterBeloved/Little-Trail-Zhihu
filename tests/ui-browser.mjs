@@ -25,7 +25,7 @@ try{
   assert.equal(await page.locator('#ui-home-message').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#wenye-global-sky').evaluate(n=>getComputedStyle(n).position),'fixed');
   const beforeSwipe=page.url();
-  await page.locator('.ui-scenic-rail').evaluate(n=>{
+  await page.locator('#ui-inspiration .ui-scenic-rail').evaluate(n=>{
    const start=new Touch({identifier:1,target:n,clientX:300,clientY:400}),end=new Touch({identifier:1,target:n,clientX:80,clientY:405});
    n.dispatchEvent(new TouchEvent('touchstart',{touches:[start],bubbles:true}));
    n.dispatchEvent(new TouchEvent('touchend',{changedTouches:[end],bubbles:true}));

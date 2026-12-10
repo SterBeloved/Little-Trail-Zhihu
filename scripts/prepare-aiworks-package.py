@@ -10,7 +10,7 @@ for p in source.iterdir():
 for name in ['vendor','assets']:
     if (source/name).is_dir(): shutil.copytree(source/name,target/name,dirs_exist_ok=True)
 shutil.copy2(source/'trail-catalog.json',target/'trail-catalog.json')
-package={'name':'wenye-aiworks-delivery','version':'1.1.0','private':True,'type':'module','engines':{'node':'22.x'},'scripts':{'build':'vite build'},'devDependencies':{'vite':'7.2.2'}}
+package={'name':'wenye-aiworks-delivery','version':'1.2.0','private':True,'type':'module','engines':{'node':'22.x'},'scripts':{'build':'vite build'},'devDependencies':{'vite':'7.2.2'}}
 (target/'package.json').write_text(json.dumps(package,indent=2)+'\n')
 (target/'vite.config.js').write_text("""import {defineConfig} from 'vite';
 import {copyFileSync} from 'node:fs';

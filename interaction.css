@@ -17,7 +17,7 @@ body.wenye-redesign :is(.ui-trip-module>summary,.ui-plan-module>summary,.plan-se
 body.wenye-redesign .ui-trip-timeline>section:before,body.wenye-redesign #plan-content>.plan-section:before,body.wenye-redesign #walks .ui-record-card:before{display:none}
 body.wenye-redesign :is(.ui-trip-timeline,#plan-content>.plan-section){border-left:0;padding-left:0}
 body.wenye-redesign :is(button,.file-button,.ui-link-button){min-height:44px;min-width:44px;border-radius:10px!important;font:600 14px/1.4 var(--sans);cursor:pointer}
-body.wenye-redesign :is(button,.file-button,.ui-link-button):not(.ui-scenic-card):not(.ks-launch){background:transparent!important;border:1px solid var(--ux-edge)!important;color:inherit!important;box-shadow:none!important;padding:10px 16px!important;backdrop-filter:none!important}
+body.wenye-redesign :is(button,.file-button,.ui-link-button):where(:not(.ui-scenic-card):not(.ks-launch)){background:transparent!important;border:1px solid var(--ux-edge)!important;color:inherit!important;box-shadow:none!important;padding:10px 16px!important;backdrop-filter:none!important}
 body.wenye-redesign button[data-action=primary][data-action=primary],body.wenye-redesign :is(.primary,.ui-scenic-start,#ti-run,#create-submit,#join-submit,#save-record,#generate,.ui-home-compose button){background:var(--ux-accent)!important;color:var(--ux-on-accent)!important;border:1px solid var(--ux-accent)!important}
 body.wenye-redesign :is(button,a)[data-action=danger]{color:#9e171b!important;border-color:#9e171b!important;background:#fff2f0!important}
 body.wenye-redesign :is(button,.text-button)[data-action=quiet],body.wenye-redesign .text-button{border-color:transparent!important;text-decoration:underline;text-underline-offset:4px}
@@ -103,3 +103,5 @@ body.wenye-redesign .ux-tour button[data-action=primary][data-action=primary]{co
 }
 
 @media screen{body.wenye-redesign #upcoming-trips .trip-card{display:block;border:0;border-bottom:1px solid var(--ux-edge);background:none;padding:20px 0;border-radius:0;color:inherit;text-decoration:none}body.wenye-redesign #upcoming-trips .trip-card:after{content:"查看行程 ›";display:block;padding-top:12px;font-weight:650}body.wenye-redesign #upcoming-trips .trip-card :is(p,h3){color:inherit!important}.ux-task-card[hidden]{display:none!important}body.wenye-redesign #team-status{color:inherit!important;background:transparent!important}}
+
+@media screen{.ux-snackbar{position:fixed;top:max(16px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#102941;color:#fff;box-shadow:0 8px 24px #07162944;padding:14px 18px;border-radius:10px;width:max-content;max-width:calc(100vw - 40px);z-index:2200;pointer-events:none;font:500 14px/1.6 var(--sans)}.ux-snackbar[hidden]{display:none}}

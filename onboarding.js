@@ -25,7 +25,7 @@ function render(){if(!card)return;const p=data();card.hidden=saved.hidden||p.com
 }
 const next=document.querySelector('#ui-next');
 if(next){card=n('section',undefined,'ux-task-card');card.id='ux-getting-started';card.dataset.uiView='home';card.setAttribute('aria-labelledby','ux-start-title');next.before(card);if(document.body.dataset.uiView!=='home')card.classList.add('ui-view-hidden');render()}
-function finishTour(kind){saved.tour=kind;write();if(tour){tour.close();tour.remove();tour=null}window.removeEventListener('resize',position);window.visualViewport?.removeEventListener('resize',position);returnFocus?.focus?.({preventScroll:true});render()}
+function finishTour(kind){saved.tour=kind;write();if(tour){tour.close();tour.remove();tour=null}window.removeEventListener('resize',position);window.visualViewport?.removeEventListener('resize',position);returnFocus?.focus?.({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});render()}
 const steps=[['#ui-home-compose','和刘看山聊聊','输入目的地或出行想法，开始规划。'],['.bottom-tabs [data-ui-nav=explore]','探索路线','在探索中查看路线、知友经验与 AI 总结。'],['.bottom-tabs [data-ui-nav=itinerary]','准备行程','在行程中管理装备、路餐和行前检查。']];
 function position(){if(!tour?.open)return;const target=document.querySelector(steps[tourStep][0]);if(!target)return;const r=target.getBoundingClientRect(),spot=tour.querySelector('.ux-tour-spot'),panel=tour.querySelector('.ux-tour-panel');const vw=window.visualViewport?.width||innerWidth,vh=window.visualViewport?.height||innerHeight;
  Object.assign(spot.style,{left:Math.max(4,r.left-5)+'px',top:Math.max(4,r.top-5)+'px',width:Math.min(vw-8,r.width+10)+'px',height:r.height+10+'px'});
@@ -42,6 +42,9 @@ document.addEventListener('trail-onboarding-evidence',e=>record(e.detail?.task))
 for(const event of ['trail-trip-change','trail-workflow-change','trail-checklist-updated','trail-local-restored'])document.addEventListener(event,render);
 document.querySelector('#plan-form')?.addEventListener('change',render);
 window.addEventListener('storage',e=>{if(e.key===C.KEY){try{saved=C.state(JSON.parse(e.newValue||'{}'))}catch{}}render()});
+const feedback=n('div',undefined,'ux-snackbar');feedback.role='status';feedback.setAttribute('aria-live','polite');feedback.hidden=true;document.body.append(feedback);let feedbackTimer;
+function announce(text){if(!text)return;feedback.textContent=text;feedback.hidden=false;clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>feedback.hidden=true,4500)}
+const observed=document.querySelectorAll('#wf-status,#message,#departure-status,#team-status');for(const el of observed)new MutationObserver(()=>announce(el.textContent)).observe(el,{childList:true,subtree:true,characterData:true});
 window.WenyeOnboarding={start:startTour,progress:data,record,showCard(){saved.hidden=false;write();render()}};
 if(next){const params=new URLSearchParams(location.search),restart=params.get('guide')==='restart';if(restart){params.delete('guide');history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+'#home')}if(restart||saved.tour==='new')requestAnimationFrame(()=>requestAnimationFrame(startTour))}
 })();
