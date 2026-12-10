@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';import {chromium} from 'playwright';
 const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{})});
 try{
  const captain=await browser.newContext({viewport:{width:1440,height:1000}}),member=await browser.newContext({viewport:{width:390,height:844}});
- const a=await captain.newPage(),b=await member.newPage();
+ await member.addInitScript(()=>localStorage.setItem("wenye-onboarding-v1",JSON.stringify({tour:"skipped"})));const a=await captain.newPage(),b=await member.newPage();
  for(const page of [a,b]){await page.route('**/config.js?*',route=>route.fulfill({contentType:'text/javascript',body:'window.PLANNER_CONFIG={endpoint:"http://127.0.0.1:4174/plan"};'}));await page.goto('http://127.0.0.1:4173/teams.html');await page.getByText('队伍服务已连接。入队申请由队长审批。',{exact:true}).waitFor();assert.equal(await page.locator('.bottom-tabs [data-ui-nav=teams]').getAttribute('aria-current'),'page');}
  await a.locator('#show-create').click();await a.locator('#create-team input[name=name]').fill('浏览器隔离测试队');await a.locator('#create-team input[name=nickname]').fill('甲队长');await a.locator('#create-submit').click();await a.getByText('队伍已建立，你是本队队长。',{exact:true}).waitFor();
  await a.getByText('邀请朋友加入',{exact:true}).click();const code=await a.locator('.team-code').innerText();assert.equal(await a.locator('.team-invite-qr svg').count(),1);await b.locator('#join-code').fill(code);await b.locator('#join-team input[name=nickname]').fill('乙队员');await b.locator('#join-submit').click();await b.getByText('申请已提交，等待队长批准。',{exact:true}).waitFor();assert.equal(await b.getByRole('button',{name:'＋ 添加路线',exact:true}).count(),0);

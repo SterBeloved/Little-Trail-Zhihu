@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const sandbox=vm.createContext({});vm.runInContext(readFileSync('onboarding-core.js','utf8'),sandbox);const C=sandbox.WenyeOnboardingCore;
+test('a fresh visitor and an automatic empty draft have zero progress',()=>{assert.equal(C.progress().count,0);assert.equal(C.progress([{id:'auto',title:'未命名行程 1',fields:{hike_days:'1',transport_mode:'公共交通'}}]).count,0)});
+test('opening a page, an unfinished search or a pending checklist is not completion',()=>{assert.equal(C.progress([{workflow:{stage:'check',tasks:[{state:'pending'}]}}]).count,0);assert.equal(C.progress([],{evidence:{community:false}}).count,0)});
+test('existing real records infer completion without new trips or fabricated community sources',()=>{const p=C.progress([{fields:{preferred_route:'已保存路线'},checklists:[{items:[{name:'水',category:'food',quantity:'1'},{name:'背包',category:'gear',quantity:'1'}]}],workflow:{route:{community:'历史已确认的经验'},tasks:[{state:'done'},{state:'ignored'}]}}]);assert.equal(p.count,5);assert.equal(p.next,null);assert.equal(p.complete,true)});
+test('route and trip evidence do not imply community or supplies completion',()=>{const p=C.progress([],{evidence:{explore:true,trip:true}});assert.equal(p.count,2);assert.equal(p.next,'community')});
+test('food alone, empty lists and zero quantities do not finish supply preparation',()=>{for(const items of [[],[{name:'水',category:'food'}],[{name:'水',category:'food',quantity:0},{name:'背包',category:'gear'}]])assert.equal(C.progress([{checklists:[{items}]}]).tasks.find(x=>x.key==='supplies').done,false)});
+test('legacy food and gear plus a completed walk remain usable progress evidence',()=>{const p=C.progress([{food:'旧路餐',gear:'旧背包',status:'completed'}],{}, {walks:[{route:'历史路线'}]});assert.equal(p.count,4);assert.equal(p.next,'community')});
+test('persisted guide state is versioned, bounded and independent of trip data',()=>{const s=C.state({tour:'skipped',hidden:true,evidence:{trip:true,invented:true},token:'never copied'});assert.equal(s.tour,'skipped');assert.equal(s.hidden,true);assert.equal(s.token,undefined);assert.equal(s.evidence.invented,undefined);assert.equal(C.state({tour:'invalid'}).tour,'new')});

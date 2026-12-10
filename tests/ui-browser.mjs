@@ -8,7 +8,7 @@ const route='http://127.0.0.1:4173/';
 try{
  for(const [label,width,height]of [['desktop',1440,1000],['mobile',390,844],['small-mobile',320,740]]){
   const context=await browser.newContext({viewport:{width,height},reducedMotion:'no-preference'});
-  const page=await context.newPage();const errors=[];
+  await context.addInitScript(()=>localStorage.setItem("wenye-onboarding-v1",JSON.stringify({tour:"skipped"})));const page=await context.newPage();const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(route);await page.locator('body.wenye-redesign').waitFor();
   assert.equal(await page.locator('.bottom-tabs a').count(),5);
@@ -21,7 +21,7 @@ try{
   assert.match(await page.locator('.ui-hero-companion .ks-launch img').getAttribute('src'),/gif$/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'homepage must not overflow '+label);
   await page.locator('.ui-scenic-card').first().waitFor();
-  assert.equal(await page.locator('.ui-scenic-card').count(),4);
+  assert.equal(await page.locator('#ui-inspiration .ui-scenic-card').count(),4);
   assert.equal(await page.locator('#ui-home-message').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await page.locator('#wenye-global-sky').evaluate(n=>getComputedStyle(n).position),'fixed');
   const beforeSwipe=page.url();
@@ -40,7 +40,7 @@ try{
   await page.waitForFunction(()=>{const img=document.querySelector('.ui-scenic-card img');return img.complete&&img.naturalWidth>0;});
   await page.locator('.ui-scenic-card').first().click();
   await page.getByRole('dialog').waitFor();
-  await page.getByRole('heading',{name:'为什么推荐',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'为什么推荐',exact:true}).waitFor();await page.getByText('路线来源与图片许可',{exact:true}).click();
   assert.match(await page.locator('.ui-photo-credit').innerText(),/CC/);
   await page.getByRole('button',{name:'关闭路线详情',exact:true}).click();
   await page.evaluate(()=>scrollTo(0,0));
@@ -57,11 +57,11 @@ try{
   await page.locator('.bottom-tabs [data-ui-nav=home]').click();
   await page.locator('.ui-continue-card').waitFor();
   // The homepage input hands off to the existing chat, preserving confirmation logic.
-  await page.getByRole('button',{name:'装备准备',exact:true}).click();
+  await page.locator('#ui-home-message').fill('我想检查这次徒步需要准备的装备。');await page.locator('#ui-home-compose').getByRole('button').click();
   assert.equal(await page.locator('#ks-panel').isVisible(),true);
   assert.equal(await page.locator('#ks-panel').evaluate(n=>n.parentElement===document.body),true);
   assert.equal(await page.locator('#ks-panel').evaluate(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.x+20,r.y+20));}),true);
-  assert.equal(await page.getByRole('textbox',{name:'给看山留言',exact:true}).inputValue(),'我想检查这次徒步需要准备的装备。');
+  assert.equal(await page.locator('#ks-panel .ks-user').last().innerText(),'我想检查这次徒步需要准备的装备。');
   await page.getByRole('button',{name:'收起聊天',exact:true}).click();
   const fixture={id:'ui-regression-trip',title:'自动化测试行程',status:'preparing',created:Date.now(),fields:{destination:'自动化测试目的地',preferred_route:'自动化测试路线',hike_date:'2026-12-22',available_hours:'4'},departure:{expectedHours:3.5},gpx:{key:"ui-test-gpx",distanceKm:8.5},checklists:[],trailNotes:[{id:'ui-note',time:Date.now(),text:'自动化测试随记，不是生产内容',photo:''}]};
   await page.evaluate(fixture=>{const data=JSON.parse(localStorage.getItem('little-trail-trips-v2'));data.trips.push(fixture);localStorage.setItem('little-trail-trips-v2',JSON.stringify(data));},fixture);
@@ -107,12 +107,12 @@ try{
   console.log(label+': navigation, real-data views, planner persistence, chat handoff, trip modules, archive and unchanged sky palettes passed');
   await context.close();
  }
- const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();await page.goto(route);
+ const context=await browser.newContext({viewport:{width:390,height:844}});await context.addInitScript(()=>localStorage.setItem("wenye-onboarding-v1",JSON.stringify({tour:"skipped"})));const page=await context.newPage();await page.goto(route);
  await page.locator('.bottom-tabs [data-ui-nav=itinerary]').click();await page.locator('#destination').fill('保留原有草稿');
  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
  await page.locator('.bottom-tabs [data-ui-nav=home]').click();await page.locator('.ui-scenic-card').first().click();
- await page.getByRole('button',{name:'用这条路线开始规划 ↗',exact:true}).click();
- await page.locator('#destination').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
+ await page.getByRole('button',{name:'应用到行程',exact:true}).click();
+ await page.getByRole('button',{name:'确认应用',exact:true}).click();await page.locator('#destination').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
  assert.equal(after.trips.length,before.trips.length+1);assert.deepEqual(after.trips.find(t=>t.id===before.active),before.trips.find(t=>t.id===before.active));
  assert.notEqual(after.active,before.active);assert.match(await page.locator('#destination').inputValue(),/武功山/);
  await page.goto(route+'journal.html');assert.equal(await page.locator('#wenye-global-sky').count(),1);

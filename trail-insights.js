@@ -39,8 +39,8 @@
  function changeTask(id,done,remove){try{const v=TrailTrips.read(),t=v.trips.find(t=>t.id===v.active);if(!t)return;t.communityTasks=(t.communityTasks||[]).filter(x=>!remove||x.id!==id).map(x=>x.id===id?{...x,done}:x);TrailTrips.write(v);renderTasks()}catch{setStatus('未能保存修改。')}}
  function render(data,tripId,query){
   results.replaceChildren();
-  const apply=el('button','应用到行程');apply.type='button';apply.onclick=()=>window.TrailWorkflow?.applyRoute({name:query,origin:'知乎社区经验',community:(data.insights||[]).map(i=>i.title+'：'+i.advice+(i.condition?'（'+i.condition+'）':'')).join('\n'),sources:(data.insights||[]).flatMap(i=>(i.evidence||[]).filter(e=>safeLink(e.url)).map(e=>({url:e.url,title:e.title,kind:'community'})))});results.append(apply);
-  const entries=Array.isArray(data.insights)?data.insights:[];
+if(entries.length)document.dispatchEvent(new CustomEvent('trail-onboarding-evidence',{detail:{task:'community'}}));const apply=el('button','应用到行程');apply.dataset.action='primary';apply.disabled=!entries.length;apply.type='button';apply.onclick=()=>window.TrailWorkflow?.applyRoute({name:query,origin:'知乎社区经验',community:(data.insights||[]).map(i=>i.title+'：'+i.advice+(i.condition?'（'+i.condition+'）':'')).join('\n'),sources:(data.insights||[]).flatMap(i=>(i.evidence||[]).filter(e=>safeLink(e.url)).map(e=>({url:e.url,title:e.title,kind:'community'})))});results.append(apply);
+
   results.append(el('p','参考 '+(data.postCount||0)+' 篇攻略、'+(data.commentSampleCount||0)+' 条评论样本。评论并非完整讨论串。','ti-muted'));
   if(data.stages?.some(s=>s.status==='failed'))results.append(el('p','部分分析未完成，以下仅显示成功的结果。','ti-warning'));
   for(const [name,subset] of [['攻略经验',entries.filter(x=>x.relation!=='supplement')],['评论区补充',entries.filter(x=>x.relation==='supplement')]]){
@@ -57,20 +57,20 @@
   }
  }
  $('ti-sync').onclick=sync;
- go.onclick=async()=>{
+ go.onclick=async()=>{if(go.disabled)return;
   const query=route.value.trim(),p=profile.value.trim();
   if(!query){setStatus('请先輸入想查詢的路线。');return}
   const tripId=current(),id=++version;controller?.abort();controller=new AbortController();const signal=controller.signal;
-  go.disabled=true;results.replaceChildren();setStatus('正在搜索知乎攻略与评论，并整理原文证据…');
+  go.disabled=true;go.setAttribute('aria-busy','true');results.replaceChildren();setStatus('正在搜索知乎攻略与评论，并整理原文证据…');
   let timeout;
   try{
    const headers=await window.WenyeAccess.headers(signal);timeout=setTimeout(()=>controller?.abort(),70000);
    const res=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({query:query.slice(0,150),profile:p.slice(0,500),count:3}),signal});
    if(id!==version)return;
    if(!res.ok)throw Error(res.status===401?'访问验证失败，请重试。':'分析服务暂时无法使用（'+res.status+'）。');
-   const data=await res.json();if(id!==version)return;render(data,tripId,query);setStatus('分析完成。');
-  }catch(e){if(id===version)setStatus(signal.aborted?'分析逾时或已取消，请重試。':e.message==='Failed to fetch'?'无法连接分析服务，请檢查部署与跨域设定。':e.message||'分析失敗。')}
-  finally{clearTimeout(timeout);if(id===version){go.disabled=false;controller=null}}
+   const data=await res.json();if(id!==version)return;render(data,tripId,query);setStatus((data.insights||[]).length?'分析完成。':'没有找到通过核验的结果，请修改关键词后重新搜索。');if(!(data.insights||[]).length){const retry=el('button','修改关键词并重新搜索');retry.onclick=()=>{route.focus();route.select()};results.append(retry)}
+  }catch(e){if(id===version)setStatus(signal.aborted?'分析逾时或已取消，请重試。':e.message==='Failed to fetch'?'无法连接分析服务，请檢查部署与跨域设定。':e.message||'分析失敗。');if(id===version){const retry=el('button','重试搜索');retry.onclick=()=>go.click();results.append(retry)}}
+  finally{clearTimeout(timeout);if(id===version){go.disabled=false;controller=null;go.removeAttribute('aria-busy')}}
  };
  document.addEventListener('trail-trip-change',()=>{reset();renderTasks()});
  sync();renderTasks();

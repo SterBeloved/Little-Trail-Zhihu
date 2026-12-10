@@ -52,7 +52,7 @@ function render(){
  window.WenyePassport?.refresh(state.walks);
  $('#walks').replaceChildren();const sorted=[...state.walks].sort((a,b)=>b.date.localeCompare(a.date));
  $('#totals').textContent=sorted.length+' walks saved · 已記錄 '+sorted.length+' 次徒步';
- if(!sorted.length)$('#walks').append(el('p','Your first walk belongs here.／從第一條徒步記錄開始。'));
+ if(!sorted.length){$('#walks').append(el('p','暂无徒步记录'));const start=el('button','记录第一次徒步');start.type='button';start.dataset.action='primary';start.onclick=()=>$('#new-walk').click();$('#walks').append(start)}
  sorted.forEach(r=>{
  const box=el('article',undefined,'walk');box.dataset.recordId=r.id;box.append(el('h3',r.route),el('p',r.date+' · '+[r.distance!==null?r.distance+' km':null,r.ascent!==null?'↑ '+r.ascent+' m':null,r.hours!==null?r.hours+' h':null].filter(Boolean).join(' · ')));const rename=el('button','重新命名','secondary');rename.type='button';rename.onclick=()=>{const input=el('input');input.value=r.route;input.maxLength=180;input.setAttribute('aria-label','路線名字');const done=el('button','儲存名字');done.type='button';done.onclick=()=>{if(!input.value.trim())return;const walks=state.walks.map(w=>w.id===r.id?{...w,route:input.value.trim()}:w);if(save({...state,walks}))render()};box.prepend(input,done);input.hidden=done.hidden=true;rename.onclick=()=>{input.hidden=done.hidden=false;input.focus()};rename.click()};box.append(rename);
  const feedback=TrailReviews.summary(r);if(feedback)box.append(el('p',feedback,'walk-feedback'));const details=el('details');details.append(el('summary','View record · 查看記錄'),el('p',recordSummary(r)));box.append(details);

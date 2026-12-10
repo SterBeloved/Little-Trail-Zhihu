@@ -1,0 +1,105 @@
+/* Shared affordances. Sky palettes, typefaces, official animation and passport stay intact. */
+@media screen {
+body.wenye-redesign{--ux-ink:#10283f;--ux-muted:#243e54;--ux-accent:#1459b8;--ux-on-accent:#fff;--ux-panel:#f1f5fceF;--ux-panel-ink:#172b46;--ux-edge:#516b8a;--ink:var(--ux-ink);--muted:var(--ux-muted);color:var(--ux-ink)}
+body.wenye-redesign[data-sky=day]{--ux-ink:#001d15;--ux-muted:#062c24}
+body.wenye-redesign:is([data-sky=night],[data-sky=blue]){--ux-ink:#fff;--ux-muted:#ecf2ff;--ux-panel:#152d4bf5;--ux-panel-ink:#fff;--ux-edge:#a4bbdc}
+body.wenye-redesign[data-sky=blue] #wenye-global-sky:after{background:rgba(5,15,37,.49)}
+body.wenye-redesign[data-sky=night] #wenye-global-sky:after{background:rgba(5,15,37,.12)}
+body.wenye-redesign :is(h1,h2,h3,h4){border:0!important;background:none!important;box-shadow:none!important;outline:0;border-radius:0!important;backdrop-filter:none!important;padding:0;line-height:1.35;text-shadow:none!important;color:inherit}
+body.wenye-redesign h1{font-size:clamp(29px,4vw,42px);font-weight:700;margin:8px 0 28px}
+body.wenye-redesign h2{font-size:26px;font-weight:650;margin:26px 0 18px}
+body.wenye-redesign h3{font-size:20px;font-weight:650;margin:22px 0 12px}
+body.wenye-redesign :is(.ui-eyebrow,.ui-lead,.ui-empty-symbol,.ui-sticker,.section-kicker,.section-zh,.wenye-english,.ui-image-caption){display:none!important}
+body.wenye-redesign :is(.ui-home-hero,.wenye-hero-content,.ui-hero-companion,.ks-launch,.ui-route-image,.ui-route-image img,.ui-scenic-card img){border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important}
+body.wenye-redesign :is(.planner-shell,.form-side,.result-side,.ti-shell,.ui-trip-module,.ui-plan-module,.ui-trip-module>section,.plan-section details,.ui-continue-card,.ui-route-card,.ui-empty,.ui-moment,.storage-note,.backup-counts,#team-entry,#team-room,#my-teams,#upcoming-section,#walk-section,#personal-section,.team-route-card,.team-route-editor){border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;background:transparent!important;color:inherit}
+body.wenye-redesign :is(.ui-trip-module,.ui-plan-module,.team-route-card,.team-route-editor,.storage-note){border-top:1px solid currentColor!important;padding:18px 0!important;margin:24px 0!important}
+body.wenye-redesign :is(.ui-trip-module>summary,.ui-plan-module>summary,.plan-section details>summary){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;min-height:44px;padding:10px 0!important;font-weight:650;color:inherit}
+body.wenye-redesign .ui-trip-timeline>section:before,body.wenye-redesign #plan-content>.plan-section:before,body.wenye-redesign #walks .ui-record-card:before{display:none}
+body.wenye-redesign :is(.ui-trip-timeline,#plan-content>.plan-section){border-left:0;padding-left:0}
+body.wenye-redesign :is(button,.file-button,.ui-link-button){min-height:44px;min-width:44px;border-radius:10px!important;font:600 14px/1.4 var(--sans);cursor:pointer}
+body.wenye-redesign :is(button,.file-button,.ui-link-button):not(.ui-scenic-card):not(.ks-launch){background:transparent!important;border:1px solid var(--ux-edge)!important;color:inherit!important;box-shadow:none!important;padding:10px 16px!important;backdrop-filter:none!important}
+body.wenye-redesign button[data-action=primary][data-action=primary],body.wenye-redesign :is(.primary,.ui-scenic-start,#ti-run,#create-submit,#join-submit,#save-record,#generate,.ui-home-compose button){background:var(--ux-accent)!important;color:var(--ux-on-accent)!important;border:1px solid var(--ux-accent)!important}
+body.wenye-redesign :is(button,a)[data-action=danger]{color:#9e171b!important;border-color:#9e171b!important;background:#fff2f0!important}
+body.wenye-redesign :is(button,.text-button)[data-action=quiet],body.wenye-redesign .text-button{border-color:transparent!important;text-decoration:underline;text-underline-offset:4px}
+body.wenye-redesign :is(button,a,summary):hover:not(:disabled){filter:brightness(.92);text-decoration-thickness:2px}
+body.wenye-redesign :is(button,a,summary):active:not(:disabled){transform:translateY(1px)}
+body.wenye-redesign :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid #0756bb!important;outline-offset:3px;box-shadow:0 0 0 6px #fff!important}
+body.wenye-redesign :is(button,input,select,textarea):disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.5)}
+body.wenye-redesign :is(button,a)[aria-busy=true]{cursor:progress;opacity:.75}
+body.wenye-redesign :is(input[type=checkbox],input[type=radio]){accent-color:#1459b8;width:20px;height:20px;min-height:20px;flex:0 0 20px;opacity:1;position:static;appearance:auto;clip:auto}
+body.wenye-redesign .switch-track{display:none!important}
+body.wenye-redesign .trail-switch{display:flex;align-items:center;gap:12px;min-height:44px}
+body.wenye-redesign :is(.choice,.effort-card,.segment){border-radius:10px;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;border:1px solid var(--ux-edge);min-height:48px}
+body.wenye-redesign :is(.choice,.effort-card,.segment):has(input:checked){background:#e1edff!important;color:#122b4d!important;border:2px solid #1459b8!important}
+body.wenye-redesign :is(.choice,.effort-card,.segment):has(input:disabled){opacity:.55;cursor:not-allowed}
+body.wenye-redesign :is(.wf-scroll button,.wf-stages button,.journal-groups button,.entry-tabs button)[aria-pressed=true],body.wenye-redesign .wf-stages button[aria-selected=true]{background:#e1edff!important;color:#122b4d!important;border:2px solid #1459b8!important;box-shadow:inset 0 -3px #1459b8!important;font-weight:750}
+body.wenye-redesign .steps button{border-radius:8px!important;background:transparent!important;min-height:48px}
+body.wenye-redesign .steps button[aria-current=step]{background:#e1edff!important;color:#122b4d!important;border:2px solid #1459b8!important}
+body.wenye-redesign .steps b{border:0!important;border-radius:0!important;width:auto;height:auto}
+body.wenye-redesign .bottom-tabs{background:var(--ux-panel)!important;color:var(--ux-panel-ink)!important;border:1px solid var(--ux-edge)!important;border-radius:16px!important;box-shadow:0 8px 28px #071a3633!important;backdrop-filter:none!important;padding:6px}
+body.wenye-redesign .bottom-tabs a{color:inherit!important;min-height:48px;border:0!important;border-radius:10px!important;box-shadow:none!important;background:transparent!important}
+body.wenye-redesign .bottom-tabs a[aria-current=page]{background:#dceaff!important;color:#123664!important;box-shadow:inset 0 -3px #1459b8!important;font-weight:750}
+body.wenye-redesign .ui-utilities .ui-avatar:last-child{width:44px;height:44px;min-height:44px;box-sizing:border-box;border-radius:10px;background:transparent;box-shadow:none;color:inherit;border:1px solid var(--ux-edge)}
+body.wenye-redesign .ui-home-hero{padding:18px 0 24px!important;margin:0!important;min-height:0!important;overflow:visible}
+body.wenye-redesign .wenye-hero-content{padding:0 0 16px!important}
+body.wenye-redesign .ui-home-hero h1{font-size:clamp(28px,4vw,40px);margin:0!important}
+body.wenye-redesign #ui-greeting{margin:8px 0 0;font-size:15px;letter-spacing:0}
+body.wenye-redesign .ui-home-compose{background:var(--ux-panel)!important;border:1px solid var(--ux-edge)!important;color:var(--ux-panel-ink)!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:14px;padding:8px 10px!important}
+body.wenye-redesign .ui-home-compose textarea,body.wenye-redesign #ui-home-message{color:var(--ux-panel-ink)!important;background:transparent!important}
+body.wenye-redesign #ui-home-message::placeholder{color:var(--ux-panel-ink)!important;opacity:.8}
+body.wenye-redesign .ui-home-compose button{border-radius:10px!important;padding:0!important}
+body.wenye-redesign .ui-home-quick{margin-top:14px;gap:12px;flex-wrap:wrap}
+body.wenye-redesign .ui-home-quick button{border-radius:10px!important;flex:0 1 auto!important;white-space:normal;font-size:14px;min-height:44px}
+body.wenye-redesign :is(.ui-next-section,.ui-inspiration,.ui-explore-section,.ui-planner-heading){margin:24px 0 32px!important;padding:0!important}
+body.wenye-redesign :is(.ui-continue-card,.ui-route-card){border-bottom:1px solid var(--ux-edge)!important;padding:18px 0!important;position:relative}
+body.wenye-redesign :is(.ui-continue-card,.ui-route-card):after{content:'›';position:absolute;right:6px;top:50%;font-size:30px}
+body.wenye-redesign :is(.ui-route-copy,.ui-route-copy small,.ui-route-copy p,.ui-route-metrics,.ui-card-action){color:inherit!important}
+body.wenye-redesign .ui-route-metrics{gap:14px;flex-wrap:wrap}
+body.wenye-redesign .ui-route-metrics span{border:0!important;background:none!important;padding:0!important;color:inherit!important}
+body.wenye-redesign .ui-scenic-card{border:0!important;box-shadow:none!important;border-radius:14px!important}
+body.wenye-redesign .ui-scenic-copy:after{content:'查看路线 ›';display:block;margin-top:14px;color:#fff;font-size:14px}
+body.wenye-redesign .ui-route-image{border-radius:10px!important;overflow:hidden}
+body.wenye-redesign .wf-card{color:var(--ux-panel-ink);background:var(--ux-panel);border:0;border-radius:14px;padding:24px;margin:20px 0;box-shadow:none;--ux-edge:#7c92b0}
+body.wenye-redesign .wf-card .wf-card,body.wenye-redesign .wf-item{background:transparent;border:0;border-top:1px solid var(--ux-edge);border-radius:0;padding:20px 0;margin:20px 0;color:inherit}
+body.wenye-redesign .wf-card :is(h2,h3,p,small,strong),body.wenye-redesign .wf-item strong,body.wenye-redesign .wf-item small{color:inherit!important}
+body.wenye-redesign .wf-row{gap:10px;margin:12px 0}
+body.wenye-redesign .wf-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-block:1px solid var(--ux-edge);margin:20px 0;padding:18px 0}
+body.wenye-redesign .wf-totals span{background:none;border:0;border-radius:0;padding:0;line-height:1.7}
+body.wenye-redesign .wf-stages{gap:8px}.wf-stages button{color:inherit!important}
+body.wenye-redesign .wf-scroll>button{max-width:260px;white-space:normal;text-align:left;min-height:52px}
+body.wenye-redesign .wf-dialog{background:#17304f!important;color:#fff!important;border:0;border-radius:16px;max-height:calc(100dvh - 32px);padding:24px}
+body.wenye-redesign .wf-dialog h2{margin:0 50px 20px 0}
+body.wenye-redesign .wf-dialog>button:first-of-type{float:right;margin:0 0 16px 12px}
+body.wenye-redesign .wf-dialog .wf-error{color:#ffdcbd!important}
+body.wenye-redesign .wf-stage-action{position:sticky;bottom:16px;display:flex;justify-content:flex-end;background:var(--ux-panel);padding:12px 0 0;margin:22px 0 0;border-top:1px solid var(--ux-edge);z-index:10}
+body.wenye-redesign .wf-stage-action button{min-height:48px}
+body.wenye-redesign #wf-bulk{margin-top:24px;border-top:1px solid var(--ux-edge);padding:16px 0}
+body.wenye-redesign :is(.wf-success,.ux-status){font-size:14px;color:inherit;padding:10px 0;min-height:0}
+.ux-status:empty{display:none}
+.ux-empty{padding:18px 0}.ux-empty h3{margin-top:0!important}
+.ux-task-card{position:relative;background:var(--ux-panel);color:var(--ux-panel-ink);padding:24px;border-radius:14px;margin:16px 0 28px}
+.ux-task-card h2{margin:0 44px 12px 0!important;color:inherit!important}
+.ux-task-close{position:absolute;right:12px;top:12px;padding:0!important;width:44px;height:44px}
+.ux-task-card ol{list-style:none;padding:0;margin:18px 0}.ux-task-card li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #7c92b06b}
+.ux-task-card li span:first-child{width:24px;text-align:center;font-weight:700}
+.ux-task-card li[data-done=true]{color:inherit}.ux-task-card li[data-done=true] span:last-child{text-decoration:line-through}
+.ux-task-card progress{display:block;width:100%;height:8px;margin:12px 0;accent-color:#1459b8}
+.ux-task-progress{font-size:14px;margin:4px 0}
+.ux-task-card .ux-task-next{width:100%;margin-top:12px}
+.ux-tour{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;background:transparent;border:0;overflow:hidden;color:#172b46;--ux-edge:#768aa7}
+.ux-tour::backdrop{background:transparent}
+.ux-tour-spot{position:fixed;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 9999px #06152dba;pointer-events:none;box-sizing:border-box}
+.ux-tour-panel{position:fixed;box-sizing:border-box;width:min(360px,calc(100vw - 32px));background:#f5f8ff;color:#172b46;border-radius:14px;padding:20px;box-shadow:0 12px 40px #07152c60;max-height:calc(100dvh - 24px);overflow:auto}
+.ux-tour-panel h2{font-size:22px!important;margin:4px 44px 12px 0!important}.ux-tour-panel p{font-size:15px;line-height:1.6}
+.ux-tour-close{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0!important}
+.ux-tour-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ux-tour-actions button{flex:1}
+body.wenye-redesign .ux-tour button{color:#172b46!important}
+body.wenye-redesign .ux-tour button[data-action=primary][data-action=primary]{color:#fff!important}
+.ux-tour-step{font-size:13px!important;color:#405773}
+.ux-list-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--ux-edge);min-height:48px;text-decoration:none}
+.ux-list-link:after{content:'›';font-size:26px}
+@media(max-width:700px){body.wenye-redesign .wf-card{padding:18px 14px}body.wenye-redesign .wf-stages{grid-template-columns:repeat(2,minmax(0,1fr))}body.wenye-redesign .wf-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.ux-task-card{padding:20px 16px}body.wenye-redesign .wf-stage-action{bottom:calc(90px + env(safe-area-inset-bottom,0px));padding:10px 0;backdrop-filter:none}body.wenye-redesign .wf-stage-action button{width:100%}body.wenye-redesign #trip-workspace{padding-bottom:12px}body.wenye-redesign main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}body.wenye-redesign .ui-home-quick button{flex:1 1 130px!important}.keyboard-open .wf-stage-action{position:static!important}.ux-tour-panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+}
+
+@media screen{body.wenye-redesign #upcoming-trips .trip-card{display:block;border:0;border-bottom:1px solid var(--ux-edge);background:none;padding:20px 0;border-radius:0;color:inherit;text-decoration:none}body.wenye-redesign #upcoming-trips .trip-card:after{content:"查看行程 ›";display:block;padding-top:12px;font-weight:650}body.wenye-redesign #upcoming-trips .trip-card :is(p,h3){color:inherit!important}.ux-task-card[hidden]{display:none!important}body.wenye-redesign #team-status{color:inherit!important;background:transparent!important}}
